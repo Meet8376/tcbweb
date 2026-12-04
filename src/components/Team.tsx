@@ -57,13 +57,12 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 20, scale: 0.975 }}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
+      exit={{ opacity: 0, scale: 0.97 }}
       whileHover={{ y: -4 }}
       whileTap={{ scale: 0.985 }}
-      transition={{ duration: 0.56, delay: Math.min(i * 0.018, 0.32), ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.45, delay: Math.min(i * 0.015, 0.25), ease: [0.16, 1, 0.3, 1] }}
       className="[perspective:900px]"
     >
       <div
@@ -165,10 +164,16 @@ function AchievementLine({ a }: { a: Achievement }) {
 }
 
 function MemberModal({ m, items, current, onClose }: { m: Member; items: Achievement[]; current: string; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    closeRef.current?.focus();
+    window.tcbLenis?.stop();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.tcbLenis?.start();
+    };
   }, [onClose]);
   const alumni = m.session !== current;
 
@@ -183,8 +188,8 @@ function MemberModal({ m, items, current, onClose }: { m: Member; items: Achieve
         transition={{ type: "spring", stiffness: 320, damping: 30 }}
       >
         <Avatar name={m.name} src={m.photo} className="aspect-[4/3] w-full text-4xl md:aspect-auto md:h-full" rounded="rounded-none" />
-        <div className="max-h-[70svh] overflow-y-auto p-6 md:max-h-[560px] md:p-8">
-          <button onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-black/50 text-sm text-white/80 backdrop-blur hover:text-white" aria-label="Close">
+        <div data-lenis-prevent className="max-h-[70svh] overflow-y-auto overscroll-contain p-6 md:max-h-[560px] md:p-8">
+          <button ref={closeRef} type="button" onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-black/50 text-sm text-white/80 backdrop-blur hover:text-white" aria-label="Close">
             ✕
           </button>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
@@ -275,7 +280,7 @@ export default function Team({
             The humans behind <span className="text-gradient">the code.</span>
           </>
         }
-        sub="Core leads, executives, and members across Tech, Graphics, Socials & Content, and Events & PR. Click any card for achievements and links."
+        sub="Core leads, executives, and members across all four wings. Click any card to view their bio, wins, and links."
       />
 
       <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -323,19 +328,29 @@ export default function Team({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search name, role, domain…"
-              className="w-52 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-ink placeholder:text-subtle outline-none transition focus:w-64 focus:border-accent/50"
+              className="w-52 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-4 pr-8 text-sm text-ink placeholder:text-subtle outline-none transition focus:w-64 focus:border-accent/50"
             />
+            {q && (
+              <button
+                type="button"
+                onClick={() => setQ("")}
+                aria-label="Clear team search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-subtle transition hover:text-ink"
+              >
+                ✕
+              </button>
+            )}
           </label>
         </div>
       </div>
 
-      <motion.div layout className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-        <AnimatePresence mode="popLayout">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+        <AnimatePresence mode="sync">
           {list.map((m, i) => (
             <MemberCard key={`${session}-${m.id}`} m={m} i={i} wins={winsFor(m.name)} onOpen={() => setOpen(m)} />
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
       {list.length === 0 && <p className="mt-6 text-center text-sm text-subtle">No one matches “{q}”.</p>}
 
       <AnimatePresence>

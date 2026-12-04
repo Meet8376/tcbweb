@@ -136,7 +136,20 @@ export default function CommandPalette({
           run: go("events"),
         }),
       ),
-      { id: "l-theme", group: "Links", label: "Switch theme", hint: "Circuit ⇄ Pit Gold", keywords: "theme colour color palette dark gold ink circuit", icon: <span className="h-3.5 w-3.5 rounded-full" style={{ background: "conic-gradient(from 225deg, #13cdce 0 50%, #e2b86b 50% 100%)" }} />, run: toggleTheme },
+      {
+        id: "l-theme",
+        group: "Links",
+        label: "Switch theme",
+        hint: "Circuit ⇄ Pit Gold",
+        keywords: "theme colour color palette dark gold ink circuit",
+        icon: (
+          <svg viewBox="0 0 24 24" width={16} height={16} fill="none" aria-hidden>
+            <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M12 3.75a8.25 8.25 0 0 0 0 16.5V3.75Z" fill="#10c4cf" />
+          </svg>
+        ),
+        run: toggleTheme,
+      },
       { id: "l-ig", group: "Links", label: "Instagram", hint: site.socials.instagram.label, external: true, icon: <IconInstagram className="h-4 w-4" />, run: link(site.socials.instagram.href) },
       { id: "l-li", group: "Links", label: "LinkedIn", hint: site.socials.linkedin.label, external: true, icon: <IconLinkedIn className="h-4 w-4" />, run: link(site.socials.linkedin.href) },
       { id: "l-x", group: "Links", label: "X", hint: site.socials.x.label, keywords: "twitter", external: true, icon: <IconX className="h-4 w-4" />, run: link(site.socials.x.href) },
@@ -168,8 +181,8 @@ export default function CommandPalette({
   const choose = (it?: Item) => {
     if (!it) return;
     close();
-    // Run after the palette has closed and page scrolling is back on.
-    setTimeout(it.run, 60);
+    // Run after the palette has closed and Lenis scrolling is restored.
+    setTimeout(it.run, 80);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {

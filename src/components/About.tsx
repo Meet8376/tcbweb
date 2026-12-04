@@ -36,7 +36,7 @@ export default function About({ stats }: { stats: Stat[] }) {
         eyebrow="Who We Are"
         title={
           <>
-            Not just a club. <span className="text-gradient">A community that ships.</span>
+            More than a club. <span className="text-gradient">A campus crew that builds.</span>
           </>
         }
         sub={site.about}
@@ -67,11 +67,11 @@ export default function About({ stats }: { stats: Stat[] }) {
             <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
               <div>
                 <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
-                  Built by students, for campus
+                  Code, design, and late-night sprints
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  From coding competitions and open-source builds to hands-on AI workshops and technical support across
-                  campus, TCB brings builders and creators together.
+                  From coding contests and open-source projects to hands-on AI workshops for juniors, TCB is where
+                  students learn by making things together.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/8 pt-4">

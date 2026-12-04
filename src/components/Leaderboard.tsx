@@ -140,7 +140,14 @@ function TableRow({ row, rank, photo, max, open, onToggle }: {
             />
           </div>
         </div>
-        <span className="text-right font-mono text-sm text-accent">{row.value}</span>
+        <div className="flex items-center justify-end gap-2 font-mono text-sm text-accent">
+          <span>{row.value}</span>
+          {expandable && (
+            <span className={`text-[10px] text-subtle transition-transform duration-200 ${open ? "rotate-180 text-accent" : ""}`} aria-hidden>
+              ▾
+            </span>
+          )}
+        </div>
       </div>
       <AnimatePresence initial={false}>
         {open && row.achiever && (
@@ -209,7 +216,7 @@ export default function Leaderboard({ achievements, members }: { achievements: A
             Champions across <span className="text-gradient">events &amp; placements.</span>
           </>
         }
-        sub="Hackathon podiums, coding contest winners, and campus placements across TCB cohorts."
+        sub="Top performers across campus hackathons, coding contests, and placements."
       />
 
       <div className="mb-12 flex flex-col items-center gap-4">
@@ -249,14 +256,24 @@ export default function Leaderboard({ achievements, members }: { achievements: A
               <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] text-subtle">▾</span>
             </label>
           )}
-          <label>
+          <label className="relative">
             <span className="sr-only">Search the leaderboard</span>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search name or company…"
-              className="w-56 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-ink outline-none transition placeholder:text-subtle focus:border-accent/50"
+              className="w-56 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-4 pr-8 text-sm text-ink outline-none transition placeholder:text-subtle focus:border-accent/50"
             />
+            {q && (
+              <button
+                type="button"
+                onClick={() => setQ("")}
+                aria-label="Clear leaderboard search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-subtle transition hover:text-ink"
+              >
+                ✕
+              </button>
+            )}
           </label>
         </div>
       </div>

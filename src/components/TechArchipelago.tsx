@@ -50,8 +50,9 @@ function DomainPanel({
         role="dialog"
         aria-modal="true"
         aria-labelledby="domain-title"
+        data-lenis-prevent
         transition={{ duration: 0.42, ease: EASE }}
-        className="glass-strong relative max-h-[88svh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+        className="glass-strong relative max-h-[88svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl p-6 sm:p-8"
       >
         <button
           ref={close}
@@ -173,7 +174,7 @@ export default function TechArchipelago({ members = [] }: { members?: Member[] }
               Four wings. <span className="text-gradient">One community.</span>
             </>
           }
-          sub="The CodeBreakers operates across four domains—Tech, Graphics, Socials & Content, and Events & PR."
+          sub="Four student-run wings—Tech, Graphics, Socials & Content, and Events & PR—working side by side on everything we put out."
         />
         <Reveal className="mb-10 hidden md:mb-16 md:block">
           <span className="text-xs text-subtle">Select a domain to view tracks &amp; leads</span>

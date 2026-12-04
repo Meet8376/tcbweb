@@ -13,7 +13,7 @@ function sha(s: string) {
   return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
 }
 
-function Row({ k, v, placeholder = "Archive record · editable in /admin" }: { k: string; v?: string; placeholder?: string }) {
+function Row({ k, v, placeholder = "Archive record" }: { k: string; v?: string; placeholder?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-white/5 py-2.5 last:border-0">
       <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-subtle">{k}</span>
@@ -82,7 +82,7 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
               Every era, <span className="text-gradient">archived.</span>
             </>
           }
-          sub="A timeline of The CodeBreakers' Presidents, Vice Presidents, Teachers-in-Charge, and key milestones across sessions."
+          sub="Presidents, Vice Presidents, Teachers-in-Charge, and milestones from every session of the club."
         />
 
         {/* Quick-jump chronological era bar */}

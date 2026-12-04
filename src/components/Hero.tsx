@@ -18,11 +18,11 @@ const HeroScene = dynamic(() => import("./three/HeroScene"), {
 });
 
 const lines = [
-  "Hey! I'm TCB's mascot.",
-  "Click me to spin around.",
-  "Check the 2K23–2K26 years on the back of my hoodie.",
-  "Scroll down for the 3D Events Grand Prix.",
-  "Tech · Graphics · Socials & Content · Events & PR",
+  "Hey, welcome to TCB.",
+  "Tap me to do a 360.",
+  "Flip my hoodie for 2K23–2K26.",
+  "Scroll down for the 3D track.",
+  "Tech · Graphics · Socials · Events",
 ];
 
 export default function Hero({ session }: { session: string }) {
@@ -114,8 +114,8 @@ export default function Hero({ session }: { session: string }) {
             transition={{ duration: 0.78, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[1.12rem]"
           >
-            A student-led community at RBU Nagpur building software, hosting hackathons, and creating across Tech,
-            Graphics, Socials &amp; Content, and Events &amp; PR.
+            Students at RBU Nagpur writing code, designing posters, running campus hackathons, and learning together
+            across Tech, Graphics, Socials &amp; Content, and Events &amp; PR.
           </motion.p>
 
           <motion.div

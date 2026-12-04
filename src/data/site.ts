@@ -10,7 +10,7 @@ export const site = {
   tagline: "Breaking Codes, Creating Minds.",
   college: "Ramdeobaba University · Nagpur",
   about:
-    "The CodeBreakers is a student-led developer and creative community at Ramdeobaba University, Nagpur. Built across four core domains—Tech, Graphics, Socials & Content, and Events & PR—every member has a space to engineer real software, design bold visuals, tell compelling stories, and run flagship campus experiences.",
+    "The CodeBreakers is Ramdeobaba University's student tech club. Across Tech, Graphics, Socials & Content, and Events & PR, students build real software, design posters and UI, run our channels, and pull off some of Nagpur's busiest hackathons.",
   socials: {
     instagram: { label: "@thecodebreakers", href: "https://www.instagram.com/thecodebreakers/" },
     linkedin: { label: "thecodebreakers-rcoem", href: "https://www.linkedin.com/company/thecodebreakers-rcoem/" },
@@ -49,7 +49,7 @@ export const domains: Domain[] = [
     title: "Tech",
     tagline: "Engineering, algorithms, AI & Web3",
     blurb:
-      "The core engineering engine of TCB. From full-stack web apps and timed competitive programming contests to machine learning models, blockchain dApps, and open-source campus tools.",
+      "The engineering side of TCB. From full-stack web apps and timed coding contests to machine learning projects, Web3 experiments, and student tools.",
     tracks: [
       { name: "Web Development", detail: "Modern full-stack apps with React, Next.js, Tailwind & Node.js" },
       { name: "Competitive Programming", detail: "DSA, timed contests, Codeforces & ICPC problem-solving" },
@@ -66,7 +66,7 @@ export const domains: Domain[] = [
     title: "Graphics",
     tagline: "Visual systems, UI/UX & 3D craft",
     blurb:
-      "Designing what language cannot articulate. We craft posters, event branding, UI prototypes, motion graphics, and 3D assets that give every TCB initiative an unmistakable visual identity.",
+      "The visual crew behind the club. Everything from event branding, posters, and club hoodies to Figma UI prototypes and 3D renders starts here.",
     tracks: [
       { name: "Brand & Visual Identity", detail: "Event themes, logos, color systems & merch hoodies" },
       { name: "UI / UX & Prototyping", detail: "Interactive product interfaces and web showcase layouts" },
@@ -82,7 +82,7 @@ export const domains: Domain[] = [
     title: "Socials & Content",
     tagline: "Storytelling, editorial & digital voice",
     blurb:
-      "The voice and narrative pulse of the club. We write technical blogs, event scripts, captions, and run high-reach social reels and digital campaigns that connect developers across campus.",
+      "The people behind the mic and the feed. We write scripts, tech blogs, and event copy, shoot reels, and keep the campus community plugged in.",
     tracks: [
       { name: "Content & Copywriting", detail: "Event narratives, scripts, announcements & editorial blogs" },
       { name: "Social Media & Reels", detail: "Short-form video campaigns, recaps & community highlights" },
@@ -98,7 +98,7 @@ export const domains: Domain[] = [
     title: "Events & PR",
     tagline: "Hackathons, operations & campus outreach",
     blurb:
-      "Turning ideas into unforgettable campus experiences. From 800+ participant hackathons and 3-day tech carnivals to public relations, sponsorships, and seamless stage execution.",
+      "The team that gets 800-person hackathons across the finish line—handling publicity, sponsorships, stage hosting, logistics, and event-day energy.",
     tracks: [
       { name: "Flagship Hackathons", detail: "End-to-end execution of Hacksphere, Code Construct & FizzBuzz" },
       { name: "Public Relations & Outreach", detail: "Publicity drives, campus partnerships & external outreach" },

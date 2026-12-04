@@ -295,7 +295,7 @@ const events: ClubEvent[] = [
     date: "2026",
     year: "2026",
     description:
-      "The engines are warming up. Our next flagship campus event is currently being engineered in the TCB pit lane — stay tuned for what we unveil next.",
+      "Engines on. Our next campus event is already in the works—stay tuned to see what we drop next.",
     stats: [{ label: "Status", value: "In the works" }],
     upcoming: true,
   },

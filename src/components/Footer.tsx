@@ -22,10 +22,10 @@ export default function Footer({ session }: { session: string }) {
 
             <span className="eyebrow">{site.college}</span>
             <TorchTitle className="section-title mx-auto mt-3 max-w-3xl text-4xl sm:text-6xl">
-              Breaking Codes. <span className="text-gradient">Creating Minds.</span>
+              Keep breaking codes. <span className="text-gradient">Keep creating.</span>
             </TorchTitle>
             <p className="mx-auto mt-4 max-w-xl text-muted">
-              Official showcase of {site.name} across Tech, Graphics, Socials &amp; Content, and Events &amp; PR.
+              Built by {site.name} at RBU Nagpur. Explore our four wings, check past events, or say hi on socials.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href="#top" className="btn-primary">
@@ -78,7 +78,7 @@ export default function Footer({ session }: { session: string }) {
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-subtle sm:flex-row sm:px-8">
-        <span>© {session} The CodeBreakers Club. All rights reserved.</span>
+        <span>© {session.replace("-", "–")} The CodeBreakers Club. All rights reserved.</span>
         <span>Ramdeobaba University · Nagpur</span>
       </div>
     </footer>
