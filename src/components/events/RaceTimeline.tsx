@@ -190,15 +190,15 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
                   <div className="text-4xl">🏁</div>
                   <h3 className="font-display text-3xl font-semibold">Lap complete.</h3>
                   <p className="text-sm text-muted">
-                    From FizzBuzz 2.0 to Code Construct — keep scrolling to explore our tenure history and winners
-                    leaderboard.
+                    From FizzBuzz 2.0 to Code Construct — keep scrolling to explore our tenure history and member
+                    achievements.
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button type="button" onClick={() => scrollToId("history")} className="btn-primary">
                       Club History
                     </button>
-                    <button type="button" onClick={() => scrollToId("leaderboard")} className="btn-ghost">
-                      Leaderboard
+                    <button type="button" onClick={() => scrollToId("achievements")} className="btn-ghost">
+                      Achievements
                     </button>
                   </div>
                 </div>

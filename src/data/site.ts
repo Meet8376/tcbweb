@@ -25,7 +25,7 @@ export const nav = [
   { id: "domains", label: "Domains" },
   { id: "events", label: "Events" },
   { id: "history", label: "History" },
-  { id: "leaderboard", label: "Leaderboard" },
+  { id: "achievements", label: "Achievements" },
   { id: "team", label: "Team" },
 ] as const;
 

@@ -22,7 +22,7 @@ export const STOPS: Stop[] = [
   { id: "domains", name: "Domains", short: "Domains", lane: "right" },
   { id: "events", name: "Events Grand Prix", short: "Events", lane: "left" },
   { id: "history", name: "Club History", short: "History", lane: "right" },
-  { id: "leaderboard", name: "Leaderboard", short: "Leaderboard", lane: "left" },
+  { id: "achievements", name: "Achievements", short: "Achievements", lane: "left" },
   { id: "team", name: "The Team", short: "Team", lane: "right" },
   { id: "finish", name: "The End", short: "Finish", lane: "center" },
 ];
