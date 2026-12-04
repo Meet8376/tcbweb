@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { site } from "@/data/site";
 import { checkpointU, eventColor } from "@/lib/content/derive";
 import type { ClubEvent } from "@/lib/content/types";
+import { scrollToId } from "@/lib/scroll";
 import type { MinimapData, RaceEvent, RaceState } from "./RaceScene";
 
 const RaceScene = dynamic(() => import("./RaceScene"), {
@@ -139,14 +139,14 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
           <div className="mx-auto max-w-7xl">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
-              <span className="eyebrow">Island 04 · Events Grand Prix</span>
+              <span className="eyebrow">Sector 04 · Events Grand Prix</span>
             </div>
             <h2 className="section-title mt-3 text-4xl text-gradient-soft sm:text-5xl md:text-6xl">
               Every event. <span className="text-gradient">One lap.</span>
             </h2>
             <p className="mt-2 hidden max-w-md text-sm text-muted sm:block">
-              Byte swaps the ship for the race car here. Scroll to drive through every TCB checkpoint since 2024; hover a
-              checkpoint below for a preview, click to jump.
+              Scroll to drive the TCB-01 racer through every club event checkpoint since 2024; hover a checkpoint below
+              for a preview, or click to jump.
             </p>
           </div>
         </div>
@@ -189,11 +189,17 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
                   <div className="text-4xl">🏁</div>
                   <h3 className="font-display text-3xl font-semibold">Lap complete.</h3>
                   <p className="text-sm text-muted">
-                    That&apos;s our story so far. The next lap starts with you. Follow us so you&apos;re on the grid when registrations open.
+                    Every flagship hackathon, carnival, and AI workshop from 2024 onward — continue down the circuit to
+                    explore TCB&apos;s tenure archive and hall of fame.
                   </p>
-                  <a href={site.socials.instagram.href} target="_blank" rel="noreferrer" className="btn-primary">
-                    Get on the grid
-                  </a>
+                  <div className="flex flex-wrap gap-2.5">
+                    <button type="button" onClick={() => scrollToId("history")} className="btn-primary">
+                      History Archive
+                    </button>
+                    <button type="button" onClick={() => scrollToId("leaderboard")} className="btn-ghost">
+                      Leaderboard
+                    </button>
+                  </div>
                 </div>
               )}
             </motion.div>

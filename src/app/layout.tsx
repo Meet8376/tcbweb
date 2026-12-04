@@ -13,16 +13,16 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 export const metadata: Metadata = {
   title: "The CodeBreakers Club · Breaking Codes, Creating Minds",
   description:
-    "The CodeBreakers Club (TCB), Ramdeobaba University, Nagpur. Hackathons, workshops, competitive programming, design and a community of builders.",
+    "The CodeBreakers Club (TCB) showcase, Ramdeobaba University, Nagpur. Hackathons, workshops, competitive programming, design, achievements and our crew.",
   openGraph: {
     title: "The CodeBreakers Club",
-    description: "Breaking Codes, Creating Minds. Meet Byte, race through our events and meet the crew.",
+    description: "Breaking Codes, Creating Minds. Explore TCB's domains, race through our events, and meet our builders.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121212",
+  themeColor: "#080c12",
 };
 
 /**

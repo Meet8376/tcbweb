@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Left cyan tile with { -->
+  <path d="M20 10H59L36 82H20C15.5817 82 12 78.4183 12 74V18C12 13.5817 15.5817 10 20 10Z" fill="#10C4CF"/>
+  <path d="M40.5 24.5H36C31.5 24.5 29.5 27 29.5 31.5V39.5C29.5 43.2 27.6 45.2 23.5 46C27.6 46.8 29.5 48.8 29.5 52.5V60.5C29.5 65 31.5 67.5 36 67.5H38.5" stroke="#F4F8FA" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right deep-navy tile with } -->
+  <path d="M65 18H80C84.4183 18 88 21.5817 88 26V82C88 86.4183 84.4183 90 80 90H42L65 18Z" fill="#071D30" stroke="#10C4CF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M59.5 32.5H64C68.5 32.5 70.5 35 70.5 39.5V47.5C70.5 51.2 72.4 53.2 76.5 54C72.4 54.8 70.5 56.8 70.5 60.5V68.5C70.5 73 68.5 75.5 64 75.5H57.5" stroke="#F4F8FA" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

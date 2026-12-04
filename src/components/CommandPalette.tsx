@@ -136,7 +136,7 @@ export default function CommandPalette({
           run: go("events"),
         }),
       ),
-      { id: "l-theme", group: "Links", label: "Switch theme", hint: "Azure ⇄ Ink & Gold", keywords: "theme colour color palette dark gold ink azure", icon: <span className="h-3.5 w-3.5 rounded-full" style={{ background: "conic-gradient(from 225deg, #13cdce 0 50%, #c9a86a 50% 100%)" }} />, run: toggleTheme },
+      { id: "l-theme", group: "Links", label: "Switch theme", hint: "Circuit ⇄ Pit Gold", keywords: "theme colour color palette dark gold ink circuit", icon: <span className="h-3.5 w-3.5 rounded-full" style={{ background: "conic-gradient(from 225deg, #13cdce 0 50%, #e2b86b 50% 100%)" }} />, run: toggleTheme },
       { id: "l-ig", group: "Links", label: "Instagram", hint: site.socials.instagram.label, external: true, icon: <IconInstagram className="h-4 w-4" />, run: link(site.socials.instagram.href) },
       { id: "l-li", group: "Links", label: "LinkedIn", hint: site.socials.linkedin.label, external: true, icon: <IconLinkedIn className="h-4 w-4" />, run: link(site.socials.linkedin.href) },
       { id: "l-x", group: "Links", label: "X", hint: site.socials.x.label, keywords: "twitter", external: true, icon: <IconX className="h-4 w-4" />, run: link(site.socials.x.href) },

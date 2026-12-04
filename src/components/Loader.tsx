@@ -3,10 +3,11 @@
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { SCENES } from "./loader/scenes";
+import { ClubLogoMark } from "./ui/Icons";
 
 /** Time each team scene stays on screen in the full intro. */
 const SCENE_MS = 1150;
-/** Repeat visits in the same tab: just Byte and a quick count to 100. */
+/** Repeat visits in the same tab: just the mascot scene and a quick count to 100. */
 const QUICK_MS = 1000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,9 +23,8 @@ function Check() {
 
 /**
  * Intro screen, drawn in code: a card that walks through the club's teams (tech, graphics,
- * content, events, socials) and ends with Byte waving, with a % counter, team chips and a
- * progress bar. First visit in a tab: about 7.4 s. Repeat visits: about 1.2 s with Byte only.
- * Reduced motion: a short logo fade. Always skippable.
+ * content, events, socials) and ends with the TCB mascot waving, with a % counter, team chips
+ * and a progress bar.
  */
 export default function Loader() {
   const [mode, setMode] = useState<Mode>("pending");
@@ -116,8 +116,8 @@ export default function Loader() {
 
           {mode === "still" && (
             <div className="relative flex flex-col items-center gap-3">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-azure font-mono text-base font-bold text-accent">
-                {"</>"}
+              <span className="grid h-16 w-16 place-items-center rounded-2xl border border-accent/30 bg-azure p-2.5 shadow-[0_0_28px_rgb(19_205_206/0.35)]">
+                <ClubLogoMark className="h-full w-full" />
               </span>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-subtle">The CodeBreakers</span>
             </div>
@@ -134,13 +134,13 @@ export default function Loader() {
               {/* header */}
               <div className="flex items-end justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/30 bg-azure font-mono text-sm font-bold text-accent">
-                    {"</>"}
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-accent/30 bg-azure p-1.5 shadow-[0_0_24px_-6px_rgb(19_205_206/0.4)]">
+                    <ClubLogoMark className="h-full w-full" />
                   </span>
                   <div className="leading-none">
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">The</p>
                     <p className="mt-1 font-display text-xl font-semibold text-ink sm:text-2xl">CodeBreakers</p>
-                    <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.24em] text-accent/80">Preparing your visit</p>
+                    <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.24em] text-accent/80">Preparing club showcase</p>
                   </div>
                 </div>
                 <p className="font-mono text-4xl font-semibold tabular-nums leading-none text-ink sm:text-5xl">

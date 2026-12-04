@@ -13,7 +13,7 @@ export default function Nav() {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  // Show ⌘K on Apple devices; the server renders "Ctrl K".
+
   const mac = useSyncExternalStore(
     noop,
     () => /Mac|iPhone|iPad/.test(navigator.platform),
@@ -48,8 +48,8 @@ export default function Nav() {
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className={`flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-4 pr-2 transition-all duration-500 ${
-          scrolled ? "glass-strong" : "border border-transparent"
+        className={`flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-3 pr-2 transition-all duration-500 ${
+          scrolled ? "glass-strong" : "border border-white/[0.06] bg-surface/40 backdrop-blur-md"
         }`}
       >
         <a href="#top" aria-label="The CodeBreakers home">
@@ -68,7 +68,7 @@ export default function Nav() {
                 {active === n.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.07]"
+                    className="absolute inset-0 -z-10 rounded-full border border-accent/25 bg-accent/10"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -79,13 +79,13 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 transition-colors hover:border-white/25" />
+          <ThemeToggle className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 transition-colors hover:border-accent/40" />
           <button
             type="button"
             onClick={openPalette}
-            aria-label="Search the site"
+            aria-label="Search the showcase"
             aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-            className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 py-2 pl-3 pr-2 text-sm text-muted transition-colors hover:border-white/20 hover:text-ink md:inline-flex"
+            className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 py-2 pl-3 pr-2 text-sm text-muted transition-colors hover:border-accent/30 hover:text-ink md:inline-flex"
           >
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
               <circle cx="11" cy="11" r="7" />
@@ -99,7 +99,7 @@ export default function Nav() {
           <button
             type="button"
             onClick={openPalette}
-            aria-label="Search the site"
+            aria-label="Search the showcase"
             className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 md:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
@@ -107,15 +107,6 @@ export default function Nav() {
               <path d="m20 20-3.5-3.5" />
             </svg>
           </button>
-          <a
-            href={site.socials.instagram.href}
-            target="_blank"
-            rel="noreferrer"
-            data-magnetic
-            className="hidden rounded-full bg-ink px-4 py-2 text-sm font-semibold text-canvas transition-[translate] duration-300 ease-out sm:inline-flex"
-          >
-            Join us
-          </a>
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
@@ -132,7 +123,7 @@ export default function Nav() {
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            className="glass-strong absolute inset-x-3 top-[4.5rem] rounded-3xl p-3 md:hidden"
+            className="glass-strong absolute inset-x-3 top-[4.75rem] rounded-3xl p-3 md:hidden"
           >
             {nav.map((n) => (
               <a
@@ -149,14 +140,9 @@ export default function Nav() {
               withLabel
               className="w-full rounded-2xl px-4 py-3.5 text-left text-lg font-medium hover:bg-white/5"
             />
-            <a
-              href={site.socials.instagram.href}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary mt-2 w-full justify-center"
-            >
-              Join us on Instagram
-            </a>
+            <div className="mt-2 rounded-2xl border border-white/5 bg-white/[0.02] px-4 py-3 font-mono text-xs text-subtle">
+              {site.name} · {site.college}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

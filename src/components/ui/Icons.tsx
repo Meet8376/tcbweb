@@ -1,7 +1,15 @@
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
-const base = { width: 20, height: 20, fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+const base = {
+  width: 20,
+  height: 20,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.7,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
 
 export const IconArrow = (p: P) => (
   <svg viewBox="0 0 24 24" {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -66,16 +74,53 @@ export function DomainIcon({ name, ...p }: P & { name: string }) {
   );
 }
 
-export function Logo({ className = "" }: { className?: string }) {
+/** Official TCB `{/}` split-badge club logo mark. */
+export function ClubLogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <span className="relative grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-accent to-azure p-[1.5px]">
-        <span className="grid h-full w-full place-items-center rounded-[10px] bg-canvas font-mono text-[11px] font-bold text-accent">
-          {"</>"}
-        </span>
+    <svg viewBox="0 0 100 100" fill="none" className={className} aria-hidden>
+      <path
+        d="M20 10H59L36 82H20C15.5817 82 12 78.4183 12 74V18C12 13.5817 15.5817 10 20 10Z"
+        fill="#10C4CF"
+      />
+      <path
+        d="M40.5 24.5H36C31.5 24.5 29.5 27 29.5 31.5V39.5C29.5 43.2 27.6 45.2 23.5 46C27.6 46.8 29.5 48.8 29.5 52.5V60.5C29.5 65 31.5 67.5 36 67.5H38.5"
+        stroke="#F4F8FA"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M65 18H80C84.4183 18 88 21.5817 88 26V82C88 86.4183 84.4183 90 80 90H42L65 18Z"
+        fill="#071D30"
+        stroke="rgb(255 255 255 / 0.24)"
+        strokeWidth="2"
+      />
+      <path
+        d="M59.5 32.5H64C68.5 32.5 70.5 35 70.5 39.5V47.5C70.5 51.2 72.4 53.2 76.5 54C72.4 54.8 70.5 56.8 70.5 60.5V68.5C70.5 73 68.5 75.5 64 75.5H57.5"
+        stroke="#F4F8FA"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function Logo({ className = "", showSub = false }: { className?: string; showSub?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] p-1 shadow-[0_0_24px_-6px_rgb(19_205_206/0.45)]">
+        <ClubLogoMark className="h-full w-full" />
       </span>
-      <span className="font-display text-[15px] font-semibold tracking-tight">
-        TheCode<span className="text-accent">Breakers</span>
+      <span className="flex flex-col leading-none">
+        <span className="font-display text-[15px] font-semibold tracking-tight text-ink">
+          TheCode<span className="text-accent">Breakers</span>
+        </span>
+        {showSub && (
+          <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-subtle">
+            RBU Nagpur
+          </span>
+        )}
       </span>
     </span>
   );

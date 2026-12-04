@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { scrollToId } from "@/lib/scroll";
 import {
+  CAR_LINE,
   ROUTE_MIN_WIDTH,
-  SHIP_LINE,
   STOPS,
   activeStop,
   buildRoute,
@@ -14,13 +14,13 @@ import {
   type StopBox,
 } from "@/lib/voyage";
 import IslandNavigation from "./IslandNavigation";
-import PirateShip from "./PirateShip";
+import RacecarSprite from "./RacecarSprite";
 
-/** Ship sprite on the route: the viewBox is 122 × 60 with the ship's centre at (82, 30). */
-const SHIP_SCALE = 0.76;
+/** Racecar sprite scale along the track margin: viewBox is 130 × 60 with car center at (86, 30). */
+const CAR_SCALE = 0.78;
 
-/** One island of the route: a small floating platform with a beacon that lights up as the ship approaches. */
-function DigitalIsland({
+/** One sector checkpoint gate along the margin circuit. */
+function SectorGate({
   index,
   name,
   side,
@@ -35,10 +35,11 @@ function DigitalIsland({
 }) {
   const labelSide =
     side === "left"
-      ? "left-full top-1/2 ml-1 -translate-y-1/2"
+      ? "left-full top-1/2 ml-1.5 -translate-y-1/2"
       : side === "right"
-        ? "right-full top-1/2 mr-1 -translate-y-1/2"
-        : "left-1/2 top-full mt-1 -translate-x-1/2";
+        ? "right-full top-1/2 mr-1.5 -translate-y-1/2"
+        : "left-1/2 top-full mt-1.5 -translate-x-1/2";
+
   return (
     <button
       ref={setRef}
@@ -46,24 +47,24 @@ function DigitalIsland({
       tabIndex={-1}
       onClick={onClick}
       data-state="ahead"
-      className="voyage-island group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 p-1"
-      aria-label={`Sail to ${name}`}
+      className="sector-gate group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 p-1"
+      aria-label={`Drive to ${name}`}
     >
       <svg viewBox="0 0 72 56" className="h-12 w-[62px] overflow-visible" aria-hidden>
-        <ellipse cx="36" cy="40" rx="30" ry="10" className="voyage-island-glow fill-accent/25" />
-        {/* platform side + top */}
-        <path d="M10 33 L10 38 Q36 50 62 38 L62 33 Z" className="fill-surface stroke-accent/40" strokeWidth="0.8" />
-        <ellipse cx="36" cy="33" rx="26" ry="8.5" className="fill-raised stroke-accent/70" strokeWidth="1" />
-        {/* circuit traces on the deck */}
-        <path d="M18 33 H28 L31 30 H40 M44 35 H54" className="fill-none stroke-accent/40" strokeWidth="0.8" />
-        <circle cx="18" cy="33" r="1" className="fill-accent/70" />
-        <circle cx="54" cy="35" r="1" className="fill-accent/70" />
-        {/* beacon tower */}
-        <path d="M33 31 L34.5 14 H37.5 L39 31 Z" className="fill-surface stroke-ink/40" strokeWidth="0.8" />
-        <circle cx="36" cy="12" r="7" className="voyage-beacon-halo fill-highlight/25" />
-        <circle cx="36" cy="12" r="3.2" className="voyage-beacon fill-highlight" />
+        <ellipse cx="36" cy="40" rx="28" ry="9" className="sector-gate-glow fill-accent/25" />
+        {/* hexagonal telemetry pit pad */}
+        <path d="M12 34 L22 25 H50 L60 34 L50 43 H22 Z" className="fill-raised stroke-accent/70" strokeWidth="1" />
+        <path d="M12 34 V38 L22 47 H50 L60 38 V34 L50 43 H22 Z" className="fill-surface stroke-accent/35" strokeWidth="0.8" />
+        {/* checkered apex markers */}
+        <rect x="24" y="32" width="4" height="4" className="fill-ink/80" />
+        <rect x="28" y="36" width="4" height="4" className="fill-ink/80" />
+        <rect x="44" y="32" width="4" height="4" className="fill-accent/70" />
+        {/* telemetry pylon + pulsing light */}
+        <path d="M34 32 L35 15 H37 L38 32 Z" className="fill-surface stroke-ink/40" strokeWidth="0.8" />
+        <circle cx="36" cy="12" r="7" className="sector-beacon-halo fill-highlight/25" />
+        <circle cx="36" cy="12" r="3.2" className="sector-beacon fill-highlight" />
       </svg>
-      <span className="pointer-events-none absolute left-1/2 top-[64%] -translate-x-1/2 font-mono text-[9px] font-semibold text-ink/70">
+      <span className="pointer-events-none absolute left-1/2 top-[64%] -translate-x-1/2 font-mono text-[9px] font-semibold text-ink/75">
         {String(index).padStart(2, "0")}
       </span>
       <span
@@ -76,10 +77,8 @@ function DigitalIsland({
 }
 
 /**
- * The voyage controller. One loop reads the scroll position and drives everything that
- * depends on it: the ship on the route (wide screens), the lit part of the route, the island
- * beacons, the compact island navigation and the vertical rail used on smaller screens. One
- * route, one ship, one source of progress.
+ * The TCB Circuit controller. Reads scroll position to drive the margin racecar,
+ * illuminated telemetry line, sector beacons, and bottom sector switcher.
  */
 export default function VoyageRoute() {
   const [route, setRoute] = useState<Route | null>(null);
@@ -89,16 +88,15 @@ export default function VoyageRoute() {
   const [showNav, setShowNav] = useState(false);
 
   const routeRef = useRef<Route | null>(null);
-  const islandYs = useRef<number[]>([]);
-  const islandEls = useRef<(HTMLButtonElement | null)[]>([]);
-  const ship = useRef<HTMLDivElement>(null);
+  const sectorYs = useRef<number[]>([]);
+  const sectorEls = useRef<(HTMLButtonElement | null)[]>([]);
+  const car = useRef<HTMLDivElement>(null);
   const revealOuter = useRef<HTMLDivElement>(null);
   const revealInner = useRef<HTMLDivElement>(null);
-  const railShip = useRef<HTMLDivElement>(null);
+  const railCar = useRef<HTMLDivElement>(null);
   const railFill = useRef<HTMLDivElement>(null);
   const pillFill = useRef<HTMLSpanElement>(null);
 
-  // Measure the sections and rebuild the route whenever the layout changes.
   useEffect(() => {
     const mq = window.matchMedia(`(min-width: ${ROUTE_MIN_WIDTH}px)`);
     let raf = 0;
@@ -123,7 +121,7 @@ export default function VoyageRoute() {
         const w = document.documentElement.clientWidth;
         const r = buildRoute(boxes, w);
         routeRef.current = r;
-        islandYs.current = r.islands.map((i) => i.y);
+        sectorYs.current = r.sectors.map((i) => i.y);
         setRoute(r);
         setSize({ w, h: Math.ceil(r.endY + 120) });
         setWide(mq.matches);
@@ -143,7 +141,6 @@ export default function VoyageRoute() {
     };
   }, []);
 
-  // The single animation loop.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -162,10 +159,9 @@ export default function VoyageRoute() {
       last = now;
       const vh = window.innerHeight;
       const sy = window.scrollY;
-      const reading = sy + vh * SHIP_LINE;
-      const ys = islandYs.current;
+      const reading = sy + vh * CAR_LINE;
+      const ys = sectorYs.current;
 
-      // Which island we're at, and progress between islands (for the rail and the pill).
       if (ys.length) {
         const idx = activeStop(ys, reading);
         if (idx !== lastActive) {
@@ -179,12 +175,11 @@ export default function VoyageRoute() {
           const span = Math.max(ys[idx + 1] - ys[idx], 1);
           f = (idx + Math.min(1, Math.max(0, (reading - ys[idx]) / span))) / (n - 1);
         }
-        if (railShip.current) railShip.current.style.top = `${(f * 100).toFixed(2)}%`;
+        if (railCar.current) railCar.current.style.top = `${(f * 100).toFixed(2)}%`;
         if (railFill.current) railFill.current.style.transform = `scaleY(${f.toFixed(4)})`;
         if (pillFill.current) pillFill.current.style.transform = `scaleX(${f.toFixed(4)})`;
       }
 
-      // Show the compact navigation once past the hero, but not over the Events Grand Prix HUD.
       const ev = document.getElementById("events")?.getBoundingClientRect();
       const covered = ev ? ev.top < vh * 0.5 && ev.bottom > vh * 0.5 : false;
       const show = sy > vh * 0.5 && !covered && !document.getElementById("tcb-loader");
@@ -192,35 +187,33 @@ export default function VoyageRoute() {
         lastShow = show;
         setShowNav(show);
       }
-      // In the Events Grand Prix Byte drives the race car, so the ship docks out of sight
-      // until the lap is over (one Byte vehicle on screen at a time).
+
+      // Inside the 3D Events Grand Prix the full-screen 3D racer takes over, so the 2D margin racer enters pit lane
       const racing = ev ? ev.top < vh * 0.35 && ev.bottom > vh * 0.65 : false;
       if (racing !== lastRacing) {
         lastRacing = racing;
         const o = racing ? "0" : "1";
-        if (ship.current) ship.current.style.opacity = o;
-        if (railShip.current) railShip.current.style.opacity = o;
+        if (car.current) car.current.style.opacity = o;
+        if (railCar.current) railCar.current.style.opacity = o;
       }
 
-      // The ship on the route.
       const r = routeRef.current;
-      const sh = ship.current;
-      if (r && sh) {
+      const c = car.current;
+      if (r && c) {
         const target = lengthAtY(r, reading);
         if (s < 0) s = target;
         const diff = target - s;
         if (Math.abs(diff) > 0.5) dir = diff > 0 ? 1 : -1;
-        s += reduce ? diff : diff * (1 - Math.exp(-dt * 5));
+        s += reduce ? diff : diff * (1 - Math.exp(-dt * 6));
         const p = pointAt(r, s);
         const heading = p.angle + (dir < 0 ? Math.PI : 0);
         let da = heading - angle;
         da = Math.atan2(Math.sin(da), Math.cos(da));
-        angle += reduce ? da : da * (1 - Math.exp(-dt * 7));
-        const bob = reduce ? 0 : Math.sin(now / 520) * 1.5;
-        const roll = reduce ? 0 : Math.sin(now / 760) * 0.035;
-        sh.style.transform = `translate3d(${p.x.toFixed(1)}px, ${(p.y + bob).toFixed(1)}px, 0) rotate(${(angle + roll).toFixed(4)}rad)`;
+        angle += reduce ? da : da * (1 - Math.exp(-dt * 9));
+        // Subtle road vibration only when moving
+        const speedJitter = reduce || Math.abs(diff) < 1 ? 0 : Math.sin(now / 70) * 0.6;
+        c.style.transform = `translate3d(${p.x.toFixed(1)}px, ${(p.y + speedJitter).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad)`;
 
-        // Light the route up to the ship (two counter-moving transforms; no repaint of the line).
         if (Math.abs(p.y - lastReveal) > 0.5 && revealOuter.current && revealInner.current) {
           lastReveal = p.y;
           const h = revealOuter.current.offsetHeight;
@@ -228,11 +221,10 @@ export default function VoyageRoute() {
           revealInner.current.style.transform = `translate3d(0, ${(h - p.y).toFixed(1)}px, 0)`;
         }
 
-        // Island beacons: dim ahead, glowing as the ship approaches, lit once reached.
-        for (let i = 0; i < r.islands.length; i++) {
-          const el = islandEls.current[i];
+        for (let i = 0; i < r.sectors.length; i++) {
+          const el = sectorEls.current[i];
           if (!el) continue;
-          const dy = r.islands[i].y - p.y;
+          const dy = r.sectors[i].y - p.y;
           const st = dy <= 24 ? "reached" : dy < vh * 0.7 ? "near" : "ahead";
           if (states[i] !== st) {
             states[i] = st;
@@ -256,42 +248,42 @@ export default function VoyageRoute() {
           className="pointer-events-none absolute left-0 top-0 z-[5] w-full overflow-hidden"
           style={{ height: size.h }}
         >
-          {/* the whole route, faint and dotted */}
+          {/* asphalt track lane + dashed racing line */}
           <svg className="absolute left-0 top-0" width={size.w} height={size.h} aria-hidden>
-            <path d={route.d} fill="none" className="stroke-accent/[0.07]" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={route.d} fill="none" className="stroke-accent/30" strokeWidth={1.6} strokeDasharray="1.5 9" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={route.d} fill="none" className="stroke-white/[0.04]" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={route.d} fill="none" className="stroke-accent/25" strokeWidth={1.6} strokeDasharray="3 9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {/* the sailed part, solid; revealed up to the ship */}
+          {/* driven telemetry trace revealed behind the racecar */}
           <div ref={revealOuter} className="absolute left-0 top-0 w-full overflow-hidden will-change-transform" style={{ height: size.h }}>
             <div ref={revealInner} className="absolute left-0 top-0 w-full will-change-transform" style={{ height: size.h }}>
               <svg className="absolute left-0 top-0" width={size.w} height={size.h} aria-hidden>
-                <path d={route.d} fill="none" className="stroke-accent/20" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-                <path d={route.d} fill="none" className="stroke-accent" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={route.d} fill="none" className="stroke-accent/20" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={route.d} fill="none" className="stroke-accent" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
           </div>
 
-          {route.islands.map((isl, i) => (
-            <div key={STOPS[i].id} className="absolute" style={{ left: isl.x, top: isl.y }}>
-              <DigitalIsland
+          {route.sectors.map((sec, i) => (
+            <div key={STOPS[i].id} className="absolute" style={{ left: sec.x, top: sec.y }}>
+              <SectorGate
                 index={i + 1}
                 name={STOPS[i].name}
                 side={STOPS[i].lane}
                 onClick={() => jump(i)}
                 setRef={(el) => {
-                  islandEls.current[i] = el;
+                  sectorEls.current[i] = el;
                 }}
               />
             </div>
           ))}
 
-          {/* the ship (its origin is the hull's centre, so rotation follows the route) */}
-          <div ref={ship} className="absolute left-0 top-0 transition-opacity duration-500 will-change-transform" style={{ transform: "translate3d(-300px, -300px, 0)" }}>
+          {/* top-down TCB racecar (origin at car center 86,30) */}
+          <div ref={car} className="absolute left-0 top-0 transition-opacity duration-500 will-change-transform" style={{ transform: "translate3d(-300px, -300px, 0)" }}>
             <div
-              className="absolute drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)]"
-              style={{ left: -82 * SHIP_SCALE, top: -30 * SHIP_SCALE, width: 122 * SHIP_SCALE, height: 60 * SHIP_SCALE }}
+              className="absolute drop-shadow-[0_6px_12px_rgb(0_0_0/0.6)]"
+              style={{ left: -86 * CAR_SCALE, top: -30 * CAR_SCALE, width: 130 * CAR_SCALE, height: 60 * CAR_SCALE }}
             >
-              <PirateShip className="h-full w-full" />
+              <RacecarSprite className="h-full w-full" />
             </div>
           </div>
         </div>
@@ -302,7 +294,7 @@ export default function VoyageRoute() {
         show={showNav}
         wide={wide}
         onJump={jump}
-        railShip={railShip}
+        railCar={railCar}
         railFill={railFill}
         pillFill={pillFill}
       />

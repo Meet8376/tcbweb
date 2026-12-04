@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * "TCB-01": an original low-poly open-wheel racer in a matte navy-and-red livery,
- * with Byte (cat-eared helmet) in the cockpit. Forward is +z.
+ * "TCB-01": an open-wheel TCB motorsport racer in official Deep Navy (#071D30),
+ * TCB Cyan (#13CDCE) and Crisp White livery, driven by our spiky-teal-haired mascot
+ * wearing a matching cyan-crested racing helmet. Forward is +z.
  */
 
 import { useMemo, useRef, type RefObject } from "react";
@@ -12,24 +13,68 @@ import * as THREE from "three";
 
 export type Speedometer = { speed: number };
 
+function makeLiveryDecal() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext("2d")!;
+  g.translate(128, 128);
+  g.scale(1.8, 1.8);
+  g.translate(-50, -50);
+
+  g.fillStyle = "#10C4CF";
+  g.beginPath();
+  g.moveTo(20, 10);
+  g.lineTo(59, 10);
+  g.lineTo(36, 82);
+  g.lineTo(20, 82);
+  g.quadraticCurveTo(12, 82, 12, 74);
+  g.lineTo(12, 18);
+  g.quadraticCurveTo(12, 10, 20, 10);
+  g.closePath();
+  g.fill();
+
+  g.fillStyle = "#F4F8FA";
+  g.font = "900 42px monospace";
+  g.fillText("{", 22, 58);
+
+  g.fillStyle = "#0b243c";
+  g.beginPath();
+  g.moveTo(65, 18);
+  g.lineTo(80, 18);
+  g.quadraticCurveTo(88, 18, 88, 26);
+  g.lineTo(88, 82);
+  g.quadraticCurveTo(88, 90, 80, 90);
+  g.lineTo(42, 90);
+  g.closePath();
+  g.fill();
+
+  g.fillStyle = "#F4F8FA";
+  g.fillText("}", 56, 66);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export default function Car({ race }: { race: RefObject<Speedometer> }) {
   const wheels = useRef<(THREE.Group | null)[]>([]);
 
   const m = useMemo(
     () => ({
-      // Team livery: matte navy and deep red with a touch of muted yellow, no emissive "neon".
-      body: new THREE.MeshPhysicalMaterial({ color: "#1b2a4e", metalness: 0.35, roughness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.5 }),
-      accent: new THREE.MeshPhysicalMaterial({ color: "#b3202b", metalness: 0.25, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.5 }),
-      stripe: new THREE.MeshStandardMaterial({ color: "#b3202b", metalness: 0.2, roughness: 0.55 }),
-      nose: new THREE.MeshStandardMaterial({ color: "#c99a2e", metalness: 0.2, roughness: 0.5 }),
-      hub: new THREE.MeshStandardMaterial({ color: "#8a9099", metalness: 0.8, roughness: 0.35 }),
-      under: new THREE.MeshStandardMaterial({ color: "#141a2b", roughness: 0.7 }),
-      carbon: new THREE.MeshStandardMaterial({ color: "#0c0e13", metalness: 0.4, roughness: 0.5 }),
+      body: new THREE.MeshPhysicalMaterial({ color: "#071d30", metalness: 0.45, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.25 }),
+      accent: new THREE.MeshPhysicalMaterial({ color: "#13cdce", metalness: 0.25, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
+      stripe: new THREE.MeshStandardMaterial({ color: "#f4f7fa", metalness: 0.15, roughness: 0.4 }),
+      nose: new THREE.MeshStandardMaterial({ color: "#13cdce", emissive: "#13cdce", emissiveIntensity: 0.35, roughness: 0.3 }),
+      hub: new THREE.MeshStandardMaterial({ color: "#13cdce", metalness: 0.7, roughness: 0.25 }),
+      under: new THREE.MeshStandardMaterial({ color: "#09121d", roughness: 0.7 }),
+      carbon: new THREE.MeshStandardMaterial({ color: "#0c1017", metalness: 0.4, roughness: 0.5 }),
       tire: new THREE.MeshStandardMaterial({ color: "#111216", roughness: 0.9 }),
-      visor: new THREE.MeshPhysicalMaterial({ color: "#26303d", metalness: 0.6, roughness: 0.15, clearcoat: 1 }),
-      rainLight: new THREE.MeshStandardMaterial({ color: "#5a1014", emissive: "#a3161c", emissiveIntensity: 0.6 }),
-      helmet: new THREE.MeshPhysicalMaterial({ color: "#1b2a4e", roughness: 0.35, clearcoat: 0.8 }),
-      ear: new THREE.MeshPhysicalMaterial({ color: "#b3202b", roughness: 0.6 }),
+      visor: new THREE.MeshPhysicalMaterial({ color: "#0f293b", metalness: 0.85, roughness: 0.1, clearcoat: 1 }),
+      rainLight: new THREE.MeshStandardMaterial({ color: "#13cdce", emissive: "#13cdce", emissiveIntensity: 1.8, toneMapped: false }),
+      helmet: new THREE.MeshPhysicalMaterial({ color: "#f4f7fa", roughness: 0.25, clearcoat: 0.9 }),
+      crest: new THREE.MeshPhysicalMaterial({ color: "#25b6ac", roughness: 0.35, clearcoat: 0.5 }),
+      decal: new THREE.MeshBasicMaterial({ map: makeLiveryDecal(), transparent: true }),
     }),
     [],
   );
@@ -77,11 +122,15 @@ export default function Car({ race }: { race: RefObject<Speedometer> }) {
       <mesh position={[0, 0.3, 2.62]} material={m.nose}>
         <boxGeometry args={[0.16, 0.08, 0.2]} />
       </mesh>
-      {/* livery stripe */}
+      {/* crisp white + cyan racing stripes + {/} badge on nose */}
       <mesh position={[0, 0.605, 0.4]} material={m.stripe}>
-        <boxGeometry args={[0.08, 0.01, 1.6]} />
+        <boxGeometry args={[0.09, 0.01, 1.65]} />
       </mesh>
-      {/* sidepods */}
+      <mesh position={[0, 0.525, 1.55]} rotation={[-Math.PI / 2 + 0.16, 0, 0]} material={m.decal}>
+        <planeGeometry args={[0.34, 0.34]} />
+      </mesh>
+
+      {/* cyan sidepods */}
       {[-1, 1].map((s) => (
         <RoundedBox key={s} args={[0.48, 0.32, 1.35]} radius={0.12} position={[s * 0.55, 0.38, -0.15]} material={m.accent} />
       ))}
@@ -91,20 +140,21 @@ export default function Car({ race }: { race: RefObject<Speedometer> }) {
         <boxGeometry args={[0.24, 0.26, 0.32]} />
       </mesh>
 
-      {/* Byte in the cockpit */}
+      {/* Mascot driver in the cockpit: white helmet with spiky teal aero crest */}
       <group position={[0, 0.74, 0.38]}>
         <mesh material={m.helmet}>
           <sphereGeometry args={[0.2, 24, 24]} />
         </mesh>
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.11, 0.17, -0.02]} rotation={[0, 0, -s * 0.4]} material={m.ear}>
-            <coneGeometry args={[0.075, 0.16, 16]} />
+        {[-0.08, 0, 0.08].map((ox, idx) => (
+          <mesh key={idx} position={[ox, 0.19, -0.02 - Math.abs(ox) * 0.2]} rotation={[-0.25, 0, -ox * 2]} material={m.crest}>
+            <coneGeometry args={[0.055, 0.16, 12]} />
           </mesh>
         ))}
         <mesh position={[0, 0.02, 0.17]} material={m.visor}>
-          <boxGeometry args={[0.26, 0.07, 0.06]} />
+          <boxGeometry args={[0.26, 0.075, 0.06]} />
         </mesh>
       </group>
+
       {/* halo */}
       <mesh position={[0, 0.98, 0.42]} rotation={[Math.PI / 2, 0, 0]} material={m.carbon}>
         <torusGeometry args={[0.27, 0.03, 8, 24, Math.PI]} />
@@ -117,7 +167,7 @@ export default function Car({ race }: { race: RefObject<Speedometer> }) {
       <mesh position={[0, 0.13, 2.55]} material={m.accent}>
         <boxGeometry args={[1.95, 0.05, 0.42]} />
       </mesh>
-      <mesh position={[0, 0.19, 2.45]} material={m.body}>
+      <mesh position={[0, 0.19, 2.45]} material={m.stripe}>
         <boxGeometry args={[1.8, 0.02, 0.08]} />
       </mesh>
       {[-1, 1].map((s) => (
@@ -130,7 +180,7 @@ export default function Car({ race }: { race: RefObject<Speedometer> }) {
       <mesh position={[0, 1.02, -1.6]} material={m.accent}>
         <boxGeometry args={[1.45, 0.07, 0.4]} />
       </mesh>
-      <mesh position={[0, 1.08, -1.72]} material={m.body}>
+      <mesh position={[0, 1.08, -1.72]} material={m.stripe}>
         <boxGeometry args={[1.4, 0.03, 0.06]} />
       </mesh>
       {[-1, 1].map((s) => (
@@ -141,7 +191,7 @@ export default function Car({ race }: { race: RefObject<Speedometer> }) {
       <mesh position={[0, 0.72, -1.45]} material={m.carbon}>
         <boxGeometry args={[0.06, 0.55, 0.1]} />
       </mesh>
-      {/* rain light */}
+      {/* cyan telemetry light */}
       <mesh position={[0, 0.42, -1.82]} material={m.rainLight}>
         <boxGeometry args={[0.18, 0.08, 0.04]} />
       </mesh>
@@ -152,7 +202,7 @@ export default function Car({ race }: { race: RefObject<Speedometer> }) {
       {wheel(2, -0.84, -1.15, 0.38, 0.42)}
       {wheel(3, 0.84, -1.15, 0.38, 0.42)}
 
-      <pointLight position={[0, 1.6, 0]} color="#dfe6ee" intensity={3} distance={6} />
+      <pointLight position={[0, 1.6, 0]} color="#bfeff2" intensity={3.4} distance={6} />
     </group>
   );
 }

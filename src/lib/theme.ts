@@ -2,13 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 
-/** "azure" is the default cyan / dark-azure look; "ink" is ink navy with muted gold. */
+/** "azure" is the default Obsidian Circuit cyan look; "ink" is Pit Navy with gold highlights. */
 export type Theme = "azure" | "ink";
 
 /** Also read by the boot script in app/layout.tsx; keep the two in sync. */
 export const THEME_KEY = "tcb-theme";
 const THEME_EVENT = "tcb:theme";
-const META_COLOR: Record<Theme, string> = { azure: "#121212", ink: "#0d1624" };
+const META_COLOR: Record<Theme, string> = { azure: "#080c12", ink: "#0b111d" };
 
 function readTheme(): Theme {
   return document.documentElement.dataset.theme === "ink" ? "ink" : "azure";

@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { site } from "@/data/site";
 import { achievementsOf, categoryLabels, groupLabels, groupOrder, lpaText, positionText, sessionsOf, sortMembers } from "@/lib/content/derive";
 import type { Achievement, Member, MemberGroup } from "@/lib/content/types";
 import { OPEN_MEMBER, scrollToId } from "@/lib/scroll";
@@ -212,7 +211,7 @@ export default function Team({
   return (
     <section id="team" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow={isCurrent ? `Island 07 · The Crew · ${session}` : `Island 07 · Alumni · ${session}`}
+        eyebrow={isCurrent ? `Sector 07 · The Crew · ${session}` : `Sector 07 · Alumni · ${session}`}
         cmd="ls ./team --all-sessions"
         title={
           <>
@@ -278,24 +277,6 @@ export default function Team({
           {list.map((m, i) => (
             <MemberCard key={`${session}-${m.id}`} m={m} i={i} wins={winsFor(m.name)} onOpen={() => setOpen(m)} />
           ))}
-          {isCurrent && !q && (
-            <motion.a
-              layout
-              key={`${session}-${group}-join`}
-              href={site.socials.instagram.href}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="group grid aspect-[4/5] place-items-center rounded-3xl border border-dashed border-white/15 p-6 text-center transition-colors hover:border-accent/60 hover:bg-accent/5"
-            >
-              <div>
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-white/10 font-mono text-xl text-accent transition-transform group-hover:scale-110">+</div>
-                <div className="mt-4 font-display text-lg font-semibold">Your card here?</div>
-                <div className="mt-1 text-xs text-muted">Recruitments open each session. Follow us to catch the next call.</div>
-              </div>
-            </motion.a>
-          )}
         </AnimatePresence>
       </motion.div>
       {list.length === 0 && <p className="mt-6 text-center text-sm text-subtle">No one matches “{q}”.</p>}

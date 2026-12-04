@@ -38,9 +38,9 @@ const LANGS: [string, string, string][] = [
 const jitter = (i: number, salt: number) => (((i * 9301 + salt * 49297) % 233280) / 233280) * 2 - 1;
 
 /**
- * Programming languages hidden in the dark around Byte. They only show inside a soft
+ * Programming languages hidden in the dark around the 3D mascot. They only show inside a soft
  * "torch" circle that follows the cursor, and fade away when the cursor leaves the area.
- * Sits behind the transparent 3D canvas, so Byte stays in front.
+ * Sits behind the transparent 3D canvas so the mascot stays in front.
  */
 export default function TorchReveal({ className = "" }: { className?: string }) {
   const layer = useRef<HTMLDivElement>(null);

@@ -423,18 +423,19 @@ function F1Car() {
     <g>
       <ellipse cx={0} cy={2} rx={84} ry={5} fill="#000" opacity={0.35} />
       {/* rear wing */}
-      <rect x={52} y={-46} width={22} height={6} rx={1.5} fill={C.navy} />
-      <rect x={64} y={-46} width={5} height={26} fill={C.navy} />
-      {/* body, red stripe, front wing */}
-      <path d="M-82,-10 L-70,-16 L-30,-20 L-14,-24 L-4,-34 L22,-34 L34,-26 L70,-24 L74,-12 L-82,-6 Z" fill={C.navy} />
-      <path d="M-70,-14 L-30,-18 L60,-20 L62,-16 L-30,-14 Z" fill={C.f1red} />
-      <rect x={-86} y={-9} width={24} height={5} rx={1.5} fill={C.f1red} />
-      <rect x={-20} y={-22} width={14} height={3} rx={1} fill={C.gold} />
-      {/* driver + halo */}
-      <circle cx={8} cy={-37} r={6} fill="#e9edf2" />
-      <rect x={6} y={-39} width={8} height={3} rx={1.2} fill="#151a22" />
-      <path d="M-6,-33 Q8,-46 22,-33" stroke="#0d1424" strokeWidth={2.5} fill="none" strokeLinecap="round" />
-      {/* wheels with gold rims */}
+      <rect x={52} y={-46} width={22} height={6} rx={1.5} fill={C.cyan} />
+      <rect x={64} y={-46} width={5} height={26} fill="#071d30" />
+      {/* body, cyan/white stripe, front wing */}
+      <path d="M-82,-10 L-70,-16 L-30,-20 L-14,-24 L-4,-34 L22,-34 L34,-26 L70,-24 L74,-12 L-82,-6 Z" fill="#071d30" stroke={C.cyan} strokeWidth={1.2} />
+      <path d="M-70,-14 L-30,-18 L60,-20 L62,-16 L-30,-14 Z" fill={C.cyan} />
+      <rect x={-86} y={-9} width={24} height={5} rx={1.5} fill={C.cyan} />
+      <rect x={-20} y={-22} width={16} height={3} rx={1} fill={C.paper} />
+      {/* driver + spiky teal crest + halo */}
+      <circle cx={8} cy={-37} r={6} fill={C.paper} />
+      <path d="M4,-43 L8,-47 L12,-43 Z" fill="#25b6ac" />
+      <rect x={5} y={-39} width={8} height={3} rx={1.2} fill="#0c1824" />
+      <path d="M-6,-33 Q8,-46 22,-33" stroke="#cbd5e1" strokeWidth={2.3} fill="none" strokeLinecap="round" />
+      {/* wheels with cyan rims */}
       {[
         [-50, -12, 13],
         [48, -13, 14],
@@ -442,8 +443,8 @@ function F1Car() {
         <g key={wx} transform={`translate(${wx},${wy})`}>
           <circle r={r} fill="#0d1117" />
           <g className="ld-spin">
-            <circle r={r * 0.52} fill={C.gold} />
-            <path d={`M${-r * 0.52},0 H${r * 0.52} M0,${-r * 0.52} V${r * 0.52}`} stroke="#8c6f3d" strokeWidth={2} />
+            <circle r={r * 0.52} fill={C.cyan} />
+            <path d={`M${-r * 0.52},0 H${r * 0.52} M0,${-r * 0.52} V${r * 0.52}`} stroke="#071d30" strokeWidth={2} />
           </g>
           <circle r={2.2} fill="#151a22" />
         </g>
@@ -457,9 +458,9 @@ const ROAD = 200;
 function Road() {
   return (
     <g>
-      <rect x={0} y={ROAD} width={480} height={270 - ROAD} fill="#18202b" />
+      <rect x={0} y={ROAD} width={480} height={270 - ROAD} fill="#121a24" />
       {Array.from({ length: 30 }, (_, i) => (
-        <rect key={i} x={i * 16} y={ROAD - 6} width={16} height={6} fill={i % 2 ? C.paper : C.f1red} />
+        <rect key={i} x={i * 16} y={ROAD - 6} width={16} height={6} fill={i % 2 ? C.paper : C.cyan} />
       ))}
       {Array.from({ length: 10 }, (_, i) => (
         <rect key={i} x={10 + i * 50} y={ROAD + 12} width={26} height={3} rx={1.5} fill={C.paper} opacity={0.3} />
@@ -572,76 +573,98 @@ function SocialsScene() {
   );
 }
 
-/** Byte, the club's mascot (a cat in a cyan space helmet and </TCB> hoodie), waving hello. */
-function ByteScene() {
-  const teal = "#2bb3c0";
-  const ring = "#1b6f8a";
-  const navy = "#10263a";
+/** TCB Mascot: spiky teal hair, white hoodie with {/} logo, baggy dark jeans, chunky teal sneakers. */
+function MascotScene() {
+  const hair = "#25b6ac";
+  const hairDark = "#147d78";
+  const white = "#f4f7fa";
+  const shade = "#d6e0e8";
+  const jeans = "#161b23";
+  const outline = "#19a8a4";
   return (
     <g>
       <Floor />
       <g transform={`translate(240,${FLOOR})`}>
-        <ellipse cx={0} cy={1} rx={40} ry={5} fill="#000" opacity={0.3} />
+        <ellipse cx={0} cy={1} rx={44} ry={5} fill="#000" opacity={0.35} />
         <g className="ld-bob">
-          {/* boots + legs */}
-          <rect x={-17} y={-34} width={12} height={24} rx={5} fill={ring} />
-          <rect x={5} y={-34} width={12} height={24} rx={5} fill={ring} />
-          <rect x={-23} y={-15} width={20} height={15} rx={6} fill="#d5dbe2" />
-          <rect x={3} y={-15} width={20} height={15} rx={6} fill="#d5dbe2" />
-          {/* hoodie */}
-          <rect x={-32} y={-88} width={64} height={58} rx={20} fill={teal} />
-          <rect x={-24} y={-36} width={48} height={7} rx={3.5} fill={ring} />
-          <text x={0} y={-58} textAnchor="middle" className="font-mono" fontSize={10.5} fontWeight={700} fill="#e9f7f8">
-            {"</TCB>"}
-          </text>
-          {[-12, -6, 0, 6, 12].map((cx, i) => (
-            <rect key={cx} className="ld-blink" style={{ animationDelay: `${i * 0.18}s` }} x={cx - 2.2} y={-51} width={4.4} height={4.4} rx={1} fill="#9ff3f4" />
-          ))}
-          {/* arms: left resting, right waving */}
-          <g transform="translate(-30,-78)">
-            <g style={{ transform: "rotate(16deg)" }}>
-              <rect x={-6.5} y={0} width={13} height={30} rx={6.5} fill={teal} />
-              <circle cy={33} r={7.5} fill={navy} />
+          {/* chunky white & teal skate sneakers */}
+          <rect x={-28} y={-16} width={24} height={15} rx={6} fill={white} stroke={outline} strokeWidth={1.6} />
+          <rect x={4} y={-16} width={24} height={15} rx={6} fill={white} stroke={outline} strokeWidth={1.6} />
+          <rect x={-23} y={-14} width={14} height={6} rx={2} fill={hair} />
+          <rect x={9} y={-14} width={14} height={6} rx={2} fill={hair} />
+          <rect x={-29} y={-5} width={26} height={4} rx={2} fill="#0c2e38" />
+          <rect x={3} y={-5} width={26} height={4} rx={2} fill="#0c2e38" />
+
+          {/* baggy black jeans with teal stitch lines */}
+          <rect x={-23} y={-52} width={20} height={38} rx={5} fill={jeans} stroke={outline} strokeWidth={1.6} />
+          <rect x={3} y={-52} width={20} height={38} rx={5} fill={jeans} stroke={outline} strokeWidth={1.6} />
+          <line x1={-19} y1={-48} x2={-19} y2={-18} stroke={hair} strokeWidth={1.2} strokeDasharray="3 3" />
+          <line x1={19} y1={-48} x2={19} y2={-18} stroke={hair} strokeWidth={1.2} strokeDasharray="3 3" />
+
+          {/* arms: left tucked into pocket, right waving hello */}
+          <g transform="translate(-31,-94)">
+            <g style={{ transform: "rotate(14deg)" }}>
+              <rect x={-7} y={0} width={14} height={34} rx={7} fill={white} stroke={outline} strokeWidth={1.6} />
+              <circle cy={36} r={6} fill={white} />
             </g>
           </g>
-          <g transform="translate(30,-78)">
-            <g className="ld-wave" style={{ "--a": "-125deg", "--w": "26deg", "--wd": "0.45s", transform: "rotate(-125deg)" } as CSSProperties}>
-              <rect x={-6.5} y={0} width={13} height={30} rx={6.5} fill={teal} />
-              <circle cy={33} r={7.5} fill={navy} />
+          <g transform="translate(31,-94)">
+            <g className="ld-wave" style={{ "--a": "-128deg", "--w": "24deg", "--wd": "0.48s", transform: "rotate(-128deg)" } as CSSProperties}>
+              <rect x={-7} y={0} width={14} height={34} rx={7} fill={white} stroke={outline} strokeWidth={1.6} />
+              <circle cy={36} r={6.5} fill={white} stroke={outline} strokeWidth={1.2} />
             </g>
           </g>
-          {/* helmet head */}
-          <g transform="translate(0,-128)">
-            <path d="M-38,-26 L-30,-56 L-12,-40 Z" fill={teal} />
-            <path d="M38,-26 L30,-56 L12,-40 Z" fill={teal} />
-            <path d="M-31,-34 L-28,-48 L-19,-40 Z" fill="#f3a9c0" />
-            <path d="M31,-34 L28,-48 L19,-40 Z" fill="#f3a9c0" />
-            <circle r={46} fill={ring} />
-            <circle r={42} fill={teal} />
-            <circle r={36} fill="#0f2a3d" />
-            <ellipse cx={0} cy={8} rx={30} ry={24} fill="#f4f0ea" />
-            <path d="M-26,-14 A30,30 0 0 1 -6,-31" stroke="#fff" strokeOpacity={0.35} strokeWidth={4} strokeLinecap="round" fill="none" />
+
+          {/* white pullover hoodie + pocket + drawstrings */}
+          <rect x={-32} y={-102} width={64} height={54} rx={18} fill={white} stroke={outline} strokeWidth={1.8} />
+          <rect x={-21} y={-68} width={42} height={15} rx={6} fill={shade} />
+          {/* collar & drawstrings */}
+          <ellipse cx={0} cy={-101} rx={22} ry={8} fill={shade} />
+          <line x1={-7} y1={-96} x2={-7} y2={-80} stroke={shade} strokeWidth={2.5} strokeLinecap="round" />
+          <line x1={7} y1={-96} x2={7} y2={-80} stroke={shade} strokeWidth={2.5} strokeLinecap="round" />
+
+          {/* official {/} club logo on chest */}
+          <g transform="translate(-12,-93) scale(0.24)">
+            <path d="M20 10H59L36 82H20C15.58 82 12 78.42 12 74V18C12 13.58 15.58 10 20 10Z" fill="#10C4CF" />
+            <path d="M40.5 24.5H36C31.5 24.5 29.5 27 29.5 31.5V39.5C29.5 43.2 27.6 45.2 23.5 46C27.6 46.8 29.5 48.8 29.5 52.5V60.5C29.5 65 31.5 67.5 36 67.5H38.5" stroke="#F4F8FA" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M65 18H80C84.42 18 88 21.58 88 26V82C88 86.42 84.42 90 80 90H42L65 18Z" fill="#071D30" />
+            <path d="M59.5 32.5H64C68.5 32.5 70.5 35 70.5 39.5V47.5C70.5 51.2 72.4 53.2 76.5 54C72.4 54.8 70.5 56.8 70.5 60.5V68.5C70.5 73 68.5 75.5 64 75.5H57.5" stroke="#F4F8FA" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+
+          {/* head + ears + cool brows/eyes + spiky teal hair */}
+          <g transform="translate(0,-134)">
+            <circle cx={-34} cy={4} r={7} fill={white} stroke={outline} strokeWidth={1.6} />
+            <circle cx={34} cy={4} r={7} fill={white} stroke={outline} strokeWidth={1.6} />
+            <circle cx={-34} cy={4} r={3.2} fill={hairDark} />
+            <circle cx={34} cy={4} r={3.2} fill={hairDark} />
+            <circle r={34} fill={white} stroke={outline} strokeWidth={1.8} />
+
+            {/* spiky teal anime hair crown & swept fringe */}
+            <path
+              d="M-36,-4 C-44,-26 -30,-48 -14,-56 L-18,-36 C-8,-52 10,-58 24,-48 L16,-34 C30,-40 42,-28 38,-10 C32,-18 22,-22 14,-14 L18,-28 C6,-18 -2,-8 -6,4 C-10,-8 -16,-16 -24,-10 L-22,-24 Z"
+              fill={hair}
+              stroke={outline}
+              strokeWidth={1.5}
+              strokeLinejoin="round"
+            />
+            {/* cool dark brows & eyes */}
             <g className="ld-eyes">
-              <circle cx={-13} cy={3} r={8} fill="#10141c" />
-              <circle cx={13} cy={3} r={8} fill="#10141c" />
-              <circle cx={-15.5} cy={0} r={2.8} fill="#fff" />
-              <circle cx={10.5} cy={0} r={2.8} fill="#fff" />
-              <circle cx={-10.5} cy={6} r={1.3} fill="#fff" />
-              <circle cx={15.5} cy={6} r={1.3} fill="#fff" />
+              <path d="M-19,-3 L-7,0" stroke="#0d1722" strokeWidth={3.4} strokeLinecap="round" />
+              <path d="M19,-3 L7,0" stroke="#0d1722" strokeWidth={3.4} strokeLinecap="round" />
+              <ellipse cx={-12} cy={7} rx={5.2} ry={3.8} fill="#0d1722" />
+              <ellipse cx={12} cy={7} rx={5.2} ry={3.8} fill="#0d1722" />
+              <circle cx={-13.5} cy={5.8} r={1.3} fill="#fff" />
+              <circle cx={10.5} cy={5.8} r={1.3} fill="#fff" />
             </g>
-            <ellipse cx={-23} cy={14} rx={5} ry={3.5} fill="#f3a6b8" opacity={0.85} />
-            <ellipse cx={23} cy={14} rx={5} ry={3.5} fill="#f3a6b8" opacity={0.85} />
-            <circle cx={0} cy={11} r={1.8} fill="#e98aa6" />
-            <path d="M-5,15 Q-2.5,19 0,15 Q2.5,19 5,15" stroke="#10141c" strokeWidth={1.6} fill="none" strokeLinecap="round" />
           </g>
         </g>
       </g>
-      <Bubble x={322} y={68} delay={0.35}>
+      <Bubble x={324} y={66} delay={0.35}>
         <g>
-          <rect x={-26} y={-18} width={52} height={34} rx={13} fill={C.paper} />
+          <rect x={-32} y={-18} width={64} height={34} rx={13} fill={C.paper} />
           <path d="M-16,14 L-25,26 L-4,15 Z" fill={C.paper} />
-          <text x={0} y={6} textAnchor="middle" className="font-display" fontSize={17} fontWeight={700} fill={C.screen}>
-            Hi!
+          <text x={0} y={6} textAnchor="middle" className="font-display" fontSize={16} fontWeight={700} fill={C.screen}>
+            Hey!
           </text>
         </g>
       </Bubble>
@@ -657,5 +680,5 @@ export const SCENES: LoaderScene[] = [
   { key: "content", label: "Content", caption: "Writing the story", art: <ContentScene /> },
   { key: "events", label: "Events", caption: "Lights out on race day", art: <EventsScene /> },
   { key: "socials", label: "Socials", caption: "Spreading the word", art: <SocialsScene /> },
-  { key: "byte", label: "Byte", caption: "Byte says hi", art: <ByteScene /> },
+  { key: "mascot", label: "TCB", caption: "Loading club showcase", art: <MascotScene /> },
 ];

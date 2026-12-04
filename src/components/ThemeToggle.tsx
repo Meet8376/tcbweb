@@ -2,10 +2,10 @@
 
 import { toggleTheme, useTheme } from "@/lib/theme";
 
-/** Switches between the default Azure look and the Ink & Gold palette; the choice is remembered. */
+/** Switches between the default Circuit cyan look and the Pit Navy & Gold palette; the choice is remembered. */
 export default function ThemeToggle({ className = "", withLabel = false }: { className?: string; withLabel?: boolean }) {
   const theme = useTheme();
-  const next = theme === "ink" ? "Azure" : "Ink & Gold";
+  const next = theme === "ink" ? "Circuit" : "Pit Gold";
   return (
     <button
       type="button"
@@ -19,14 +19,14 @@ export default function ThemeToggle({ className = "", withLabel = false }: { cla
         <span
           className="absolute inset-0 rounded-full transition-transform duration-500"
           style={{
-            background: "conic-gradient(from 225deg, #13cdce 0 50%, #c9a86a 50% 100%)",
+            background: "conic-gradient(from 225deg, #13cdce 0 50%, #e2b86b 50% 100%)",
             transform: theme === "ink" ? "rotate(180deg)" : "rotate(0deg)",
           }}
         />
         <span className="absolute inset-[3px] rounded-full bg-canvas" />
-        <span className="relative h-1.5 w-1.5 rounded-full" style={{ background: theme === "ink" ? "#c9a86a" : "#13cdce" }} />
+        <span className="relative h-1.5 w-1.5 rounded-full" style={{ background: theme === "ink" ? "#e2b86b" : "#13cdce" }} />
       </span>
-      {withLabel && <span>Theme: {theme === "ink" ? "Ink & Gold" : "Azure"}</span>}
+      {withLabel && <span>Theme: {theme === "ink" ? "Pit Gold" : "Circuit"}</span>}
     </button>
   );
 }

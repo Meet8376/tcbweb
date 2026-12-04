@@ -4,23 +4,21 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { STOPS } from "@/lib/voyage";
 import { IconChevron } from "../ui/Icons";
-import PirateShip from "./PirateShip";
+import RacecarSprite from "./RacecarSprite";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Compact voyage controls, driven by VoyageRoute's loop:
- * - a pill at the bottom of the screen with the current island, journey progress, previous /
- *   next and a list to jump to any island;
- * - on screens too narrow for the margin route, a slim vertical rail on the right edge where
- *   the (same, single) ship sails between island checkpoints.
+ * Compact circuit telemetry controls driven by VoyageRoute:
+ * - Bottom telemetry pill showing the active sector, lap progress, prev/next, and sector switcher
+ * - On smaller viewports, a slim vertical track rail on the right edge where the racecar drives
  */
 export default function IslandNavigation({
   active,
   show,
   wide,
   onJump,
-  railShip,
+  railCar,
   railFill,
   pillFill,
 }: {
@@ -28,7 +26,7 @@ export default function IslandNavigation({
   show: boolean;
   wide: boolean;
   onJump: (i: number) => void;
-  railShip: RefObject<HTMLDivElement | null>;
+  railCar: RefObject<HTMLDivElement | null>;
   railFill: RefObject<HTMLDivElement | null>;
   pillFill: RefObject<HTMLSpanElement | null>;
 }) {
@@ -59,7 +57,7 @@ export default function IslandNavigation({
 
   return (
     <>
-      {/* vertical voyage rail (tablet + mobile) */}
+      {/* vertical telemetry rail (tablet + mobile) */}
       {!wide && (
         <div aria-hidden className="pointer-events-none fixed right-1 top-1/2 z-40 h-[min(54vh,440px)] w-5 -translate-y-1/2 sm:right-2">
           <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/12" />
@@ -76,7 +74,7 @@ export default function IslandNavigation({
               onClick={() => go(i)}
               className="pointer-events-auto absolute left-1/2 grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center"
               style={{ top: `${(i / last) * 100}%` }}
-              aria-label={`Sail to ${s.name}`}
+              aria-label={`Drive to ${s.name}`}
             >
               <span
                 className={`block rounded-full border transition-all duration-300 ${
@@ -87,21 +85,21 @@ export default function IslandNavigation({
               />
             </button>
           ))}
-          <div ref={railShip} className="absolute left-1/2 top-0 transition-opacity duration-500 h-9 w-[18px] -translate-x-1/2 -translate-y-1/2">
-            <div className="absolute left-1/2 top-1/2 h-[18px] w-[37px] -translate-x-1/2 -translate-y-1/2 rotate-90">
-              <PirateShip className="h-full w-full drop-shadow-[0_2px_4px_rgb(0_0_0/0.6)]" wake={false} />
+          <div ref={railCar} className="absolute left-1/2 top-0 h-10 w-[20px] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500">
+            <div className="absolute left-1/2 top-1/2 h-[20px] w-[42px] -translate-x-1/2 -translate-y-1/2 rotate-90">
+              <RacecarSprite className="h-full w-full drop-shadow-[0_2px_4px_rgb(0_0_0/0.6)]" trail={false} />
             </div>
           </div>
         </div>
       )}
 
-      {/* island pill */}
+      {/* sector telemetry pill */}
       <AnimatePresence>
         {show && (
           <motion.nav
             ref={box}
-            key="islands"
-            aria-label="Voyage: jump between islands"
+            key="sectors"
+            aria-label="Circuit telemetry: jump between sectors"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
@@ -142,7 +140,7 @@ export default function IslandNavigation({
                 type="button"
                 onClick={() => go(active - 1)}
                 disabled={active === 0}
-                aria-label="Previous island"
+                aria-label="Previous sector"
                 className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-white/[0.07] hover:text-ink disabled:opacity-30"
               >
                 <IconChevron dir="left" />
@@ -151,7 +149,7 @@ export default function IslandNavigation({
                 type="button"
                 onClick={() => setOpen((o) => !o)}
                 aria-expanded={open}
-                aria-label={`Island ${active + 1} of ${STOPS.length}: ${STOPS[active].name}. Show all islands`}
+                aria-label={`Sector ${active + 1} of ${STOPS.length}: ${STOPS[active].name}. Show all sectors`}
                 className="flex min-w-0 items-center gap-3 rounded-full px-3 py-1.5 transition-colors hover:bg-white/[0.07]"
               >
                 <span className="font-mono text-[11px] tabular-nums text-subtle">
@@ -172,7 +170,7 @@ export default function IslandNavigation({
                 type="button"
                 onClick={() => go(active + 1)}
                 disabled={active === last}
-                aria-label="Next island"
+                aria-label="Next sector"
                 className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-white/[0.07] hover:text-ink disabled:opacity-30"
               >
                 <IconChevron />

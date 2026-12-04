@@ -1,22 +1,20 @@
-# The CodeBreakers Club website
+# The CodeBreakers Club Showcase
 
-The 3D website of The CodeBreakers (TCB) club, with Byte, our mascot, as the guide.
-
-**Live:** https://tcb-website-blond.vercel.app
+The 3D club showcase website for **The CodeBreakers (TCB)** at Ramdeobaba University, Nagpur.
 
 ## What's inside
 
-- **Intro loader** drawn in code: a tour of the club's teams that ends with Byte waving.
-- **Hero** with a 3D Byte that follows your pointer (click him).
-- **The voyage**: the whole page is one ocean. On wide screens Byte's ship sails a single route down the page margins as you scroll, docking at one island per section (Launch Port, Community, Tech Archipelago, Events, History Archive, Treasure Island, The Crew, Final Harbor). On narrower screens the same ship rides a slim rail on the right edge. A pill at the bottom shows the current island and jumps between them.
-- **Tech Archipelago**: the eight domains as small islands; click one to step ashore and see its stack.
-- **Events Grand Prix**: Byte swaps the ship for an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
-- **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Teal and Ink + gold).
+- **Intro loader** drawn in code: walks through the club's wings (Tech, Graphics, Content, Events, Socials) and ends with TCB's mascot waving, framed with the official `{/}` club logo.
+- **Hero** with an interactive 3D mascot (spiky teal hair, white `{/}` hoodie, baggy dark jeans, chunky teal sneakers) that tracks your pointer and spins/waves when clicked.
+- **TCB Circuit route**: as you scroll, a top-down TCB-01 open-wheel racecar drives down the margin telemetry line across every club sector (Starting Grid, Club Telemetry, Tech Sectors, Events Grand Prix, Archive Pitwall, Champions Podium, The Crew, Checkered Flag). On smaller screens the racecar rides a vertical telemetry rail on the right edge, paired with a bottom sector switcher.
+- **Tech & Creative Sectors**: the eight club wings displayed on interactive isometric telemetry pads; click any sector to inspect its stack.
+- **Events Grand Prix**: the 3D TCB-01 racecar drives a full lap with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview or click to jump.
+- **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Circuit cyan and Pit Navy + Gold).
 - **Admin panel** at `/admin` for editing members, events, achievements and photos.
 
 ## Tech
 
-Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, Motion, React Three Fiber + drei (three.js) and Lenis smooth scroll. Content and photos are stored in Vercel Blob.
+Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, Motion, React Three Fiber + drei (Three.js) and Lenis smooth scroll. Content and photos are stored in Vercel Blob.
 
 ## Run it locally
 
@@ -46,7 +44,3 @@ Copy `.env.example` to `.env.local` for local work. Never commit real values.
 | --- | --- | --- |
 | `BLOB_READ_WRITE_TOKEN` | Saving content and photos | Added automatically when a Vercel Blob store is connected to the project. |
 | `ADMIN_PASSWORD` | Logging in to `/admin` in production | Set it in the Vercel project settings. Until it's set, the production admin panel stays locked. Local dev without it uses the dev-only passcode from `.env.example`. |
-
-## Deploy
-
-The Vercel project is connected to this repository, so every push to `main` deploys to production and every other branch gets a preview URL. You can also deploy by hand with `vercel deploy --prod`.
