@@ -72,8 +72,8 @@ export default function Footer({ session }: { session: string }) {
         </div>
       </div>
 
-      <div className="pointer-events-none mt-12 select-none overflow-hidden px-2 text-center">
-        <div className="font-display text-[17vw] font-bold leading-[0.8] tracking-tighter text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.07)]">
+      <div className="pointer-events-none mt-14 select-none overflow-hidden px-4 text-center">
+        <div className="mx-auto max-w-7xl bg-gradient-to-b from-white/35 via-white/15 to-accent/20 bg-clip-text py-3 font-display text-[10.8vw] font-bold leading-[0.92] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.22)] sm:text-[9.6vw] xl:text-[8.1rem]">
           CODEBREAKERS
         </div>
       </div>

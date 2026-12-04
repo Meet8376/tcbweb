@@ -1,12 +1,9 @@
 "use client";
 
 /**
- * TCB 3D Mascot: redesigned with realistic college-student proportions (~6.5 heads tall,
- * not chibi/child-sized) while faithfully capturing the club character's look:
- * swept spiky teal hair, cool flat-top dark eyes & angled brows, crisp white pullover
- * hoodie with the {/} logo on the chest and 2K23–2K26 years on the back, relaxed arms
- * bent into the kangaroo pocket, long baggy contrast-stitched dark jeans, and stylized
- * white-and-teal skate sneakers.
+ * TCB 3D Mascot: college-student proportions (~6 heads tall) with a rounded,
+ * healthy vinyl-figurine build and lush sculpted 3D teal hair locks (zero flat
+ * extrusions), wrapping chest {/} badge and 2K23–2K26 back print onto the hoodie curve.
  */
 
 import { useMemo, useRef, useState, type RefObject } from "react";
@@ -18,21 +15,23 @@ import { site } from "@/data/site";
 export type Pointer = { x: number; y: number };
 
 const C = {
-  skin: "#f5f7fa",
-  hair: "#2ba89d",
-  hairDeep: "#176e6c",
+  skin: "#f6f7fa",
+  cheekBlush: "#d9eceb",
+  hair: "#27afa3",
+  hairBright: "#38c7ba",
+  hairDeep: "#166d6a",
   brow: "#14202b",
   eye: "#14202b",
   hoodie: "#f4f6f9",
-  hoodieShade: "#dce3eb",
+  hoodieShade: "#dce3ec",
   hoodieCrease: "#b8c4d1",
   pocketSlit: "#162430",
-  jeans: "#171b22",
+  jeans: "#181d25",
   jeansStitch: "#2ba89d",
   shoeWhite: "#f6f8fb",
-  shoeTeal: "#2ba89d",
+  shoeTeal: "#27afa3",
   soleDark: "#103138",
-  outline: "#134248",
+  outline: "#113d42",
 };
 
 function drawSplitLogo(g: CanvasRenderingContext2D, cx: number, cy: number, size: number) {
@@ -147,122 +146,100 @@ function makeBackTexture(years: string[]) {
   return tex;
 }
 
-/** Proportional college-student head silhouette with sculpted jawline. */
+/** Smooth, fuller, friendly college-student head silhouette with rounded cheeks & soft jaw. */
 function makeHeadGeometry() {
   const pts = [
     new THREE.Vector2(0.01, -0.34),
-    new THREE.Vector2(0.16, -0.33),
-    new THREE.Vector2(0.28, -0.22),
-    new THREE.Vector2(0.35, -0.02),
-    new THREE.Vector2(0.36, 0.16),
-    new THREE.Vector2(0.32, 0.32),
-    new THREE.Vector2(0.18, 0.41),
+    new THREE.Vector2(0.19, -0.32),
+    new THREE.Vector2(0.32, -0.22),
+    new THREE.Vector2(0.385, -0.04),
+    new THREE.Vector2(0.395, 0.14),
+    new THREE.Vector2(0.35, 0.31),
+    new THREE.Vector2(0.21, 0.41),
     new THREE.Vector2(0.01, 0.43),
   ];
-  const geo = new THREE.LatheGeometry(pts, 40);
-  geo.scale(0.98, 1.0, 0.94);
+  const geo = new THREE.LatheGeometry(pts, 44);
+  geo.scale(1.03, 1.0, 0.98);
   return geo;
 }
 
-/** Sculpted anime hair crown proportioned for a college-student head. */
-function makeHairCrownGeometry() {
-  const s = new THREE.Shape();
-  s.moveTo(-0.34, -0.02);
-  s.lineTo(-0.48, 0.08);
-  s.lineTo(-0.38, 0.22);
-  s.lineTo(-0.56, 0.34);
-  s.lineTo(-0.36, 0.44);
-  s.lineTo(-0.48, 0.6);
-  s.lineTo(-0.18, 0.56);
-  s.lineTo(-0.08, 0.72);
-  s.lineTo(0.05, 0.58);
-  s.lineTo(0.22, 0.68);
-  s.lineTo(0.26, 0.52);
-  s.lineTo(0.4, 0.56);
-  s.lineTo(0.37, 0.38);
-  s.lineTo(0.46, 0.4);
-  s.lineTo(0.4, 0.22);
-  s.lineTo(0.44, 0.1);
-  s.lineTo(0.34, -0.02);
-  s.quadraticCurveTo(0.22, 0.16, 0.02, 0.2);
-  s.quadraticCurveTo(-0.22, 0.16, -0.34, -0.02);
-  s.closePath();
-
-  const geo = new THREE.ExtrudeGeometry(s, {
-    depth: 0.44,
-    bevelEnabled: true,
-    bevelThickness: 0.08,
-    bevelSize: 0.045,
-    bevelSegments: 4,
-    curveSegments: 16,
-  });
-  geo.translate(0, 0, -0.28);
-  return geo;
-}
-
-function makeBangGeometry(length: number, width: number, curve: number, depth = 0.08) {
-  const s = new THREE.Shape();
-  s.moveTo(-width * 0.5, 0);
-  s.quadraticCurveTo(-width * 0.2 + curve * 0.45, -length * 0.58, curve, -length);
-  s.quadraticCurveTo(width * 0.35 + curve * 0.35, -length * 0.52, width * 0.5, 0);
-  s.closePath();
-
-  const geo = new THREE.ExtrudeGeometry(s, {
-    depth,
-    bevelEnabled: true,
-    bevelThickness: 0.022,
-    bevelSize: 0.018,
-    bevelSegments: 3,
-    curveSegments: 12,
-  });
-  geo.translate(0, 0, -depth / 2);
+/**
+ * Smooth 3D sculpted curved hair lock (teardrop profile built with LatheGeometry and
+ * smoothly arched along X/Z so every strand has plump volume and a soft rounded tip).
+ */
+function makeHairLockGeometry(length: number, radius: number, curveX: number, curveZ = 0.08, down = false) {
+  const segs = 14;
+  const pts: THREE.Vector2[] = [];
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs; // 0 = thick base, 1 = soft rounded tip
+    const envelope = Math.sin(Math.pow(1 - t, 0.72) * Math.PI * 0.5) * (1 - 0.18 * t * t);
+    const r = i === segs ? 0.004 : Math.max(0.018, radius * envelope);
+    pts.push(new THREE.Vector2(r, down ? -t * length : t * length));
+  }
+  const geo = new THREE.LatheGeometry(pts, 20);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    const t = Math.abs(y) / length;
+    const bend = t * t;
+    pos.setX(i, pos.getX(i) + bend * curveX);
+    pos.setZ(i, pos.getZ(i) * 0.78 + bend * curveZ);
+  }
+  geo.computeVertexNormals();
   return geo;
 }
 
 function makeCoolEyeGeometry() {
   const s = new THREE.Shape();
-  s.moveTo(-0.056, 0.018);
-  s.lineTo(0.056, 0.008);
-  s.quadraticCurveTo(0.06, -0.034, 0.0, -0.038);
-  s.quadraticCurveTo(-0.06, -0.034, -0.056, 0.018);
+  s.moveTo(-0.06, 0.02);
+  s.lineTo(0.06, 0.01);
+  s.quadraticCurveTo(0.064, -0.036, 0.0, -0.042);
+  s.quadraticCurveTo(-0.064, -0.036, -0.06, 0.02);
   s.closePath();
   const geo = new THREE.ExtrudeGeometry(s, {
-    depth: 0.024,
+    depth: 0.026,
     bevelEnabled: true,
-    bevelThickness: 0.006,
-    bevelSize: 0.006,
-    bevelSegments: 2,
-    curveSegments: 12,
+    bevelThickness: 0.008,
+    bevelSize: 0.007,
+    bevelSegments: 3,
+    curveSegments: 14,
   });
   geo.center();
   return geo;
 }
 
-/** Athletic-lean college pullover hoodie silhouette (broad shoulders, natural drape to hip). */
+/** Cozy, fuller college pullover hoodie silhouette with healthy rounded torso depth. */
 function makeHoodieTorsoGeometry() {
   const pts = [
     new THREE.Vector2(0.01, -0.76),
-    new THREE.Vector2(0.49, -0.76),
-    new THREE.Vector2(0.51, -0.58),
-    new THREE.Vector2(0.49, -0.15),
-    new THREE.Vector2(0.53, 0.28),
-    new THREE.Vector2(0.55, 0.52),
-    new THREE.Vector2(0.44, 0.68),
-    new THREE.Vector2(0.2, 0.75),
-    new THREE.Vector2(0.01, 0.76),
+    new THREE.Vector2(0.54, -0.75),
+    new THREE.Vector2(0.57, -0.55),
+    new THREE.Vector2(0.56, -0.14),
+    new THREE.Vector2(0.585, 0.28),
+    new THREE.Vector2(0.58, 0.54),
+    new THREE.Vector2(0.47, 0.7),
+    new THREE.Vector2(0.24, 0.76),
+    new THREE.Vector2(0.01, 0.77),
   ];
-  const geo = new THREE.LatheGeometry(pts, 40);
-  geo.scale(1.0, 1.0, 0.58);
+  const geo = new THREE.LatheGeometry(pts, 44);
+  geo.scale(1.03, 1.0, 0.78);
+  return geo;
+}
+
+/** Curved hoodie badge patch hugging the rounded torso surface seamlessly. */
+function makeCurvedPatchGeometry(radius: number, height: number, thetaStart: number, thetaLength: number, zScale: number) {
+  const geo = new THREE.CylinderGeometry(radius, radius, height, 24, 1, true, thetaStart, thetaLength);
+  geo.scale(1.03, 1.0, zScale);
   return geo;
 }
 
 function fabric(color: string, opts: Partial<THREE.MeshPhysicalMaterialParameters> = {}) {
   return new THREE.MeshPhysicalMaterial({
     color,
-    roughness: 0.78,
+    roughness: 0.76,
     metalness: 0.02,
-    sheen: 0.8,
-    sheenRoughness: 0.65,
+    sheen: 0.85,
+    sheenRoughness: 0.62,
     sheenColor: new THREE.Color("#2ab3a6"),
     ...opts,
   });
@@ -296,34 +273,35 @@ export default function Mascot({
 
   const mats = useMemo(
     () => ({
-      skin: fabric(C.skin, { roughness: 0.56, sheenColor: new THREE.Color("#73dfd5") }),
-      hair: fabric(C.hair, { roughness: 0.42, sheen: 0.9, sheenColor: new THREE.Color("#8ff3e8") }),
-      hairDeep: fabric(C.hairDeep, { roughness: 0.55 }),
-      brow: new THREE.MeshStandardMaterial({ color: C.brow, roughness: 0.45 }),
-      eye: new THREE.MeshStandardMaterial({ color: C.eye, roughness: 0.25 }),
-      hoodie: fabric(C.hoodie, { roughness: 0.76 }),
-      hoodieShade: fabric(C.hoodieShade, { roughness: 0.8 }),
+      skin: fabric(C.skin, { roughness: 0.54, sheenColor: new THREE.Color("#7de2d8") }),
+      hair: fabric(C.hair, { roughness: 0.36, sheen: 1.0, sheenRoughness: 0.45, sheenColor: new THREE.Color("#9cf6ed") }),
+      hairBright: fabric(C.hairBright, { roughness: 0.34, sheen: 1.0, sheenRoughness: 0.4, sheenColor: new THREE.Color("#b4fbf3") }),
+      hairDeep: fabric(C.hairDeep, { roughness: 0.48, sheen: 0.8, sheenColor: new THREE.Color("#49cbc0") }),
+      brow: new THREE.MeshStandardMaterial({ color: C.brow, roughness: 0.42 }),
+      eye: new THREE.MeshStandardMaterial({ color: C.eye, roughness: 0.2 }),
+      hoodie: fabric(C.hoodie, { roughness: 0.74 }),
+      hoodieShade: fabric(C.hoodieShade, { roughness: 0.78 }),
       hoodieCrease: new THREE.MeshStandardMaterial({ color: C.hoodieCrease, roughness: 0.82 }),
       pocketSlit: new THREE.MeshStandardMaterial({ color: C.pocketSlit, roughness: 0.8 }),
-      jeans: fabric(C.jeans, { roughness: 0.84 }),
-      stitch: new THREE.MeshStandardMaterial({ color: C.jeansStitch, roughness: 0.5 }),
-      shoeWhite: fabric(C.shoeWhite, { roughness: 0.48 }),
-      shoeTeal: fabric(C.shoeTeal, { roughness: 0.44 }),
-      soleDark: new THREE.MeshStandardMaterial({ color: C.soleDark, roughness: 0.72 }),
+      jeans: fabric(C.jeans, { roughness: 0.82 }),
+      stitch: new THREE.MeshStandardMaterial({ color: C.jeansStitch, roughness: 0.48 }),
+      shoeWhite: fabric(C.shoeWhite, { roughness: 0.45 }),
+      shoeTeal: fabric(C.shoeTeal, { roughness: 0.4 }),
+      soleDark: new THREE.MeshStandardMaterial({ color: C.soleDark, roughness: 0.7 }),
       outline: new THREE.MeshBasicMaterial({ color: C.outline, side: THREE.BackSide }),
       chest: new THREE.MeshStandardMaterial({
         map: makeChestTexture(),
         transparent: true,
-        roughness: 0.7,
+        roughness: 0.65,
         polygonOffset: true,
-        polygonOffsetFactor: -3,
+        polygonOffsetFactor: -4,
       }),
       back: new THREE.MeshStandardMaterial({
         map: makeBackTexture(site.hoodieYears),
         transparent: true,
-        roughness: 0.7,
+        roughness: 0.65,
         polygonOffset: true,
-        polygonOffsetFactor: -3,
+        polygonOffsetFactor: -4,
       }),
     }),
     [],
@@ -333,11 +311,19 @@ export default function Mascot({
     () => ({
       head: makeHeadGeometry(),
       torso: makeHoodieTorsoGeometry(),
-      crown: makeHairCrownGeometry(),
-      bangLong: makeBangGeometry(0.46, 0.22, -0.09, 0.08),
-      bangMid: makeBangGeometry(0.36, 0.18, -0.04, 0.08),
-      bangRight: makeBangGeometry(0.28, 0.15, 0.04, 0.07),
-      bangTemple: makeBangGeometry(0.22, 0.12, 0.03, 0.06),
+      chestPatch: makeCurvedPatchGeometry(0.592, 0.44, -0.42, 0.84, 0.79),
+      backPatch: makeCurvedPatchGeometry(0.592, 0.44, Math.PI - 0.56, 1.12, 0.79),
+      // Lush 3D curved hair tufts (left signature sweep, rounded top spikes, right side locks, bangs)
+      sweepMain: makeHairLockGeometry(0.58, 0.165, -0.16, 0.06),
+      sweepUpper: makeHairLockGeometry(0.48, 0.145, -0.14, 0.05),
+      sweepLower: makeHairLockGeometry(0.42, 0.13, -0.12, 0.08),
+      crestPeak: makeHairLockGeometry(0.48, 0.16, -0.05, 0.04),
+      crestRight: makeHairLockGeometry(0.42, 0.145, 0.07, 0.04),
+      sideTuft: makeHairLockGeometry(0.36, 0.12, 0.09, 0.06),
+      bangLeft: makeHairLockGeometry(0.42, 0.115, -0.07, 0.08, true),
+      bangMid: makeHairLockGeometry(0.35, 0.105, -0.03, 0.09, true),
+      bangRight: makeHairLockGeometry(0.28, 0.09, 0.05, 0.075, true),
+      backLock: makeHairLockGeometry(0.42, 0.15, 0.02, -0.12),
       eye: makeCoolEyeGeometry(),
     }),
     [],
@@ -381,8 +367,8 @@ export default function Mascot({
 
     if (browL.current && browR.current) {
       const lift = hovered ? 0.016 : 0;
-      browL.current.position.y = damp(browL.current.position.y, 0.54 + lift, 10, d);
-      browR.current.position.y = damp(browR.current.position.y, 0.54 + lift, 10, d);
+      browL.current.position.y = damp(browL.current.position.y, 0.535 + lift, 10, d);
+      browR.current.position.y = damp(browR.current.position.y, 0.535 + lift, 10, d);
     }
 
     if (t > a.nextBlink) {
@@ -409,14 +395,14 @@ export default function Mascot({
     if (root.current) {
       root.current.position.y = Math.sin(t * 1.4) * 0.03 + jump;
       root.current.rotation.y = a.yaw + spin;
-      const squash = pt >= 0 && pt < 0.12 ? 1 - Math.sin((pt / 0.12) * Math.PI) * 0.05 : 1;
+      const squash = pt >= 0 && pt < 0.12 ? 1 - Math.sin((pt / 0.12) * Math.PI) * 0.045 : 1;
       root.current.scale.set(2 - squash, squash, 2 - squash);
     }
 
     // Idle: hands tucked into hoodie pocket; Click: right arm raises to wave
     const waving = pt >= 0 && pt < 2.1;
     if (armR.current) {
-      const targetZ = waving ? 2.1 + Math.sin(t * 11) * 0.25 : 0;
+      const targetZ = waving ? 2.05 + Math.sin(t * 11) * 0.25 : 0;
       const targetX = waving ? 0.16 : 0;
       armR.current.rotation.z = damp(armR.current.rotation.z, targetZ, waving ? 9 : 6, d);
       armR.current.rotation.x = damp(armR.current.rotation.x, targetX, waving ? 9 : 6, d);
@@ -444,202 +430,214 @@ export default function Mascot({
         document.body.style.cursor = "";
       }}
     >
-      {/* ---------- College-Scale Upper Body & Pullover Hoodie ---------- */}
+      {/* ---------- Fuller Rounded College Hoodie Torso ---------- */}
       <group ref={torso}>
         <group position={[0, 0.62, 0]}>
           <mesh geometry={geos.torso} material={mats.hoodie} />
-          <mesh geometry={geos.torso} scale={1.028} material={mats.outline} />
+          <mesh geometry={geos.torso} scale={1.022} material={mats.outline} />
 
-          {/* Official {/} club logo centered cleanly on chest */}
-          <mesh position={[0, 0.14, 0.315]} material={mats.chest}>
-            <planeGeometry args={[0.42, 0.42]} />
-          </mesh>
+          {/* Official {/} club logo wrapping cleanly onto curved hoodie chest */}
+          <mesh position={[0, 0.14, 0.008]} geometry={geos.chestPatch} material={mats.chest} />
 
-          {/* Back legacy print (2K23–2K26) */}
-          <mesh position={[0, 0.12, -0.312]} rotation={[0, Math.PI, 0]} material={mats.back}>
-            <planeGeometry args={[0.64, 0.42]} />
-          </mesh>
+          {/* Back legacy print (2K23–2K26) wrapping cleanly onto curved hoodie back */}
+          <mesh position={[0, 0.12, -0.008]} geometry={geos.backPatch} material={mats.back} />
 
-          {/* Ribbed bottom waistband */}
-          <mesh position={[0, -0.76, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.0, 0.58, 1.0]} material={mats.hoodieShade}>
-            <torusGeometry args={[0.49, 0.06, 12, 36]} />
+          {/* Lush plush ribbed bottom waistband */}
+          <mesh position={[0, -0.75, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.04, 0.78, 1.0]} material={mats.hoodieShade}>
+            <torusGeometry args={[0.535, 0.075, 14, 36]} />
           </mesh>
         </group>
 
-        {/* Soft hood collar around neck & inner tee rim */}
+        {/* Rounded cozy hood collar around neck & inner tee rim */}
         <group position={[0, 1.35, -0.02]}>
-          <mesh rotation={[Math.PI / 2 - 0.16, 0, 0]} scale={[1.04, 0.8, 1.0]} material={mats.hoodie}>
-            <torusGeometry args={[0.26, 0.088, 14, 34]} />
+          <mesh rotation={[Math.PI / 2 - 0.15, 0, 0]} scale={[1.08, 0.92, 1.0]} material={mats.hoodie}>
+            <torusGeometry args={[0.295, 0.105, 16, 36]} />
           </mesh>
-          <mesh rotation={[Math.PI / 2 - 0.16, 0, 0]} scale={[1.07, 0.83, 1.03]} material={mats.outline}>
-            <torusGeometry args={[0.26, 0.088, 10, 28]} />
+          <mesh rotation={[Math.PI / 2 - 0.15, 0, 0]} scale={[1.1, 0.94, 1.02]} material={mats.outline}>
+            <torusGeometry args={[0.295, 0.105, 12, 28]} />
           </mesh>
-          <RoundedBox args={[0.46, 0.22, 0.2]} radius={0.09} position={[0, -0.03, -0.18]} rotation={[0.32, 0, 0]} material={mats.hoodieShade} />
-          <mesh position={[0, 0.03, 0.09]} rotation={[Math.PI / 2, 0, 0]} material={mats.hoodieCrease}>
-            <torusGeometry args={[0.145, 0.024, 10, 24]} />
+          <RoundedBox args={[0.52, 0.25, 0.24]} radius={0.11} position={[0, -0.03, -0.22]} rotation={[0.3, 0, 0]} material={mats.hoodieShade} />
+          <mesh position={[0, 0.035, 0.1]} rotation={[Math.PI / 2, 0, 0]} material={mats.hoodieCrease}>
+            <torusGeometry args={[0.165, 0.028, 12, 24]} />
           </mesh>
         </group>
 
-        {/* Hoodie drawstrings */}
-        {[-0.095, 0.095].map((x) => (
-          <group key={x} position={[x, 1.04, 0.305]} rotation={[0.04, 0, 0]}>
+        {/* Rounded hoodie drawstrings */}
+        {[-0.105, 0.105].map((x) => (
+          <group key={x} position={[x, 1.04, 0.472]} rotation={[0.04, 0, 0]}>
             <mesh material={mats.hoodie}>
-              <cylinderGeometry args={[0.015, 0.015, 0.46, 10]} />
+              <capsuleGeometry args={[0.017, 0.42, 6, 12]} />
             </mesh>
-            <mesh position={[0, -0.23, 0]} material={mats.hoodieShade}>
-              <sphereGeometry args={[0.028, 10, 10]} />
+            <mesh position={[0, -0.22, 0]} material={mats.hoodieShade}>
+              <sphereGeometry args={[0.032, 12, 12]} />
             </mesh>
           </group>
         ))}
 
-        {/* Kangaroo pocket at lower front torso */}
-        <group position={[0, 0.16, 0.275]} rotation={[-0.06, 0, 0]}>
-          <RoundedBox args={[0.56, 0.3, 0.12]} radius={0.045} material={mats.hoodieShade} />
+        {/* Plush kangaroo pocket at lower front torso */}
+        <group position={[0, 0.16, 0.405]} rotation={[-0.06, 0, 0]}>
+          <RoundedBox args={[0.64, 0.33, 0.15]} radius={0.065} material={mats.hoodieShade} />
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.255, 0.03, 0.02]} rotation={[0, s * 0.24, s * 0.4]} material={mats.pocketSlit}>
-              <boxGeometry args={[0.032, 0.2, 0.06]} />
+            <mesh key={s} position={[s * 0.285, 0.03, 0.025]} rotation={[0, s * 0.24, s * 0.4]} material={mats.pocketSlit}>
+              <boxGeometry args={[0.036, 0.21, 0.07]} />
             </mesh>
           ))}
         </group>
 
-        {/* Long college-student sleeves bent cleanly into the kangaroo pocket */}
+        {/* Healthier, fuller rounded sleeves bent cleanly into the kangaroo pocket */}
         {[
           { ref: armL, s: -1 },
           { ref: armR, s: 1 },
         ].map(({ ref, s }) => (
-          <group key={s} ref={ref} position={[s * 0.5, 1.18, 0.0]}>
+          <group key={s} ref={ref} position={[s * 0.56, 1.18, 0.02]}>
             {/* Upper arm down to elbow */}
-            <group rotation={[0.08, 0, s * 0.18]}>
+            <group rotation={[0.08, 0, s * 0.2]}>
               <mesh position={[0, -0.32, 0]} material={mats.hoodie}>
-                <capsuleGeometry args={[0.135, 0.48, 10, 20]} />
+                <capsuleGeometry args={[0.16, 0.48, 12, 24]} />
               </mesh>
-              <mesh position={[0, -0.32, 0]} scale={1.035} material={mats.outline}>
-                <capsuleGeometry args={[0.135, 0.48, 8, 16]} />
+              <mesh position={[0, -0.32, 0]} scale={1.028} material={mats.outline}>
+                <capsuleGeometry args={[0.16, 0.48, 8, 16]} />
               </mesh>
             </group>
             {/* Forearm angled forward & inward into kangaroo pocket slit */}
-            <group position={[s * 0.1, -0.62, 0.04]} rotation={[-0.58, 0, s * -0.48]}>
-              <mesh position={[0, -0.26, 0]} material={mats.hoodie}>
-                <capsuleGeometry args={[0.125, 0.4, 10, 20]} />
+            <group position={[s * 0.11, -0.62, 0.05]} rotation={[-0.64, 0, s * -0.46]}>
+              <mesh position={[0, -0.27, 0]} material={mats.hoodie}>
+                <capsuleGeometry args={[0.15, 0.4, 12, 24]} />
               </mesh>
-              <mesh position={[0, -0.49, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.hoodieShade}>
-                <torusGeometry args={[0.105, 0.032, 10, 22]} />
+              <mesh position={[0, -0.5, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.hoodieShade}>
+                <torusGeometry args={[0.12, 0.038, 12, 24]} />
               </mesh>
-              <mesh position={[0, -0.53, 0]} material={mats.skin}>
-                <sphereGeometry args={[0.085, 16, 16]} />
+              <mesh position={[0, -0.55, 0]} material={mats.skin}>
+                <sphereGeometry args={[0.098, 18, 18]} />
               </mesh>
             </group>
           </group>
         ))}
 
-        {/* Pelvis / Waistband + Fly Stitch */}
+        {/* Healthy Pelvis / Waistband + Fly Stitch */}
         <group position={[0, -0.22, 0]}>
-          <RoundedBox args={[0.84, 0.28, 0.46]} radius={0.09} material={mats.jeans} />
-          <mesh position={[0, 0.0, 0.232]} material={mats.stitch}>
-            <boxGeometry args={[0.018, 0.2, 0.01]} />
+          <RoundedBox args={[0.96, 0.34, 0.58]} radius={0.13} material={mats.jeans} />
+          <mesh position={[0, 0.0, 0.292]} material={mats.stitch}>
+            <boxGeometry args={[0.02, 0.2, 0.012]} />
           </mesh>
         </group>
 
-        {/* Long College-Proportioned Baggy Jeans + Cuffs + Stylized Sneakers */}
-        {[-0.235, 0.235].map((x) => (
+        {/* Rounded Baggy Jeans + Cuffs + Chunky Skate Sneakers */}
+        {[-0.255, 0.255].map((x) => (
           <group key={x} position={[x, 0, 0]}>
             {/* Upper thigh drape */}
-            <mesh position={[0, -0.78, 0]} material={mats.jeans}>
-              <cylinderGeometry args={[0.205, 0.195, 0.96, 24]} />
+            <mesh position={[0, -0.78, 0]} scale={[1.02, 1.0, 1.02]} material={mats.jeans}>
+              <capsuleGeometry args={[0.235, 0.58, 12, 24]} />
             </mesh>
             <mesh position={[0, -0.78, 0]} scale={1.03} material={mats.outline}>
-              <cylinderGeometry args={[0.205, 0.195, 0.96, 20]} />
+              <capsuleGeometry args={[0.235, 0.58, 8, 18]} />
             </mesh>
-            {/* Lower baggy shin widening slightly to cuff */}
-            <mesh position={[0, -1.7, 0]} material={mats.jeans}>
-              <cylinderGeometry args={[0.195, 0.225, 0.96, 24]} />
+            {/* Lower baggy shin */}
+            <mesh position={[0, -1.68, 0]} material={mats.jeans}>
+              <cylinderGeometry args={[0.225, 0.25, 0.94, 28]} />
             </mesh>
-            <mesh position={[0, -1.7, 0]} scale={1.03} material={mats.outline}>
-              <cylinderGeometry args={[0.195, 0.225, 0.96, 20]} />
+            <mesh position={[0, -1.68, 0]} scale={1.024} material={mats.outline}>
+              <cylinderGeometry args={[0.225, 0.25, 0.94, 22]} />
             </mesh>
-            {/* Full-length vertical teal contrast stitch lines */}
-            <mesh position={[0.015 * Math.sign(x), -1.24, 0.212]} material={mats.stitch}>
-              <boxGeometry args={[0.016, 1.78, 0.012]} />
+            {/* Full-length teal contrast stitch seams */}
+            <mesh position={[0.015 * Math.sign(x), -1.24, 0.242]} material={mats.stitch}>
+              <boxGeometry args={[0.018, 1.78, 0.014]} />
             </mesh>
-            <mesh position={[Math.sign(x) * 0.212, -1.24, 0]} material={mats.stitch}>
-              <boxGeometry args={[0.016, 1.78, 0.016]} />
+            <mesh position={[Math.sign(x) * 0.242, -1.24, 0]} material={mats.stitch}>
+              <boxGeometry args={[0.018, 1.78, 0.018]} />
             </mesh>
-            {/* Folded cuff */}
-            <mesh position={[0, -2.18, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.jeans}>
-              <torusGeometry args={[0.21, 0.048, 12, 26]} />
+            {/* Plush rolled denim cuff */}
+            <mesh position={[0, -2.16, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.jeans}>
+              <torusGeometry args={[0.235, 0.056, 14, 28]} />
             </mesh>
 
-            {/* Proportionate Chunky Skate Sneakers */}
-            <group position={[Math.sign(x) * 0.035, -2.36, 0.09]} rotation={[0, Math.sign(x) * -0.14, 0]}>
-              <RoundedBox args={[0.34, 0.19, 0.58]} radius={0.085} material={mats.shoeWhite} />
-              <RoundedBox args={[0.36, 0.21, 0.6]} radius={0.095} material={mats.outline} />
-              <RoundedBox args={[0.35, 0.1, 0.28]} radius={0.035} position={[0, 0.01, -0.07]} material={mats.shoeTeal} />
-              <RoundedBox args={[0.19, 0.12, 0.14]} radius={0.04} position={[0, 0.075, 0.03]} rotation={[-0.35, 0, 0]} material={mats.shoeTeal} />
-              {[0.07, 0.14, 0.21].map((lz) => (
-                <RoundedBox key={lz} args={[0.21, 0.026, 0.034]} radius={0.012} position={[0, 0.095, lz]} material={mats.shoeTeal} />
+            {/* Chunky Rounded Skate Sneakers */}
+            <group position={[Math.sign(x) * 0.04, -2.35, 0.1]} rotation={[0, Math.sign(x) * -0.14, 0]}>
+              <RoundedBox args={[0.37, 0.2, 0.62]} radius={0.095} material={mats.shoeWhite} />
+              <RoundedBox args={[0.39, 0.22, 0.64]} radius={0.105} material={mats.outline} />
+              <RoundedBox args={[0.38, 0.105, 0.3]} radius={0.04} position={[0, 0.01, -0.08]} material={mats.shoeTeal} />
+              <RoundedBox args={[0.21, 0.13, 0.15]} radius={0.05} position={[0, 0.08, 0.03]} rotation={[-0.35, 0, 0]} material={mats.shoeTeal} />
+              {[0.07, 0.145, 0.22].map((lz) => (
+                <RoundedBox key={lz} args={[0.23, 0.028, 0.036]} radius={0.014} position={[0, 0.1, lz]} material={mats.shoeTeal} />
               ))}
-              <RoundedBox args={[0.355, 0.055, 0.6]} radius={0.025} position={[0, -0.078, 0]} material={mats.shoeWhite} />
-              <RoundedBox args={[0.36, 0.042, 0.61]} radius={0.02} position={[0, -0.115, 0]} material={mats.soleDark} />
+              <RoundedBox args={[0.385, 0.058, 0.64]} radius={0.028} position={[0, -0.08, 0]} material={mats.shoeWhite} />
+              <RoundedBox args={[0.39, 0.046, 0.65]} radius={0.022} position={[0, -0.118, 0]} material={mats.soleDark} />
             </group>
           </group>
         ))}
       </group>
 
-      {/* ---------- Proportional College-Student Head & Spiky Teal Hair (pivot at neck) ---------- */}
-      <group ref={head} position={[0, 1.44, 0]}>
-        {/* Defined neck */}
+      {/* ---------- Friendly Rounded College-Student Head & Lush Sculpted Hair (pivot at neck) ---------- */}
+      <group ref={head} position={[0, 1.45, 0]}>
+        {/* Healthy proportionate neck */}
         <mesh position={[0, 0.05, 0]} material={mats.skin}>
-          <cylinderGeometry args={[0.13, 0.145, 0.24, 20]} />
+          <cylinderGeometry args={[0.15, 0.17, 0.24, 22]} />
         </mesh>
 
-        {/* Ears */}
+        {/* Soft rounded ears */}
         {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.35, 0.42, -0.01]} rotation={[0, 0, -s * 0.12]}>
-            <mesh scale={[0.68, 1.0, 0.46]} material={mats.skin}>
-              <sphereGeometry args={[0.088, 20, 20]} />
+          <group key={s} position={[s * 0.39, 0.42, -0.01]} rotation={[0, 0, -s * 0.12]}>
+            <mesh scale={[0.72, 1.0, 0.5]} material={mats.skin}>
+              <sphereGeometry args={[0.095, 22, 22]} />
             </mesh>
-            <mesh scale={[0.74, 1.06, 0.52]} material={mats.outline}>
-              <sphereGeometry args={[0.088, 16, 16]} />
+            <mesh scale={[0.77, 1.05, 0.55]} material={mats.outline}>
+              <sphereGeometry args={[0.095, 16, 16]} />
             </mesh>
-            <mesh position={[s * 0.01, 0, 0.028]} scale={[0.42, 0.64, 0.26]} material={mats.hairDeep}>
-              <sphereGeometry args={[0.07, 14, 14]} />
+            <mesh position={[s * 0.01, 0, 0.032]} scale={[0.45, 0.66, 0.28]} material={mats.hairDeep}>
+              <sphereGeometry args={[0.074, 14, 14]} />
             </mesh>
           </group>
         ))}
 
-        {/* Tapered sculpted face */}
+        {/* Fuller rounded face */}
         <mesh position={[0, 0.46, 0.01]} geometry={geos.head} material={mats.skin} />
-        <mesh position={[0, 0.46, 0.01]} scale={1.032} geometry={geos.head} material={mats.outline} />
+        <mesh position={[0, 0.46, 0.01]} scale={1.025} geometry={geos.head} material={mats.outline} />
 
-        {/* Back hair shell + spiky crown */}
-        <group position={[0, 0.54, 0]}>
-          <mesh position={[0, -0.02, -0.08]} scale={[1.02, 0.96, 0.98]} material={mats.hair}>
-            <sphereGeometry args={[0.365, 36, 36]} />
+        {/* ---------- Lush Rounded 3D Teal Hair System (no flat extruded slabs!) ---------- */}
+        <group position={[0, 0.53, 0]}>
+          {/* Plump base hair dome hugging crown, back & sides */}
+          <mesh position={[0, 0.04, -0.06]} scale={[1.06, 0.96, 1.02]} material={mats.hair}>
+            <sphereGeometry args={[0.415, 40, 40]} />
           </mesh>
-          <mesh position={[0, 0, 0.01]} geometry={geos.crown} material={mats.hair} />
-          <mesh position={[0, 0, 0.01]} scale={[1.035, 1.035, 1.03]} geometry={geos.crown} material={mats.outline} />
+          <mesh position={[0, -0.08, -0.14]} scale={[0.98, 0.88, 0.95]} material={mats.hairDeep}>
+            <sphereGeometry args={[0.37, 32, 32]} />
+          </mesh>
+
+          {/* Iconic swept-left rounded spikes */}
+          <mesh position={[-0.22, 0.22, -0.02]} rotation={[0.08, 0.18, 1.12]} geometry={geos.sweepMain} material={mats.hairBright} />
+          <mesh position={[-0.14, 0.32, 0.04]} rotation={[0.14, 0.12, 0.72]} geometry={geos.sweepUpper} material={mats.hair} />
+          <mesh position={[-0.24, 0.1, 0.02]} rotation={[0.04, 0.25, 1.48]} geometry={geos.sweepLower} material={mats.hairDeep} />
+
+          {/* Voluminous rounded top crown tufts */}
+          <mesh position={[-0.02, 0.33, 0.03]} rotation={[0.1, 0.04, 0.24]} geometry={geos.crestPeak} material={mats.hairBright} />
+          <mesh position={[0.15, 0.31, -0.02]} rotation={[0.05, -0.08, -0.28]} geometry={geos.crestRight} material={mats.hair} />
+          <mesh position={[-0.08, 0.26, -0.14]} rotation={[-0.22, 0.06, 0.32]} geometry={geos.backLock} material={mats.hair} />
+          <mesh position={[0.12, 0.24, -0.15]} rotation={[-0.24, -0.1, -0.25]} geometry={geos.backLock} material={mats.hairDeep} />
+
+          {/* Right sideburns / neat swept temple tufts */}
+          <mesh position={[0.29, 0.22, 0.02]} rotation={[0.08, -0.18, -0.78]} geometry={geos.sideTuft} material={mats.hair} />
+          <mesh position={[0.34, 0.1, 0.05]} rotation={[0.12, -0.24, -1.28]} geometry={geos.sideTuft} material={mats.hairDeep} />
+
+          {/* Lush rounded 3D bangs curving softly downward across the forehead */}
+          <mesh position={[-0.22, 0.25, 0.31]} rotation={[-0.16, 0.18, -0.18]} geometry={geos.bangLeft} material={mats.hairBright} />
+          <mesh position={[-0.02, 0.29, 0.345]} rotation={[-0.18, 0.02, -0.06]} geometry={geos.bangMid} material={mats.hair} />
+          <mesh position={[0.17, 0.25, 0.32]} rotation={[-0.16, -0.18, 0.2]} geometry={geos.bangRight} material={mats.hair} />
         </group>
 
-        {/* Layered swept bangs framing forehead */}
-        <mesh position={[-0.19, 0.69, 0.28]} rotation={[-0.22, 0.2, -0.12]} geometry={geos.bangLong} material={mats.hair} />
-        <mesh position={[0.01, 0.71, 0.32]} rotation={[-0.24, 0.04, -0.06]} geometry={geos.bangMid} material={mats.hair} />
-        <mesh position={[0.17, 0.69, 0.29]} rotation={[-0.22, -0.16, 0.12]} geometry={geos.bangRight} material={mats.hair} />
-        <mesh position={[0.29, 0.64, 0.19]} rotation={[-0.14, -0.42, 0.1]} geometry={geos.bangTemple} material={mats.hairDeep} />
-
         {/* Cool angled eyebrows */}
-        <mesh ref={browL} position={[-0.12, 0.54, 0.34]} rotation={[0, -0.16, -0.2]} material={mats.brow}>
-          <boxGeometry args={[0.115, 0.032, 0.03]} />
+        <mesh ref={browL} position={[-0.13, 0.535, 0.375]} rotation={[0, -0.18, -0.2]} material={mats.brow}>
+          <boxGeometry args={[0.125, 0.034, 0.032]} />
         </mesh>
-        <mesh ref={browR} position={[0.12, 0.54, 0.34]} rotation={[0, 0.16, 0.2]} material={mats.brow}>
-          <boxGeometry args={[0.115, 0.032, 0.03]} />
+        <mesh ref={browR} position={[0.13, 0.535, 0.375]} rotation={[0, 0.18, 0.2]} material={mats.brow}>
+          <boxGeometry args={[0.125, 0.034, 0.032]} />
         </mesh>
 
         {/* Cool flat-top D-shaped eyes (cursor-tracking + blinking) */}
         {[
-          { x: -0.115, side: -1, eye: eyeL, pupil: pupilL },
-          { x: 0.115, side: 1, eye: eyeR, pupil: pupilR },
+          { x: -0.125, side: -1, eye: eyeL, pupil: pupilL },
+          { x: 0.125, side: 1, eye: eyeR, pupil: pupilR },
         ].map(({ x, side, eye, pupil }) => (
-          <group key={x} ref={eye} position={[x, 0.455, 0.345]} rotation={[0, side * 0.18, 0]}>
+          <group key={x} ref={eye} position={[x, 0.445, 0.382]} rotation={[0, side * 0.18, 0]}>
             <group ref={pupil} scale={[side, 1, 1]}>
               <mesh geometry={geos.eye} material={mats.eye} />
             </group>
