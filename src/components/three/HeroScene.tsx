@@ -8,9 +8,9 @@ import Mascot, { type Pointer } from "./Mascot";
 function Stage({ children }: { children: ReactNode }) {
   const { viewport } = useThree();
   const wide = viewport.aspect > 1.05;
-  const s = wide ? Math.min(0.95, viewport.height / 5.7, viewport.width / 9.2) : Math.min(0.8, viewport.width / 4.2);
-  const x = wide ? Math.min(viewport.width * 0.27, 3.4) : 0;
-  const y = wide ? 0.05 : -viewport.height / 2 + 0.35 + 2.5 * s;
+  const s = wide ? Math.min(0.9, viewport.height / 6.1, viewport.width / 9.5) : Math.min(0.78, viewport.width / 4.3);
+  const x = wide ? Math.min(viewport.width * 0.22, 2.75) : 0;
+  const y = wide ? -0.18 : -viewport.height / 2 + 0.35 + 2.45 * s;
   return (
     <group position={[x, y, 0]} scale={s}>
       {children}

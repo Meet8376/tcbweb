@@ -81,7 +81,7 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 transition-colors hover:border-accent/40" />
+          <ThemeToggle className="h-10 w-10 rounded-full border border-white/10 bg-white/5 transition-colors hover:border-accent/40 hover:bg-white/10" />
           <button
             type="button"
             onClick={openPalette}

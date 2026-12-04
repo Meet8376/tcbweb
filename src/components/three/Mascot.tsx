@@ -320,9 +320,11 @@ export default function Mascot({
       crestPeak: makeHairLockGeometry(0.48, 0.16, -0.05, 0.04),
       crestRight: makeHairLockGeometry(0.42, 0.145, 0.07, 0.04),
       sideTuft: makeHairLockGeometry(0.36, 0.12, 0.09, 0.06),
-      bangLeft: makeHairLockGeometry(0.42, 0.115, -0.07, 0.08, true),
-      bangMid: makeHairLockGeometry(0.35, 0.105, -0.03, 0.09, true),
-      bangRight: makeHairLockGeometry(0.28, 0.09, 0.05, 0.075, true),
+      bangLeft: makeHairLockGeometry(0.45, 0.135, -0.07, 0.085, true),
+      bangLeftInner: makeHairLockGeometry(0.39, 0.125, -0.03, 0.095, true),
+      bangMid: makeHairLockGeometry(0.38, 0.13, -0.02, 0.095, true),
+      bangRightInner: makeHairLockGeometry(0.34, 0.115, 0.03, 0.085, true),
+      bangRight: makeHairLockGeometry(0.32, 0.115, 0.06, 0.08, true),
       backLock: makeHairLockGeometry(0.42, 0.15, 0.02, -0.12),
       eye: makeCoolEyeGeometry(),
     }),
@@ -593,35 +595,38 @@ export default function Mascot({
         <mesh position={[0, 0.46, 0.01]} geometry={geos.head} material={mats.skin} />
         <mesh position={[0, 0.46, 0.01]} scale={1.025} geometry={geos.head} material={mats.outline} />
 
-        {/* ---------- Lush Rounded 3D Teal Hair System (no flat extruded slabs!) ---------- */}
-        <group position={[0, 0.53, 0]}>
-          {/* Plump base hair dome hugging crown, back & sides */}
-          <mesh position={[0, 0.04, -0.06]} scale={[1.06, 0.96, 1.02]} material={mats.hair}>
-            <sphereGeometry args={[0.415, 40, 40]} />
+        {/* ---------- Full-Coverage Rounded 3D Teal Hair (zero forehead bald gap) ---------- */}
+        <group position={[0, 0.5, 0]}>
+          {/* Main upper cranial hair cap covering 100% of crown & hairline seamlessly */}
+          <mesh position={[0, 0.18, -0.025]} rotation={[-0.22, 0, 0]} scale={[1.09, 0.92, 1.03]} material={mats.hair}>
+            <sphereGeometry args={[0.425, 44, 44]} />
           </mesh>
-          <mesh position={[0, -0.08, -0.14]} scale={[0.98, 0.88, 0.95]} material={mats.hairDeep}>
-            <sphereGeometry args={[0.37, 32, 32]} />
+          {/* Back & nape fullness hugging behind ears & collar */}
+          <mesh position={[0, -0.02, -0.14]} scale={[1.02, 0.9, 0.96]} material={mats.hairDeep}>
+            <sphereGeometry args={[0.385, 36, 36]} />
           </mesh>
 
           {/* Iconic swept-left rounded spikes */}
-          <mesh position={[-0.22, 0.22, -0.02]} rotation={[0.08, 0.18, 1.12]} geometry={geos.sweepMain} material={mats.hairBright} />
-          <mesh position={[-0.14, 0.32, 0.04]} rotation={[0.14, 0.12, 0.72]} geometry={geos.sweepUpper} material={mats.hair} />
-          <mesh position={[-0.24, 0.1, 0.02]} rotation={[0.04, 0.25, 1.48]} geometry={geos.sweepLower} material={mats.hairDeep} />
+          <mesh position={[-0.22, 0.25, -0.02]} rotation={[0.08, 0.16, 1.08]} geometry={geos.sweepMain} material={mats.hairBright} />
+          <mesh position={[-0.14, 0.34, 0.04]} rotation={[0.12, 0.1, 0.7]} geometry={geos.sweepUpper} material={mats.hair} />
+          <mesh position={[-0.24, 0.13, 0.02]} rotation={[0.04, 0.22, 1.44]} geometry={geos.sweepLower} material={mats.hairDeep} />
 
           {/* Voluminous rounded top crown tufts */}
-          <mesh position={[-0.02, 0.33, 0.03]} rotation={[0.1, 0.04, 0.24]} geometry={geos.crestPeak} material={mats.hairBright} />
-          <mesh position={[0.15, 0.31, -0.02]} rotation={[0.05, -0.08, -0.28]} geometry={geos.crestRight} material={mats.hair} />
-          <mesh position={[-0.08, 0.26, -0.14]} rotation={[-0.22, 0.06, 0.32]} geometry={geos.backLock} material={mats.hair} />
-          <mesh position={[0.12, 0.24, -0.15]} rotation={[-0.24, -0.1, -0.25]} geometry={geos.backLock} material={mats.hairDeep} />
+          <mesh position={[-0.02, 0.36, 0.03]} rotation={[0.08, 0.04, 0.22]} geometry={geos.crestPeak} material={mats.hairBright} />
+          <mesh position={[0.16, 0.33, -0.02]} rotation={[0.04, -0.08, -0.26]} geometry={geos.crestRight} material={mats.hair} />
+          <mesh position={[-0.08, 0.28, -0.14]} rotation={[-0.22, 0.06, 0.32]} geometry={geos.backLock} material={mats.hair} />
+          <mesh position={[0.12, 0.26, -0.15]} rotation={[-0.24, -0.1, -0.25]} geometry={geos.backLock} material={mats.hairDeep} />
 
-          {/* Right sideburns / neat swept temple tufts */}
-          <mesh position={[0.29, 0.22, 0.02]} rotation={[0.08, -0.18, -0.78]} geometry={geos.sideTuft} material={mats.hair} />
-          <mesh position={[0.34, 0.1, 0.05]} rotation={[0.12, -0.24, -1.28]} geometry={geos.sideTuft} material={mats.hairDeep} />
+          {/* Right sideburns / temple locks */}
+          <mesh position={[0.3, 0.23, 0.02]} rotation={[0.08, -0.18, -0.76]} geometry={geos.sideTuft} material={mats.hair} />
+          <mesh position={[0.35, 0.11, 0.05]} rotation={[0.12, -0.24, -1.24]} geometry={geos.sideTuft} material={mats.hairDeep} />
 
-          {/* Lush rounded 3D bangs curving softly downward across the forehead */}
-          <mesh position={[-0.22, 0.25, 0.31]} rotation={[-0.16, 0.18, -0.18]} geometry={geos.bangLeft} material={mats.hairBright} />
-          <mesh position={[-0.02, 0.29, 0.345]} rotation={[-0.18, 0.02, -0.06]} geometry={geos.bangMid} material={mats.hair} />
-          <mesh position={[0.17, 0.25, 0.32]} rotation={[-0.16, -0.18, 0.2]} geometry={geos.bangRight} material={mats.hair} />
+          {/* Continuous 5-lock rounded 3D bangs anchored cleanly inside the crown cap */}
+          <mesh position={[-0.24, 0.28, 0.26]} rotation={[-0.2, 0.22, -0.22]} geometry={geos.bangLeft} material={mats.hairBright} />
+          <mesh position={[-0.12, 0.32, 0.31]} rotation={[-0.22, 0.1, -0.1]} geometry={geos.bangLeftInner} material={mats.hair} />
+          <mesh position={[0.0, 0.34, 0.325]} rotation={[-0.22, 0.0, -0.04]} geometry={geos.bangMid} material={mats.hairBright} />
+          <mesh position={[0.12, 0.32, 0.305]} rotation={[-0.22, -0.1, 0.12]} geometry={geos.bangRightInner} material={mats.hair} />
+          <mesh position={[0.23, 0.28, 0.26]} rotation={[-0.2, -0.22, 0.24]} geometry={geos.bangRight} material={mats.hairDeep} />
         </group>
 
         {/* Cool angled eyebrows */}
