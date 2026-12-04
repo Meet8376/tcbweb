@@ -192,7 +192,7 @@ export default function Hero({ session }: { session: string }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ type: "spring", stiffness: 320, damping: 24 }}
-              className="glass-strong pointer-events-none absolute left-1/2 top-[2%] z-10 -translate-x-1/2 whitespace-nowrap rounded-2xl rounded-bl-sm px-4 py-2 text-xs font-medium sm:text-sm lg:left-auto lg:right-[3%] lg:top-[15%] lg:translate-x-0 xl:right-[4%]"
+              className="glass-strong pointer-events-none absolute left-1/2 top-[2%] z-10 -translate-x-1/2 whitespace-nowrap rounded-2xl rounded-bl-sm px-4 py-2 text-xs font-medium sm:text-sm lg:left-auto lg:right-[4%] lg:top-[10%] lg:translate-x-0 xl:right-[6%]"
             >
               {lines[bubble]}
             </motion.div>
