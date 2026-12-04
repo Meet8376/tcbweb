@@ -1,29 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette: Obsidian Circuit dark canvas with official TCB Cyan (#10C4CF / #13CDCE) and Deep Navy (#071D30) */
-  --color-canvas: #080c12;
-  --color-surface: #0f1621;
-  --color-raised: #162030;
+  /* Brand palette: clean obsidian canvas with official TCB Cyan (#10C4CF / #13CDCE) and Deep Navy (#071D30) */
+  --color-canvas: #090b0f;
+  --color-surface: #11151d;
+  --color-raised: #171d28;
   --color-ink: #f1f5f9;
-  --color-muted: #94a3b8;
-  --color-subtle: #64748b;
+  --color-muted: #9aa5b5;
+  --color-subtle: #647082;
   --color-hair: rgb(255 255 255 / 0.08);
-  --color-accent: #13cdce;
-  --color-accent-deep: #0b9ea3;
+  --color-accent: #10c4cf;
+  --color-accent-deep: #0b969f;
   --color-azure: #071d30;
-  --color-azure-2: #0e4a6d;
-  --color-gold: #e2b86b;
-  /* Detail colour for eyebrows, title light and gradient rims. Gold in the Ink theme. */
-  --color-highlight: #13cdce;
+  --color-azure-2: #0f3f63;
+  --color-gold: #dfba72;
+  --color-highlight: #10c4cf;
   --color-silver: #cbd5e1;
   --color-bronze: #c98a5a;
   --color-danger: #ef4444;
 
-  /* Circuit telemetry roles */
-  --color-track-glow: color-mix(in srgb, var(--color-azure) 75%, var(--color-canvas));
+  --color-track-glow: color-mix(in srgb, var(--color-azure) 60%, var(--color-canvas));
   --color-route: var(--color-accent);
-  --color-glow: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --color-glow: color-mix(in srgb, var(--color-accent) 35%, transparent);
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -53,23 +51,21 @@
   color-scheme: dark;
 }
 
-/* Second palette: Pit Navy & Championship Gold (cyan remains available for brand logo/telemetry). */
 html[data-theme="ink"] {
-  --color-canvas: #0b111d;
-  --color-surface: #121c2e;
-  --color-raised: #19273f;
+  --color-canvas: #0b111c;
+  --color-surface: #121b2c;
+  --color-raised: #18253a;
   --color-ink: #f4f6fa;
-  --color-muted: #98a6bc;
+  --color-muted: #9aa7bc;
   --color-subtle: #64748b;
-  --color-hair: rgb(226 184 107 / 0.16);
+  --color-hair: rgb(223 186 114 / 0.16);
   --color-azure: #092038;
   --color-azure-2: #1c4268;
-  --color-gold: #e2b86b;
-  --color-highlight: #e2b86b;
+  --color-gold: #dfba72;
+  --color-highlight: #dfba72;
   scrollbar-color: #26354d transparent;
 }
 
-/* Smooth colour change while switching themes */
 html.theme-anim,
 html.theme-anim *,
 html.theme-anim *::before,
@@ -83,7 +79,7 @@ html.theme-anim *::after {
 
 html {
   background: var(--color-canvas);
-  scrollbar-color: #1e293b transparent;
+  scrollbar-color: #1f2633 transparent;
 }
 
 html.lenis, html.lenis body { height: auto; }
@@ -99,7 +95,7 @@ body {
 }
 
 ::selection {
-  background: rgb(19 205 206 / 0.3);
+  background: rgb(16 196 207 / 0.28);
   color: #fff;
 }
 
@@ -114,35 +110,27 @@ body {
 }
 
 @layer components {
-  /* Precision carbon-glass surfaces with top specular bevel */
   .glass {
     position: relative;
-    background:
-      radial-gradient(120% 70% at 10% -12%, rgb(255 255 255 / 0.08), transparent 55%),
-      linear-gradient(165deg, color-mix(in srgb, var(--color-surface) 84%, transparent), color-mix(in srgb, var(--color-canvas) 72%, transparent));
-    border: 1px solid rgb(255 255 255 / 0.09);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
-    backdrop-filter: blur(20px) saturate(165%);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      inset 0 -1px 0 rgb(255 255 255 / 0.03),
-      0 20px 50px -24px rgb(0 0 0 / 0.72);
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 18px 42px -24px rgb(0 0 0 / 0.72);
   }
   .glass-strong {
     position: relative;
-    background:
-      radial-gradient(120% 70% at 12% -10%, rgb(19 205 206 / 0.07), transparent 55%),
-      linear-gradient(170deg, color-mix(in srgb, var(--color-raised) 88%, transparent), color-mix(in srgb, var(--color-canvas) 82%, transparent));
-    border: 1px solid rgb(255 255 255 / 0.11);
-    -webkit-backdrop-filter: blur(26px) saturate(180%);
-    backdrop-filter: blur(26px) saturate(180%);
+    background: color-mix(in srgb, var(--color-raised) 92%, transparent);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.16),
-      inset 0 -1px 0 rgb(255 255 255 / 0.04),
-      0 28px 70px -28px rgb(0 0 0 / 0.85);
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 24px 56px -28px rgb(0 0 0 / 0.8);
   }
 
-  /* Pointer-following spotlight */
   .spotlight::before {
     content: "";
     position: absolute;
@@ -150,16 +138,15 @@ body {
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.28s ease;
     background: radial-gradient(
-      400px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--color-highlight) 11%, transparent),
-      transparent 45%
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--color-highlight) 8%, transparent),
+      transparent 48%
     );
   }
   .spotlight:hover::before { opacity: 1; }
 
-  /* Gradient hairline rim */
   .ring-gradient::after {
     content: "";
     position: absolute;
@@ -167,10 +154,10 @@ body {
     border-radius: inherit;
     padding: 1px;
     background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-highlight) 65%, transparent),
-      color-mix(in srgb, var(--color-azure-2) 85%, transparent) 52%,
-      color-mix(in srgb, var(--color-highlight) 25%, transparent)
+      140deg,
+      rgb(255 255 255 / 0.16),
+      rgb(255 255 255 / 0.04) 55%,
+      color-mix(in srgb, var(--color-highlight) 24%, transparent)
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
@@ -181,16 +168,16 @@ body {
   .text-gradient {
     background: linear-gradient(
       100deg,
-      #ffffff 5%,
-      var(--color-highlight) 55%,
-      color-mix(in srgb, var(--color-highlight) 55%, #ffffff) 100%
+      #ffffff 10%,
+      var(--color-highlight) 68%,
+      color-mix(in srgb, var(--color-highlight) 60%, #ffffff) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .text-gradient-soft {
-    background: linear-gradient(180deg, #ffffff, rgb(255 255 255 / 0.6));
+    background: linear-gradient(180deg, #ffffff, rgb(255 255 255 / 0.72));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -198,8 +185,8 @@ body {
 
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-highlight);
   }
@@ -207,8 +194,8 @@ body {
   .section-title {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
   }
 
   .btn-primary {
@@ -216,42 +203,35 @@ body {
     align-items: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 0.8rem 1.4rem;
+    padding: 0.78rem 1.35rem;
     font-weight: 600;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     color: #041820;
     background: var(--color-accent);
-    box-shadow: 0 8px 28px -10px rgb(19 205 206 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.45);
+    box-shadow: 0 8px 24px -10px rgb(16 196 207 / 0.45);
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary:hover {
     transform: translateY(-2px);
-    background: #35dedf;
-    box-shadow: 0 14px 36px -10px rgb(19 205 206 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.45);
+    background: #2bd4de;
+    box-shadow: 0 12px 28px -10px rgb(16 196 207 / 0.6);
   }
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 0.8rem 1.4rem;
+    padding: 0.78rem 1.35rem;
     font-weight: 500;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     color: var(--color-ink);
-    background:
-      radial-gradient(120% 90% at 20% -20%, rgb(255 255 255 / 0.12), transparent 60%),
-      rgb(255 255 255 / 0.04);
+    background: rgb(255 255 255 / 0.04);
     border: 1px solid rgb(255 255 255 / 0.12);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    backdrop-filter: blur(16px) saturate(180%);
-    box-shadow:
-      inset 1px 1px 0 rgb(255 255 255 / 0.15),
-      inset -1px -1px 0 rgb(255 255 255 / 0.04);
     transition: background 0.2s, border-color 0.2s, transform 0.2s, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-ghost:hover {
     background: rgb(255 255 255 / 0.09);
-    border-color: rgb(19 205 206 / 0.35);
+    border-color: rgb(255 255 255 / 0.24);
     transform: translateY(-2px);
   }
 
@@ -279,11 +259,11 @@ body {
   background-image: linear-gradient(
     100deg,
     #ffffff 0%,
-    rgb(255 255 255 / 0.92) 36%,
-    var(--color-highlight) 45%,
-    #ffffff 49%,
-    rgb(255 255 255 / 0.2) 60%,
-    rgb(255 255 255 / 0.2) 100%
+    rgb(255 255 255 / 0.92) 38%,
+    var(--color-highlight) 46%,
+    #ffffff 52%,
+    rgb(255 255 255 / 0.25) 62%,
+    rgb(255 255 255 / 0.25) 100%
   );
   background-size: 260% 100%;
   background-repeat: no-repeat;
@@ -293,10 +273,10 @@ body {
 }
 
 .page-torch {
-  width: 640px;
-  height: 640px;
+  width: 600px;
+  height: 600px;
   border-radius: 9999px;
-  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--color-highlight) 10%, transparent), transparent);
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--color-highlight) 7%, transparent), transparent);
   -webkit-mask-image: radial-gradient(circle closest-side, #000 25%, transparent 100%);
   mask-image: radial-gradient(circle closest-side, #000 25%, transparent 100%);
   will-change: transform, opacity;
@@ -305,20 +285,19 @@ body {
   width: 100vw;
   height: 100vh;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='168' height='168'><g font-family='monospace' font-size='12' fill='white' fill-opacity='0.18'><text x='10' y='22'>{ / }</text><text x='92' y='48'>0101</text><text x='34' y='86'>=&gt;</text><text x='118' y='112'>DRS</text><text x='14' y='140'>TCB</text><text x='88' y='160'>lap()</text></g></svg>"),
-    linear-gradient(rgb(255 255 255 / 0.065) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.065) 1px, transparent 1px);
-  background-size: 168px 168px, 56px 56px, 56px 56px;
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px, 56px 56px;
   will-change: transform;
 }
 
 .torch-layer {
   --tx: -999px;
   --ty: -999px;
-  --r: 280px;
-  background: radial-gradient(circle var(--r) at var(--tx) var(--ty), rgb(241 245 249 / 0.14), rgb(241 245 249 / 0.04) 55%, transparent 80%);
-  mask-image: radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%);
-  -webkit-mask-image: radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%);
+  --r: 260px;
+  background: radial-gradient(circle var(--r) at var(--tx) var(--ty), rgb(241 245 249 / 0.1), transparent 75%);
+  mask-image: radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 45%, transparent 100%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -329,10 +308,10 @@ body {
 @media (min-width: 1024px) {
   .torch-layer {
     mask-image:
-      radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%),
+      radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 45%, transparent 100%),
       linear-gradient(to right, transparent, #000 220px);
     -webkit-mask-image:
-      radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%),
+      radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 45%, transparent 100%),
       linear-gradient(to right, transparent, #000 220px);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
@@ -341,129 +320,30 @@ body {
 
 .bg-grid {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
-}
-
-.noise {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  opacity: 0.03;
-  mix-blend-mode: overlay;
+    radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 40%, transparent 100%);
 }
 
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { scrollbar-width: none; }
 
-/* Intro loader animations */
-.ld-wave { animation: ld-wave var(--wd, 0.7s) ease-in-out infinite; }
-@keyframes ld-wave {
-  0%, 100% { transform: rotate(var(--a)); }
-  50% { transform: rotate(calc(var(--a) + var(--w, 20deg))); }
-}
-.ld-type { transform-box: fill-box; transform-origin: left center; animation: ld-type 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-@keyframes ld-type { from { transform: scaleX(0); opacity: 0.2; } to { transform: scaleX(1); opacity: 1; } }
-.ld-pop { transform-box: fill-box; transform-origin: center; animation: ld-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-@keyframes ld-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.ld-bob { animation: ld-bob 1.6s ease-in-out infinite; }
-@keyframes ld-bob { 50% { transform: translateY(-4px); } }
-.ld-draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: ld-draw 0.9s 0.15s ease-out forwards; }
-@keyframes ld-draw { to { stroke-dashoffset: 0; } }
-.ld-blink { animation: ld-blink 1s steps(1) infinite; }
-@keyframes ld-blink { 50% { opacity: 0.15; } }
-.ld-eyes { transform-box: fill-box; transform-origin: center; animation: ld-eyes 2.4s infinite; }
-@keyframes ld-eyes { 0%, 88%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
-.ld-drive { animation: ld-drive 0.95s cubic-bezier(0.16, 0.84, 0.3, 1) both; }
-@keyframes ld-drive { from { transform: translateX(340px); } to { transform: translateX(0); } }
-.ld-spin { transform-box: fill-box; transform-origin: center; animation: ld-spin 0.3s linear infinite; }
-@keyframes ld-spin { to { transform: rotate(-360deg); } }
-.ld-streak { animation: ld-streak 1s ease-out both; }
-@keyframes ld-streak {
-  0% { opacity: 0; transform: translateX(260px); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(30px); }
-}
-.ld-flag { transform-box: fill-box; transform-origin: left center; animation: ld-flag 0.45s ease-in-out infinite alternate; }
-@keyframes ld-flag { from { transform: skewY(-9deg); } to { transform: skewY(9deg); } }
-.ld-rise { animation: ld-rise 1.5s ease-out infinite both; }
-@keyframes ld-rise {
-  0% { transform: translateY(10px) scale(0.6); opacity: 0; }
-  25% { transform: translateY(-10px) scale(1); opacity: 1; }
-  100% { transform: translateY(-62px) scale(1); opacity: 0; }
-}
-
-/* Circuit backdrop telemetry arcs and speed lines */
-.circuit-lanes {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: calc(100% + 640px);
-  height: 44vh;
-  background-color: var(--color-highlight);
-  opacity: 0.065;
-  -webkit-mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='120'><g fill='none' stroke='black' stroke-width='1.3' stroke-dasharray='42 18 14 18'><path d='M0 24 H640'/><path d='M0 64 H640'/><path d='M0 104 H640'/></g></svg>"),
-    linear-gradient(to top, #000 12%, transparent);
-  mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='120'><g fill='none' stroke='black' stroke-width='1.3' stroke-dasharray='42 18 14 18'><path d='M0 24 H640'/><path d='M0 64 H640'/><path d='M0 104 H640'/></g></svg>"),
-    linear-gradient(to top, #000 12%, transparent);
-  -webkit-mask-size: 640px 120px, 100% 100%;
-  mask-size: 640px 120px, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  animation: circuit-drift 28s linear infinite;
-  will-change: transform;
-}
-.circuit-lanes-2 {
-  height: 26vh;
-  opacity: 0.045;
-  animation-duration: 44s;
-  animation-direction: reverse;
-}
-@keyframes circuit-drift {
-  to { transform: translate3d(-640px, 0, 0); }
-}
-.circuit-traces {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-highlight);
-  opacity: 0.035;
-  -webkit-mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.1'><path d='M0 40 H60 L80 60 H140 V120'/><path d='M30 240 V180 L50 160 H110'/><path d='M200 0 V50 L220 70 H240'/><path d='M160 240 V200 L180 180 H240'/><path d='M0 130 H40 L60 150 V180'/></g><g fill='black'><circle cx='140' cy='120' r='3'/><circle cx='110' cy='160' r='3'/><circle cx='60' cy='180' r='3'/></g></svg>"),
-    radial-gradient(ellipse 75% 65% at 50% 50%, #000, transparent);
-  mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.1'><path d='M0 40 H60 L80 60 H140 V120'/><path d='M30 240 V180 L50 160 H110'/><path d='M200 0 V50 L220 70 H240'/><path d='M160 240 V200 L180 180 H240'/><path d='M0 130 H40 L60 150 V180'/></g><g fill='black'><circle cx='140' cy='120' r='3'/><circle cx='110' cy='160' r='3'/><circle cx='60' cy='180' r='3'/></g></svg>"),
-    radial-gradient(ellipse 75% 65% at 50% 50%, #000, transparent);
-  -webkit-mask-size: 240px 240px, 100% 100%;
-  mask-size: 240px 240px, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-/* Racecar route + sector gates (components/voyage) */
+/* Racecar route + sector markers */
 .race-aura { transform-box: fill-box; transform-origin: center; animation: race-aura 2.2s ease-out infinite; }
 .race-aura-2 { animation-delay: 1.1s; }
-@keyframes race-aura { from { transform: scale(0.9); opacity: 0.75; } to { transform: scale(1.38); opacity: 0; } }
+@keyframes race-aura { from { transform: scale(0.92); opacity: 0.65; } to { transform: scale(1.32); opacity: 0; } }
 .race-slipstream path { animation: race-slipstream 0.55s linear infinite; }
 @keyframes race-slipstream { to { stroke-dashoffset: -24; } }
 .race-flame { transform-box: fill-box; transform-origin: right center; animation: race-flame 0.25s ease-in-out infinite alternate; }
-@keyframes race-flame { from { transform: scaleX(0.78); opacity: 0.65; } to { transform: scaleX(1.18); opacity: 1; } }
+@keyframes race-flame { from { transform: scaleX(0.8); opacity: 0.6; } to { transform: scaleX(1.14); opacity: 0.95; } }
 
-.sector-gate { opacity: 0.44; scale: 0.86; transition: opacity 0.5s ease, scale 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.sector-gate { opacity: 0.46; scale: 0.88; transition: opacity 0.45s ease, scale 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .sector-gate[data-state="near"],
 .sector-gate[data-state="reached"],
 .sector-gate:hover { opacity: 1; scale: 1; }
-.sector-gate-glow { opacity: 0.16; transition: opacity 0.5s ease; }
-.sector-gate[data-state="near"] .sector-gate-glow { opacity: 0.92; }
-.sector-gate[data-state="reached"] .sector-gate-glow { opacity: 0.6; }
-.sector-beacon { opacity: 0.32; transition: opacity 0.5s ease; }
+.sector-beacon { opacity: 0.35; transition: opacity 0.45s ease; }
 .sector-gate[data-state="near"] .sector-beacon,
 .sector-gate[data-state="reached"] .sector-beacon { opacity: 1; }
-.sector-beacon-halo { transform-box: fill-box; transform-origin: center; opacity: 0; }
-.sector-gate[data-state="near"] .sector-beacon-halo { animation: sector-pulse 1.4s ease-out infinite; }
-.sector-gate[data-state="reached"] .sector-beacon-halo { opacity: 0.5; }
-@keyframes sector-pulse { from { transform: scale(0.65); opacity: 0.9; } to { transform: scale(1.85); opacity: 0; } }
 
 .preserve-3d { transform-style: preserve-3d; }
 .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }

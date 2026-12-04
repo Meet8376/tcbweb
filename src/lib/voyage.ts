@@ -17,14 +17,14 @@ export type Stop = {
 };
 
 export const STOPS: Stop[] = [
-  { id: "top", name: "Starting Grid", short: "Grid", lane: "left" },
-  { id: "about", name: "Club Telemetry", short: "About", lane: "left" },
-  { id: "domains", name: "Tech Sectors", short: "Domains", lane: "right" },
+  { id: "top", name: "Home", short: "Home", lane: "left" },
+  { id: "about", name: "Who We Are", short: "About", lane: "left" },
+  { id: "domains", name: "Domains", short: "Domains", lane: "right" },
   { id: "events", name: "Events Grand Prix", short: "Events", lane: "left" },
-  { id: "history", name: "Archive Pitwall", short: "History", lane: "right" },
-  { id: "leaderboard", name: "Champions Podium", short: "Leaderboard", lane: "left" },
-  { id: "team", name: "The Crew", short: "Crew", lane: "right" },
-  { id: "finish", name: "Checkered Flag", short: "Finish", lane: "center" },
+  { id: "history", name: "Club History", short: "History", lane: "right" },
+  { id: "leaderboard", name: "Leaderboard", short: "Leaderboard", lane: "left" },
+  { id: "team", name: "The Team", short: "Team", lane: "right" },
+  { id: "finish", name: "The End", short: "Finish", lane: "center" },
 ];
 
 /** Viewport width from which the page margins are wide enough for the full circuit lane. */

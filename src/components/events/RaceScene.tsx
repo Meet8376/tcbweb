@@ -71,8 +71,8 @@ function Track({ curve }: { curve: THREE.CatmullRomCurve3 }) {
 
   useLayoutEffect(() => {
     const o = new THREE.Object3D();
-    const cyan = new THREE.Color("#10C4CF");
-    const white = new THREE.Color("#e2e8f0");
+    const red = new THREE.Color("#b3202b");
+    const white = new THREE.Color("#d9e2e6");
     if (kerbs.current) {
       for (let i = 0; i < kerbCount; i++) {
         const { p, t, n } = frameAt(curve, i / kerbCount);
@@ -83,7 +83,7 @@ function Track({ curve }: { curve: THREE.CatmullRomCurve3 }) {
           o.updateMatrix();
           const k = i * 2 + side;
           kerbs.current.setMatrixAt(k, o.matrix);
-          kerbs.current.setColorAt(k, i % 2 ? cyan : white);
+          kerbs.current.setColorAt(k, i % 2 ? red : white);
         }
       }
       kerbs.current.instanceMatrix.needsUpdate = true;

@@ -29,25 +29,22 @@ function TenureCard({ t, head }: { t: Tenure; head: boolean }) {
   return (
     <div
       className={`h-full rounded-3xl p-6 ${
-        pending ? "border border-dashed border-gold/30 bg-surface/85 backdrop-blur-xl" : "glass-strong ring-gradient"
+        pending ? "border border-dashed border-gold/30 bg-surface/90 backdrop-blur-xl" : "glass-strong"
       }`}
     >
       <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-        <div>
-          <span className="text-gold">commit {sha(t.session)}</span>
-          <span className="text-muted"> (</span>
-          {head && <span className="font-semibold text-accent">CURRENT · </span>}
-          <span className="text-accent">{t.session}</span>
-          <span className="text-muted">)</span>
-        </div>
+        <span className="text-muted">#{sha(t.session)}</span>
+        <span className={head ? "font-semibold text-accent" : "text-subtle"}>
+          {head ? "Current session" : t.session}
+        </span>
       </div>
       <div className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         {t.session.replace("-", " – ")}
       </div>
 
       <div className="mt-4">
-        <Row k="President" v={t.president} />
-        <Row k="Vice President" v={t.vicePresident} />
+        <Row k="President" v={t.president} placeholder="Archive record" />
+        <Row k="Vice President" v={t.vicePresident} placeholder="Archive record" />
         <Row
           k="Teacher-in-Charge"
           v={t.teachersInCharge?.length ? t.teachersInCharge.join(", ") : undefined}
@@ -79,14 +76,13 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
     <section id="history" className="relative overflow-hidden py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Timeline 02 · Club History"
-          cmd="git log --graph --tags"
+          eyebrow="Club History"
           title={
             <>
-              Every era, <span className="text-gradient">committed.</span>
+              Every era, <span className="text-gradient">archived.</span>
             </>
           }
-          sub="Chronological archive of The CodeBreakers' Presidents, Vice Presidents, Teachers-in-Charge, and defining milestones year by year."
+          sub="A timeline of The CodeBreakers' Presidents, Vice Presidents, Teachers-in-Charge, and key milestones across sessions."
         />
 
         {/* Quick-jump chronological era bar */}
@@ -99,18 +95,18 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
                 type="button"
                 onClick={() => setActive(i)}
                 className={`glass relative rounded-2xl p-4 text-left transition-all ${
-                  isSelected ? "ring-gradient border-accent/50 bg-raised/90" : "opacity-75 hover:opacity-100"
+                  isSelected ? "border-accent/50 bg-raised" : "opacity-75 hover:opacity-100"
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-wider">
-                  <span className={isSelected ? "text-accent" : "text-subtle"}>ERA 0{i + 1}</span>
-                  <span className="text-muted">{t.session}</span>
+                <div className="flex items-center justify-between font-mono text-[11px]">
+                  <span className={isSelected ? "text-accent" : "text-subtle"}>{t.session}</span>
+                  {i === chrono.length - 1 && <span className="text-[10px] text-accent">Now</span>}
                 </div>
                 <div className="mt-2 truncate font-display text-base font-semibold text-ink">
-                  {t.president ? `${t.president}` : `Session ${t.session}`}
+                  {t.president ? t.president : "Archive Era"}
                 </div>
                 <div className="mt-0.5 truncate text-xs text-muted">
-                  {t.vicePresident ? `VP: ${t.vicePresident}` : "Archive milestone record"}
+                  {t.vicePresident ? `VP: ${t.vicePresident}` : "Club milestones"}
                 </div>
               </button>
             );

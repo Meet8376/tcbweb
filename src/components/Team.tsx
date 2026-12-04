@@ -68,7 +68,6 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
         ref={ref}
         role="button"
         tabIndex={0}
-        data-cursor-label="PROFILE"
         aria-label={`Open ${m.name}'s profile`}
         onClick={onOpen}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
@@ -263,14 +262,13 @@ export default function Team({
   return (
     <section id="team" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow={isCurrent ? `Sector 07 · Member Profiles · ${session}` : `Sector 07 · Alumni · ${session}`}
-        cmd="ls ./team --all-profiles"
+        eyebrow={isCurrent ? `The Crew · ${session}` : `Alumni · ${session}`}
         title={
           <>
             The humans behind <span className="text-gradient">the code.</span>
           </>
         }
-        sub="Individual profile cards for every TCB Core Lead, Executive, and Member across Tech, Graphics, Socials & Content, and Events & PR."
+        sub="Core leads, executives, and members across Tech, Graphics, Socials & Content, and Events & PR. Click any card for achievements and links."
       />
 
       <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

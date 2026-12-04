@@ -3,7 +3,6 @@
 import { domains, site } from "@/data/site";
 import type { Stat } from "@/lib/content/types";
 import CountUp from "./ui/CountUp";
-import { ClubLogoMark } from "./ui/Icons";
 import Reveal, { spot } from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
 
@@ -11,8 +10,7 @@ export default function About({ stats }: { stats: Stat[] }) {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Sector 02 · Chapter Overview"
-        cmd="whoami"
+        eyebrow="Who We Are"
         title={
           <>
             Not just a club. <span className="text-gradient">A community that ships.</span>
@@ -22,66 +20,60 @@ export default function About({ stats }: { stats: Stat[] }) {
       />
 
       <div className="grid gap-4 lg:grid-cols-12">
-        {/* GDG-inspired Chapter Architecture Manifesto Card */}
+        {/* Authentic club photo + mission card */}
         <Reveal className="lg:col-span-5">
           <div
             onPointerMove={spot}
-            className="glass-strong spotlight ring-gradient relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 md:p-8"
+            className="glass spotlight relative flex h-full flex-col overflow-hidden rounded-3xl"
           >
-            <ClubLogoMark className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 opacity-[0.07]" />
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl border border-accent/25 bg-azure p-1.5">
-                  <ClubLogoMark className="h-full w-full" />
-                </span>
-                <div>
-                  <div className="font-display text-lg font-semibold leading-tight">{site.name}</div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-accent">{site.college}</div>
-                </div>
-              </div>
-              <p className="mt-5 text-sm leading-relaxed text-muted">
-                Modeled as a high-energy student developer chapter: we run campus coding competitions, hands-on AI &amp;
-                full-stack workshops, open-source builds, and technical support for student organizations.
-              </p>
+            <div className="relative h-52 w-full overflow-hidden sm:h-60">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://thecodebreakers2k25.vercel.app/carousel/tcb_7.webp"
+                alt="The CodeBreakers Club community on campus"
+                className="h-full w-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/30 to-transparent" />
             </div>
-
-            <div className="mt-6 grid grid-cols-2 gap-2 border-t border-white/5 pt-5">
-              {domains.map((d, i) => (
-                <a
-                  key={d.id}
-                  href="#domains"
-                  className="rounded-2xl border border-white/5 bg-white/[0.025] p-3 transition-colors hover:border-accent/40 hover:bg-accent/[0.05]"
-                >
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-accent">
-                    0{i + 1} · {d.title}
-                  </div>
-                  <div className="mt-0.5 truncate text-[11.5px] text-muted">{d.tagline}</div>
-                </a>
-              ))}
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <h3 className="font-display text-xl font-semibold text-ink">Built by students, for campus</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  From coding competitions and open-source builds to hands-on AI workshops and technical support across
+                  campus, TCB brings builders and creators together.
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/8 pt-4">
+                {domains.map((d) => (
+                  <a
+                    key={d.id}
+                    href="#domains"
+                    className="chip transition hover:border-accent/40 hover:text-ink"
+                  >
+                    {d.title}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
 
-        {/* 4 Live Telemetry Stat Cards */}
+        {/* Clean telemetry stat grid */}
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08}>
+            <Reveal key={s.label} delay={i * 0.07}>
               <div
                 onPointerMove={spot}
-                className="glass spotlight group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-5 md:p-6"
+                className="glass spotlight group flex h-full flex-col justify-between rounded-3xl p-5 md:p-7"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
-                    METRIC {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="h-1.5 w-8 rounded-full bg-accent/35 transition-colors group-hover:bg-accent" />
-                </div>
-                <div className="my-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+                <div className="h-1 w-8 rounded-full bg-accent/50 transition-all duration-300 group-hover:w-12 group-hover:bg-accent" />
+                <div className="my-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
                   <CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} />
                 </div>
                 <div>
                   <div className="text-sm font-medium text-ink/90">{s.label}</div>
-                  {s.sub && <div className="mt-0.5 font-mono text-[11px] text-subtle">{s.sub}</div>}
+                  {s.sub && <div className="mt-0.5 text-xs text-subtle">{s.sub}</div>}
                 </div>
               </div>
             </Reveal>

@@ -6,21 +6,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { checkpointU, eventColor } from "@/lib/content/derive";
 import type { ClubEvent } from "@/lib/content/types";
 import { scrollToId } from "@/lib/scroll";
-import Racetrack2D from "./Racetrack2D";
 import type { MinimapData, RaceEvent, RaceState } from "./RaceScene";
 
 const RaceScene = dynamic(() => import("./RaceScene"), {
   ssr: false,
   loading: () => (
     <div className="grid h-full w-full place-items-center bg-canvas font-mono text-xs text-subtle">
-      warming up 3D circuit…
+      warming up engines…
     </div>
   ),
 });
 
 function EventCard({ ev, index }: { ev: RaceEvent; index: number }) {
   return (
-    <div className="glass-strong ring-gradient overflow-hidden rounded-3xl">
+    <div className="glass-strong overflow-hidden rounded-3xl">
       {ev.image ? (
         <div className="relative h-20 overflow-hidden sm:h-44">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -60,11 +59,6 @@ function EventCard({ ev, index }: { ev: RaceEvent; index: number }) {
   );
 }
 
-/**
- * Timeline 01 · Events Racetrack:
- * Defaults to an interactive 2D moving racecar model on a 2D SVG racetrack circuit,
- * with a live toggle to switch into the 3D Grand Prix chase-cam view.
- */
 export default function RaceTimeline({ events: source }: { events: ClubEvent[] }) {
   const events = useMemo<RaceEvent[]>(() => source.map((e) => ({ ...e, color: eventColor(e.upcoming) })), [source]);
   const n = events.length;
@@ -80,21 +74,17 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
   const [map, setMap] = useState<MinimapData | null>(null);
   const onMinimap = useCallback((m: MinimapData) => setMap(m), []);
   const [preview, setPreview] = useState<number | null>(null);
-  const [mode, setMode] = useState<"2d" | "3d">("2d");
 
-  const goTo = useCallback(
-    (i: number) => {
-      const el = section.current;
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const range = el.offsetHeight - window.innerHeight;
-      const p = 0.06 + Math.min(1, gates[i] + 0.01) * 0.9;
-      const y = top + p * range;
-      if (window.tcbLenis) window.tcbLenis.scrollTo(y);
-      else window.scrollTo({ top: y, behavior: "smooth" });
-    },
-    [gates],
-  );
+  const goTo = (i: number) => {
+    const el = section.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    const p = 0.06 + Math.min(1, gates[i] + 0.01) * 0.9;
+    const y = top + p * range;
+    if (window.tcbLenis) window.tcbLenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const el = section.current;
@@ -141,58 +131,28 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
     <section ref={section} id="events" className="relative h-[680vh]">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <div className="absolute inset-0">
-          {mode === "2d" ? (
-            <Racetrack2D race={race} events={events} active={inView} dot={dot} onMinimap={onMinimap} onSelect={goTo} />
-          ) : (
-            <RaceScene race={race} events={events} active={inView} dot={dot} onMinimap={onMinimap} />
-          )}
+          <RaceScene race={race} events={events} active={inView} dot={dot} onMinimap={onMinimap} />
         </div>
 
-        {/* readability gradients */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-canvas via-canvas/80 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-canvas/90 to-transparent" />
 
-        {/* header & 2D/3D switcher */}
         <div className="pointer-events-none absolute left-0 top-0 w-full px-5 pt-24 sm:px-8 md:pt-28">
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
-                <span className="eyebrow">Timeline 01 · Events Racetrack</span>
-              </div>
-              <h2 className="section-title mt-3 text-4xl text-gradient-soft sm:text-5xl md:text-6xl">
-                Every event. <span className="text-gradient">One lap.</span>
-              </h2>
-              <p className="mt-2 hidden max-w-md text-sm text-muted sm:block">
-                Scroll to drive the TCB-01 racecar model around the circuit through every club milestone; click any
-                checkpoint to jump.
-              </p>
+          <div className="mx-auto max-w-7xl">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
+              <span className="eyebrow">Events Timeline</span>
             </div>
-
-            <div className="glass pointer-events-auto flex rounded-full p-1 text-xs font-mono">
-              <button
-                type="button"
-                onClick={() => setMode("2d")}
-                className={`rounded-full px-3.5 py-1.5 transition-colors ${
-                  mode === "2d" ? "bg-accent font-semibold text-canvas" : "text-muted hover:text-ink"
-                }`}
-              >
-                2D Racetrack
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("3d")}
-                className={`rounded-full px-3.5 py-1.5 transition-colors ${
-                  mode === "3d" ? "bg-accent font-semibold text-canvas" : "text-muted hover:text-ink"
-                }`}
-              >
-                3D Grand Prix
-              </button>
-            </div>
+            <h2 className="section-title mt-3 text-4xl text-gradient-soft sm:text-5xl md:text-6xl">
+              Every event. <span className="text-gradient">One lap.</span>
+            </h2>
+            <p className="mt-2 hidden max-w-md text-sm text-muted sm:block">
+              Scroll to drive through every club checkpoint since 2024. Hover a checkpoint below for a preview or click
+              to jump.
+            </p>
           </div>
         </div>
 
-        {/* checkpoint card */}
         <div className="absolute bottom-24 left-3 right-8 sm:inset-x-auto sm:right-6 sm:top-1/2 sm:bottom-auto sm:w-[400px] sm:-translate-y-1/2 lg:right-10">
           <AnimatePresence mode="wait">
             <motion.div
@@ -204,7 +164,7 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
               style={{ transformPerspective: 1000 }}
             >
               {cp === -1 && (
-                <div className="glass-strong ring-gradient space-y-4 rounded-3xl p-6">
+                <div className="glass-strong space-y-4 rounded-3xl p-6">
                   <div className="flex gap-2.5">
                     {[0, 1, 2, 3, 4].map((i) => (
                       <span
@@ -216,29 +176,29 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
                     ))}
                   </div>
                   <h3 className="font-display text-2xl font-semibold">
-                    {lights === 5 ? "Lights out…" : "On the starting grid"}
+                    {lights === 5 ? "Lights out…" : "On the grid"}
                   </h3>
                   <p className="text-sm text-muted">
-                    {n} checkpoints. One continuous lap across TCB&apos;s flagship hackathons, carnivals &amp; AI
-                    workshops. <span className="text-ink">Scroll to drive.</span>
+                    {n} checkpoints. One lap. Every event since 2024, from FizzBuzz to whatever&apos;s next.{" "}
+                    <span className="text-ink">Keep scrolling to drive.</span>
                   </p>
                 </div>
               )}
               {cp >= 0 && cp < n && <EventCard ev={events[cp]} index={cp} />}
               {cp === n && (
-                <div className="glass-strong ring-gradient space-y-4 rounded-3xl p-6">
+                <div className="glass-strong space-y-4 rounded-3xl p-6">
                   <div className="text-4xl">🏁</div>
                   <h3 className="font-display text-3xl font-semibold">Lap complete.</h3>
                   <p className="text-sm text-muted">
-                    Every flagship hackathon, carnival, and AI workshop from 2024 onward — explore Timeline 02 below for
-                    TCB&apos;s full leadership history.
+                    From FizzBuzz 2.0 to Code Construct — keep scrolling to explore our tenure history and winners
+                    leaderboard.
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button type="button" onClick={() => scrollToId("history")} className="btn-primary">
-                      Club History Timeline
+                      Club History
                     </button>
                     <button type="button" onClick={() => scrollToId("leaderboard")} className="btn-ghost">
-                      Winners Leaderboard
+                      Leaderboard
                     </button>
                   </div>
                 </div>
@@ -247,8 +207,7 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
           </AnimatePresence>
         </div>
 
-        {/* minimap (only in 3D mode since 2D mode already displays the full circuit!) */}
-        {mode === "3d" && map && (
+        {map && (
           <div className="glass absolute bottom-24 left-6 hidden w-52 rounded-2xl p-3 lg:block">
             <div className="mb-1 flex justify-between font-mono text-[10px] uppercase tracking-wider text-subtle">
               <span>Circuit TCB</span>
@@ -271,7 +230,6 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
           </div>
         )}
 
-        {/* HUD bar */}
         <div className="absolute inset-x-3 bottom-4 sm:inset-x-6">
           <div className="glass mx-auto flex max-w-5xl items-center gap-4 rounded-2xl px-4 py-3 sm:px-5">
             <div className="hidden shrink-0 font-mono text-[11px] leading-tight text-subtle sm:block">
@@ -281,7 +239,7 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
                 </span>{" "}
                 km/h
               </div>
-              <div>{mode === "2d" ? "2D track" : "3D cam"}</div>
+              <div>speed</div>
             </div>
             <div className="relative flex-1">
               <div className="h-1.5 overflow-hidden rounded-full bg-white/10">

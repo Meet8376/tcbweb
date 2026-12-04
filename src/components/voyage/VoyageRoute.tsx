@@ -19,7 +19,7 @@ import RacecarSprite from "./RacecarSprite";
 /** Racecar sprite scale along the track margin: viewBox is 130 × 60 with car center at (86, 30). */
 const CAR_SCALE = 0.78;
 
-/** One sector checkpoint gate along the margin circuit. */
+/** One crisp pit-lane marker along the margin circuit. */
 function SectorGate({
   index,
   name,
@@ -35,10 +35,10 @@ function SectorGate({
 }) {
   const labelSide =
     side === "left"
-      ? "left-full top-1/2 ml-1.5 -translate-y-1/2"
+      ? "left-full top-1/2 ml-2 -translate-y-1/2"
       : side === "right"
-        ? "right-full top-1/2 mr-1.5 -translate-y-1/2"
-        : "left-1/2 top-full mt-1.5 -translate-x-1/2";
+        ? "right-full top-1/2 mr-2 -translate-y-1/2"
+        : "left-1/2 top-full mt-2 -translate-x-1/2";
 
   return (
     <button
@@ -48,27 +48,13 @@ function SectorGate({
       onClick={onClick}
       data-state="ahead"
       className="sector-gate group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 p-1"
-      aria-label={`Drive to ${name}`}
+      aria-label={`Jump to ${name}`}
     >
-      <svg viewBox="0 0 72 56" className="h-12 w-[62px] overflow-visible" aria-hidden>
-        <ellipse cx="36" cy="40" rx="28" ry="9" className="sector-gate-glow fill-accent/25" />
-        {/* hexagonal telemetry pit pad */}
-        <path d="M12 34 L22 25 H50 L60 34 L50 43 H22 Z" className="fill-raised stroke-accent/70" strokeWidth="1" />
-        <path d="M12 34 V38 L22 47 H50 L60 38 V34 L50 43 H22 Z" className="fill-surface stroke-accent/35" strokeWidth="0.8" />
-        {/* checkered apex markers */}
-        <rect x="24" y="32" width="4" height="4" className="fill-ink/80" />
-        <rect x="28" y="36" width="4" height="4" className="fill-ink/80" />
-        <rect x="44" y="32" width="4" height="4" className="fill-accent/70" />
-        {/* telemetry pylon + pulsing light */}
-        <path d="M34 32 L35 15 H37 L38 32 Z" className="fill-surface stroke-ink/40" strokeWidth="0.8" />
-        <circle cx="36" cy="12" r="7" className="sector-beacon-halo fill-highlight/25" />
-        <circle cx="36" cy="12" r="3.2" className="sector-beacon fill-highlight" />
-      </svg>
-      <span className="pointer-events-none absolute left-1/2 top-[64%] -translate-x-1/2 font-mono text-[9px] font-semibold text-ink/75">
+      <span className="grid h-7 w-7 place-items-center rounded-full border border-white/15 bg-surface/90 font-mono text-[10px] font-semibold text-ink/80 transition-colors group-hover:border-accent group-hover:text-accent">
         {String(index).padStart(2, "0")}
       </span>
       <span
-        className={`glass pointer-events-none absolute whitespace-nowrap rounded-full px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${labelSide}`}
+        className={`glass pointer-events-none absolute whitespace-nowrap rounded-full px-3 py-1 font-mono text-[10.5px] tracking-wide text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${labelSide}`}
       >
         {name}
       </span>
