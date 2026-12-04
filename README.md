@@ -8,8 +8,9 @@ The 3D website of The CodeBreakers (TCB) club, with Byte, our mascot, as the gui
 
 - **Intro loader** drawn in code: a tour of the club's teams that ends with Byte waving.
 - **Hero** with a 3D Byte that follows your pointer (click him).
-- **The voyage**: a pinned 3D scene where Byte sails a pirate ship across the ocean as you scroll, passing one island per section of the site. A parchment treasure map at the bottom of the screen tracks your place on the page; click an island to jump to it.
-- **Events Grand Prix**: every club event as a checkpoint on a race track.
+- **The voyage**: the whole page is one ocean. On wide screens Byte's ship sails a single route down the page margins as you scroll, docking at one island per section (Launch Port, Community, Tech Archipelago, Events, History Archive, Treasure Island, The Crew, Final Harbor). On narrower screens the same ship rides a slim rail on the right edge. A pill at the bottom shows the current island and jumps between them.
+- **Tech Archipelago**: the eight domains as small islands; click one to step ashore and see its stack.
+- **Events Grand Prix**: Byte swaps the ship for an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
 - **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Teal and Ink + gold).
 - **Admin panel** at `/admin` for editing members, events, achievements and photos.
 

@@ -69,14 +69,14 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
     <section id="history" className="relative overflow-hidden py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Club history"
+          eyebrow="Island 05 · History Archive"
           cmd="git log --graph --tags"
           title={
             <>
               Every era, <span className="text-gradient">committed.</span>
             </>
           }
-          sub="Presidents, Vice Presidents and Teachers-in-charge across the years. Drag, swipe or use the arrows to travel through our history."
+          sub="Presidents, Vice Presidents and Teachers-in-charge, archived year by year. Drag, swipe, use the arrows or pick a year on the timeline."
         />
       </div>
 

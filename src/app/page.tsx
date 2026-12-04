@@ -12,8 +12,8 @@ import Marquee from "@/components/Marquee";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Team from "@/components/Team";
-import Voyage from "@/components/voyage/Voyage";
-import VoyageMap from "@/components/voyage/VoyageMap";
+import TechArchipelago from "@/components/TechArchipelago";
+import VoyageRoute from "@/components/voyage/VoyageRoute";
 import { getContent } from "@/lib/content/get";
 
 export default async function Home() {
@@ -28,12 +28,12 @@ export default async function Home() {
       <CommandPalette members={members} events={events} currentSession={session} />
       <Backdrop />
       <Nav />
-      <VoyageMap />
+      <VoyageRoute />
       <main>
         <Hero session={session} />
         <Marquee />
-        <Voyage />
         <About stats={settings.stats} />
+        <TechArchipelago />
         <RaceTimeline events={events} />
         <History tenures={tenures} />
         <Leaderboard achievements={achievements} members={members} />

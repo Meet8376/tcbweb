@@ -21,6 +21,7 @@ export const site = {
 
 export const nav = [
   { id: "about", label: "About" },
+  { id: "domains", label: "Domains" },
   { id: "events", label: "Events" },
   { id: "history", label: "History" },
   { id: "leaderboard", label: "Leaderboard" },

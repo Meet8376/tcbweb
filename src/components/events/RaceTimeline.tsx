@@ -68,6 +68,19 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
   const [inView, setInView] = useState(false);
   const [map, setMap] = useState<MinimapData | null>(null);
   const onMinimap = useCallback((m: MinimapData) => setMap(m), []);
+  const [preview, setPreview] = useState<number | null>(null);
+
+  // Click a checkpoint: scroll to where the car reaches that gate (inverse of the target mapping below).
+  const goTo = (i: number) => {
+    const el = section.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    const p = 0.06 + Math.min(1, gates[i] + 0.01) * 0.9;
+    const y = top + p * range;
+    if (window.tcbLenis) window.tcbLenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const el = section.current;
@@ -118,7 +131,7 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
         </div>
 
         {/* readability gradients */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-canvas via-canvas/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-canvas via-canvas/80 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-canvas/90 to-transparent" />
 
         {/* title */}
@@ -126,19 +139,20 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
           <div className="mx-auto max-w-7xl">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
-              <span className="eyebrow">Events Grand Prix</span>
+              <span className="eyebrow">Island 04 · Events Grand Prix</span>
             </div>
             <h2 className="section-title mt-3 text-4xl text-gradient-soft sm:text-5xl md:text-6xl">
               Every event. <span className="text-gradient">One lap.</span>
             </h2>
             <p className="mt-2 hidden max-w-md text-sm text-muted sm:block">
-              Scroll to drive Byte through every TCB checkpoint since 2024.
+              Byte swaps the ship for the race car here. Scroll to drive through every TCB checkpoint since 2024; hover a
+              checkpoint below for a preview, click to jump.
             </p>
           </div>
         </div>
 
         {/* checkpoint card */}
-        <div className="absolute inset-x-3 bottom-24 sm:inset-x-auto sm:right-6 sm:top-1/2 sm:bottom-auto sm:w-[400px] sm:-translate-y-1/2 lg:right-10">
+        <div className="absolute bottom-24 left-3 right-8 sm:inset-x-auto sm:right-6 sm:top-1/2 sm:bottom-auto sm:w-[400px] sm:-translate-y-1/2 lg:right-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={cp}
@@ -225,13 +239,54 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
               </div>
               {events.map((ev, i) => (
                 <div key={ev.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${gates[i] * 100}%` }}>
-                  <span
-                    className="block h-3 w-3 rounded-full border-2 border-canvas transition-all"
-                    style={{ background: i <= cp ? ev.color : "#2c3134", boxShadow: i <= cp ? `0 0 8px ${ev.color}88` : "none" }}
-                  />
-                  <span className="absolute left-1/2 top-4 hidden -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-subtle md:block">
+                  <button
+                    type="button"
+                    onClick={() => goTo(i)}
+                    onPointerEnter={() => setPreview(i)}
+                    onPointerLeave={() => setPreview(null)}
+                    onFocus={() => setPreview(i)}
+                    onBlur={() => setPreview(null)}
+                    aria-label={`Jump to checkpoint ${i + 1}: ${ev.title}, ${ev.date}`}
+                    aria-current={i === cp ? "step" : undefined}
+                    className="group grid h-8 w-8 place-items-center rounded-full"
+                  >
+                    <span
+                      className="block rounded-full border-2 border-canvas transition-all duration-300 group-hover:scale-125"
+                      style={{
+                        width: i === cp ? 15 : 12,
+                        height: i === cp ? 15 : 12,
+                        background: i <= cp ? ev.color : "#2c3134",
+                        boxShadow: i <= cp ? `0 0 10px ${ev.color}99` : "none",
+                      }}
+                    />
+                  </button>
+                  <span className="pointer-events-none absolute left-1/2 top-7 hidden -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-subtle md:block">
                     {ev.year}
                   </span>
+                  <AnimatePresence>
+                    {preview === i && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                        transition={{ duration: 0.18 }}
+                        className={`glass-strong pointer-events-none absolute bottom-10 z-20 w-56 overflow-hidden rounded-2xl ${
+                          i === 0 ? "left-0" : i === n - 1 ? "right-0" : "left-1/2 -translate-x-1/2"
+                        }`}
+                      >
+                        {ev.image && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={ev.image} alt="" className="h-24 w-full object-cover" referrerPolicy="no-referrer" />
+                        )}
+                        <div className="p-3">
+                          <div className="font-mono text-[10px] uppercase tracking-wider text-subtle">
+                            CP {String(i + 1).padStart(2, "0")} · {ev.date}
+                          </div>
+                          <div className="mt-0.5 font-display text-base font-semibold">{ev.title}</div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ))}
             </div>

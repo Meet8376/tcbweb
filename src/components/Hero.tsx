@@ -20,7 +20,7 @@ const HeroScene = dynamic(() => import("./three/HeroScene"), {
 const lines = [
   "Hi! I'm Byte, TCB's mascot 👋",
   "git commit -m \"made a new friend\"",
-  "Psst… scroll down, there's a race 🏎️",
+  "Psst… scroll down, we're setting sail ⛵",
   "I run on coffee and merge conflicts ☕",
   "Breaking codes since day one 🐾",
   "Try clicking me again. I dare you.",
@@ -169,8 +169,8 @@ export default function Hero({ session }: { session: string }) {
             transition={{ duration: 0.8, delay: 0.85 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <a href="#events" className="btn-primary">
-              Start the race 🏁
+            <a href="#about" className="btn-primary">
+              Set sail ⛵
             </a>
             <a href="#team" className="btn-ghost">
               Meet the crew
@@ -215,7 +215,7 @@ export default function Hero({ session }: { session: string }) {
         href="#about"
         className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-subtle lg:flex"
       >
-        Scroll
+        Scroll to set sail
         <span className="grid h-9 w-6 place-items-start justify-center rounded-full border border-white/15 pt-1.5">
           <IconArrowDown className="h-3 w-3 animate-bounce" />
         </span>
