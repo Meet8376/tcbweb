@@ -90,12 +90,15 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
           {chrono.map((t, i) => {
             const isSelected = i === active;
             return (
-              <button
+              <motion.button
                 key={t.id}
                 type="button"
                 onClick={() => setActive(i)}
-                className={`glass relative rounded-2xl p-4 text-left transition-all ${
-                  isSelected ? "border-accent/50 bg-raised" : "opacity-75 hover:opacity-100"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                className={`glass relative rounded-2xl p-4 text-left transition-colors duration-300 ${
+                  isSelected ? "border-accent/55 bg-raised" : "opacity-75 hover:border-white/18 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-center justify-between font-mono text-[11px]">
@@ -108,7 +111,7 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
                 <div className="mt-0.5 truncate text-xs text-muted">
                   {t.vicePresident ? `VP: ${t.vicePresident}` : "Club milestones"}
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -143,12 +146,12 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
                 style={{ zIndex: 20 - abs, x: "-50%" }}
                 animate={{
                   translateX: `${off * 62}%`,
-                  translateZ: -abs * 180,
-                  rotateY: -off * 32,
+                  translateZ: -abs * 170,
+                  rotateY: -off * 28,
+                  scale: abs === 0 ? 1 : 0.94,
                   opacity: abs > 2 ? 0 : 1 - abs * 0.28,
-                  filter: abs === 0 ? "blur(0px)" : `blur(${abs * 1.5}px)`,
                 }}
-                transition={{ type: "spring", stiffness: 170, damping: 24 }}
+                transition={{ type: "spring", stiffness: 240, damping: 28 }}
                 onClick={() => setActive(i)}
               >
                 <TenureCard t={t} head={i === chrono.length - 1} />
@@ -161,14 +164,16 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
       {/* timeline rail */}
       <div className="mx-auto mt-8 max-w-3xl px-5">
         <div className="flex items-center gap-4">
-          <button
+          <motion.button
             aria-label="Previous tenure"
             onClick={() => go(-1)}
             disabled={active === 0}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10 disabled:opacity-30"
           >
             <IconChevron dir="left" />
-          </button>
+          </motion.button>
           <div className="relative flex flex-1 items-center justify-between">
             <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-white/5 via-white/20 to-accent/60" />
             {chrono.map((t, i) => (
@@ -193,14 +198,16 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
               </button>
             ))}
           </div>
-          <button
+          <motion.button
             aria-label="Next tenure"
             onClick={() => go(1)}
             disabled={active === chrono.length - 1}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10 disabled:opacity-30"
           >
             <IconChevron />
-          </button>
+          </motion.button>
         </div>
       </div>
     </section>

@@ -45,11 +45,13 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-4">
       <motion.nav
-        initial={{ y: -40, opacity: 0 }}
+        initial={{ y: -32, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.78, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
         className={`flex w-full max-w-5xl items-center justify-between rounded-full py-2 pl-3 pr-2 transition-all duration-500 ${
-          scrolled ? "glass-strong" : "border border-white/[0.06] bg-surface/40 backdrop-blur-md"
+          scrolled
+            ? "glass-strong"
+            : "border border-white/[0.07] bg-surface/45 backdrop-blur-xl backdrop-saturate-150"
         }`}
       >
         <a href="#top" aria-label="The CodeBreakers home">

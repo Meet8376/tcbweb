@@ -10,7 +10,7 @@ import { DomainIcon, IconArrow, IconClose } from "./ui/Icons";
 import Reveal, { spot } from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 function DomainPanel({
   d,
@@ -79,11 +79,17 @@ function DomainPanel({
           <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{d.blurb}</p>
 
           <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-            {d.tracks.map((tr) => (
-              <div key={tr.name} className="rounded-2xl border border-white/8 bg-white/[0.025] p-3.5">
+            {d.tracks.map((tr, idx) => (
+              <motion.div
+                key={tr.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.08 + idx * 0.05, ease: EASE }}
+                className="rounded-2xl border border-white/8 bg-white/[0.025] p-3.5 transition-colors hover:border-white/15 hover:bg-white/[0.04]"
+              >
                 <div className="font-display text-sm font-semibold text-ink">{tr.name}</div>
                 <div className="mt-1 text-xs leading-relaxed text-muted">{tr.detail}</div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -190,8 +196,11 @@ export default function TechArchipelago({ members = [] }: { members?: Member[] }
                 type="button"
                 onClick={() => setSelected(d)}
                 onPointerMove={spot}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.985 }}
+                transition={{ type: "spring", stiffness: 320, damping: 28 }}
                 aria-haspopup="dialog"
-                className="glass spotlight group relative flex h-full w-full flex-col justify-between rounded-3xl p-6 text-left transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-7"
+                className="glass spotlight group relative flex h-full w-full flex-col justify-between rounded-3xl p-6 text-left transition-colors duration-300 hover:border-white/22 sm:p-7"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">

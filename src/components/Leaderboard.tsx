@@ -65,10 +65,10 @@ function Spotlight({ row, rank, photo, delay }: { row: Row; rank: number; photo?
   const first = rank === 1;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6 }}
+      initial={{ opacity: 0, y: 22, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.72, delay, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -5, scale: 1.01 }}
       onPointerMove={spot}
       className={`glass spotlight relative flex items-center gap-4 overflow-hidden rounded-3xl px-4 py-4 text-left sm:flex-col sm:gap-0 sm:px-5 sm:pb-6 sm:text-center ${
         first ? "order-first sm:order-none sm:-mt-6 sm:pt-10" : "sm:pt-7"
@@ -136,7 +136,7 @@ function TableRow({ row, rank, photo, max, open, onToggle }: {
               className="h-full rounded-full bg-gradient-to-r from-azure-2 to-accent"
               initial={{ width: 0 }}
               animate={{ width: `${max ? Math.max((row.score / max) * 100, 4) : 0}%` }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             />
           </div>
         </div>
@@ -148,6 +148,7 @@ function TableRow({ row, rank, photo, max, open, onToggle }: {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="grid gap-2 overflow-hidden px-4 pb-4 pt-1 sm:grid-cols-2 sm:pl-[7.5rem]"
           >
             {row.achiever.items.map((a) => (

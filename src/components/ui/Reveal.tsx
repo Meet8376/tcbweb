@@ -4,25 +4,21 @@ import { motion, type HTMLMotionProps } from "motion/react";
 
 export default function Reveal({
   delay = 0,
-  y = 28,
+  y = 22,
   children,
   ...rest
 }: HTMLMotionProps<"div"> & { delay?: number; y?: number }) {
   return (
     <motion.div
-      // Liquid entrance: rises out of a rounded "droplet" mask while un-blurring, then the
-      // mask is removed entirely so shadows and popovers are never clipped afterwards.
-      initial={{ opacity: 0, y, scaleY: 0.96, filter: "blur(10px)", clipPath: "inset(16% 5% 0% 5% round 64px)" }}
+      // Apple-style crisp glide: weighted easing without heavy blur/clip artifacts.
+      initial={{ opacity: 0, y, scale: 0.985 }}
       whileInView={{
         opacity: 1,
         y: 0,
-        scaleY: 1,
-        filter: "blur(0px)",
-        clipPath: "inset(0% 0% 0% 0% round 0px)",
-        transitionEnd: { clipPath: "none", filter: "none" },
+        scale: 1,
       }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.78, delay, ease: [0.16, 1, 0.3, 1] }}
       {...rest}
     >
       {children}

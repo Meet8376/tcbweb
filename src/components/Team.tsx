@@ -58,10 +58,12 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+      initial={{ opacity: 0, y: 20, scale: 0.975 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.5, delay: Math.min(i * 0.02, 0.36), ease: [0.22, 1, 0.36, 1] }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ duration: 0.56, delay: Math.min(i * 0.018, 0.32), ease: [0.16, 1, 0.3, 1] }}
       className="[perspective:900px]"
     >
       <div
@@ -73,11 +75,16 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="group glass flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl p-2.5 transition-transform duration-200 ease-out will-change-transform"
+        className="group glass flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl p-2.5 transition-[transform,border-color] duration-200 ease-out will-change-transform hover:border-white/20"
         style={{ transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))" }}
       >
         <div className="relative overflow-hidden rounded-[18px]">
-          <Avatar name={m.name} src={m.photo} className="aspect-[4/5] w-full text-2xl" rounded="rounded-[18px]" />
+          <Avatar
+            name={m.name}
+            src={m.photo}
+            className="aspect-[4/5] w-full text-2xl transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+            rounded="rounded-[18px]"
+          />
           <div
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{ background: "radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgb(19 205 206 / 0.14), transparent 50%)" }}
