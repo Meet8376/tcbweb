@@ -1,0 +1,423 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette: cyan accent on dark azure, over a neutral #121212 canvas */
+  --color-canvas: #121212;
+  --color-surface: #1a1c1e;
+  --color-raised: #202326;
+  --color-ink: #eceff1;
+  --color-muted: #a0a8ae;
+  --color-subtle: #6b7479;
+  --color-hair: rgb(255 255 255 / 0.08);
+  --color-accent: #13cdce;
+  --color-accent-deep: #0e9c9d;
+  --color-azure: #02364f;
+  --color-azure-2: #0b5b7e;
+  --color-gold: #d9b26b;
+  /* Detail colour for eyebrows, title light and gradient rims. Gold in the Ink theme. */
+  --color-highlight: #13cdce;
+  --color-silver: #b9c2c8;
+  --color-bronze: #c48a5a;
+  --color-danger: #e5484d;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Second palette: ink navy with restrained gold details (cyan stays the action colour). */
+html[data-theme="ink"] {
+  --color-canvas: #0d1624;
+  --color-surface: #142133;
+  --color-raised: #1b2b42;
+  --color-ink: #eef1f5;
+  --color-muted: #93a0b2;
+  --color-subtle: #66758a;
+  --color-hair: rgb(201 168 106 / 0.14);
+  --color-azure: #0b2a45;
+  --color-azure-2: #24476f;
+  --color-gold: #c9a86a;
+  --color-highlight: #c9a86a;
+  scrollbar-color: #2a3a52 transparent;
+}
+/* Smooth colour change while switching themes (class is added for a moment by setTheme). */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    fill 0.45s ease !important;
+}
+
+html {
+  background: var(--color-canvas);
+  scrollbar-color: #2c3134 transparent;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* No background on body: html paints the canvas colour, and a body background would sit on
+   top of the fixed -z-20 Backdrop (aurora + scroll torch) and hide it. */
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(19 205 206 / 0.3);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* The palette's search box is the whole dialog's focus; no ring inside it. */
+[data-palette-input]:focus-visible {
+  outline: none;
+}
+
+@layer components {
+  /*
+   * Liquid glass: heavy blur + saturation, a bright specular rim on the top-left edge,
+   * a softer rim bottom-right, a faint inner glow and a curved sheen across the top.
+   */
+  .glass {
+    position: relative;
+    background:
+      radial-gradient(120% 70% at 12% -10%, rgb(255 255 255 / 0.11), transparent 55%),
+      linear-gradient(160deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.015) 45%, rgb(255 255 255 / 0.045));
+    border: 1px solid rgb(255 255 255 / 0.1);
+    -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    box-shadow:
+      inset 1px 1px 0 rgb(255 255 255 / 0.2),
+      inset -1px -1px 0 rgb(255 255 255 / 0.05),
+      inset 0 0 22px rgb(255 255 255 / 0.03),
+      0 24px 60px -24px rgb(0 0 0 / 0.6);
+  }
+  .glass-strong {
+    position: relative;
+    background:
+      radial-gradient(120% 70% at 12% -10%, rgb(255 255 255 / 0.1), transparent 55%),
+      linear-gradient(170deg, color-mix(in srgb, var(--color-surface) 78%, transparent), color-mix(in srgb, var(--color-canvas) 62%, transparent));
+    border: 1px solid rgb(255 255 255 / 0.11);
+    -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
+    backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
+    box-shadow:
+      inset 1px 1px 0 rgb(255 255 255 / 0.18),
+      inset -1px -1px 0 rgb(255 255 255 / 0.05),
+      inset 0 0 28px rgb(255 255 255 / 0.03),
+      0 30px 80px -30px rgb(0 0 0 / 0.75);
+  }
+
+  /* Pointer-following highlight; set --mx/--my from JS */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--color-highlight) 9%, transparent),
+      transparent 45%
+    );
+  }
+  .spotlight:hover::before { opacity: 1; }
+
+  /* Gradient hairline border */
+  .ring-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-highlight) 60%, transparent),
+      color-mix(in srgb, var(--color-azure) 90%, transparent) 55%,
+      color-mix(in srgb, var(--color-highlight) 25%, transparent)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      100deg,
+      #ffffff 5%,
+      var(--color-highlight) 55%,
+      color-mix(in srgb, var(--color-highlight) 55%, #ffffff) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-soft {
+    background: linear-gradient(180deg, #ffffff, rgb(255 255 255 / 0.55));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #04191f;
+    background: var(--color-accent);
+    box-shadow: 0 8px 28px -12px rgb(19 205 206 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: #2fdcdd;
+    box-shadow: 0 14px 36px -12px rgb(19 205 206 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.35rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    background:
+      radial-gradient(120% 90% at 20% -20%, rgb(255 255 255 / 0.14), transparent 60%),
+      rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    box-shadow:
+      inset 1px 1px 0 rgb(255 255 255 / 0.18),
+      inset -1px -1px 0 rgb(255 255 255 / 0.04);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.22);
+    transform: translateY(-2px);
+  }
+  /* Magnetic pull, driven by <Magnetic /> through --mag-x / --mag-y. */
+  .btn-primary,
+  .btn-ghost,
+  [data-magnetic] {
+    translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.08);
+  }
+}
+
+/*
+ * Section titles start dim; as a title scrolls up through the screen a beam of light
+ * sweeps across it and leaves it lit. <TorchTitle /> drives background-position-x.
+ */
+.torch-title {
+  background-image: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    rgb(255 255 255 / 0.9) 36%,
+    var(--color-highlight) 45%,
+    #ffffff 49%,
+    rgb(255 255 255 / 0.17) 60%,
+    rgb(255 255 255 / 0.17) 100%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/*
+ * Page torch (in <Backdrop />): a circle of light that follows the cursor over the whole
+ * page and shows a faint code/grid texture; it flares up while you scroll.
+ */
+.page-torch {
+  width: 640px;
+  height: 640px;
+  border-radius: 9999px;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--color-highlight) 9%, transparent), transparent);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 25%, transparent 100%);
+  will-change: transform, opacity;
+}
+.page-torch-texture {
+  width: 100vw;
+  height: 100vh;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='168' height='168'><g font-family='monospace' font-size='12' fill='white' fill-opacity='0.16'><text x='10' y='22'>{ }</text><text x='92' y='48'>0101</text><text x='34' y='86'>=&gt;</text><text x='118' y='112'>;</text><text x='14' y='140'>&lt;/&gt;</text><text x='88' y='160'>fn()</text></g></svg>"),
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 168px 168px, 56px 56px, 56px 56px;
+  will-change: transform;
+}
+
+/* Background grid used behind sections */
+/* Hero "torch": languages around Byte show only inside a soft light that follows the cursor. */
+.torch-layer {
+  --tx: -999px;
+  --ty: -999px;
+  --r: 280px;
+  background: radial-gradient(circle var(--r) at var(--tx) var(--ty), rgb(236 239 241 / 0.13), rgb(236 239 241 / 0.04) 55%, transparent 80%);
+  mask-image: radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.torch-layer[data-on="1"] {
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  .torch-layer {
+    --r: 180px;
+  }
+}
+/* Desktop: the torch area starts beside the headline, so fade its left edge instead of cutting the light off. */
+@media (min-width: 1024px) {
+  .torch-layer {
+    mask-image:
+      radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%),
+      linear-gradient(to right, transparent, #000 220px);
+    -webkit-mask-image:
+      radial-gradient(circle var(--r) at var(--tx) var(--ty), #000 0%, #000 50%, transparent 100%),
+      linear-gradient(to right, transparent, #000 220px);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+}
+
+.noise {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { scrollbar-width: none; }
+
+/* Intro loader scenes (components/loader/scenes.tsx). SVG transforms rotate around the
+   element's local origin, which the scenes place at the shoulder / pivot point. */
+.ld-wave { animation: ld-wave var(--wd, 0.7s) ease-in-out infinite; }
+@keyframes ld-wave {
+  0%, 100% { transform: rotate(var(--a)); }
+  50% { transform: rotate(calc(var(--a) + var(--w, 20deg))); }
+}
+.ld-type { transform-box: fill-box; transform-origin: left center; animation: ld-type 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes ld-type { from { transform: scaleX(0); opacity: 0.2; } to { transform: scaleX(1); opacity: 1; } }
+.ld-pop { transform-box: fill-box; transform-origin: center; animation: ld-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes ld-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ld-bob { animation: ld-bob 1.6s ease-in-out infinite; }
+@keyframes ld-bob { 50% { transform: translateY(-4px); } }
+.ld-draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: ld-draw 0.9s 0.15s ease-out forwards; }
+@keyframes ld-draw { to { stroke-dashoffset: 0; } }
+.ld-blink { animation: ld-blink 1s steps(1) infinite; }
+@keyframes ld-blink { 50% { opacity: 0.15; } }
+.ld-eyes { transform-box: fill-box; transform-origin: center; animation: ld-eyes 2.4s infinite; }
+@keyframes ld-eyes { 0%, 88%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
+.ld-drive { animation: ld-drive 0.95s cubic-bezier(0.16, 0.84, 0.3, 1) both; }
+@keyframes ld-drive { from { transform: translateX(340px); } to { transform: translateX(0); } }
+.ld-spin { transform-box: fill-box; transform-origin: center; animation: ld-spin 0.3s linear infinite; }
+@keyframes ld-spin { to { transform: rotate(-360deg); } }
+.ld-streak { animation: ld-streak 1s ease-out both; }
+@keyframes ld-streak {
+  0% { opacity: 0; transform: translateX(260px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(30px); }
+}
+.ld-flag { transform-box: fill-box; transform-origin: left center; animation: ld-flag 0.45s ease-in-out infinite alternate; }
+@keyframes ld-flag { from { transform: skewY(-9deg); } to { transform: skewY(9deg); } }
+.ld-rise { animation: ld-rise 1.5s ease-out infinite both; }
+@keyframes ld-rise {
+  0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+  25% { transform: translateY(-10px) scale(1); opacity: 1; }
+  100% { transform: translateY(-62px) scale(1); opacity: 0; }
+}
+
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
