@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/data/site";
+import { domains, site } from "@/data/site";
 import type { Stat } from "@/lib/content/types";
 import CountUp from "./ui/CountUp";
 import { ClubLogoMark } from "./ui/Icons";
@@ -11,7 +11,7 @@ export default function About({ stats }: { stats: Stat[] }) {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Sector 02 · Club Telemetry"
+        eyebrow="Sector 02 · Chapter Overview"
         cmd="whoami"
         title={
           <>
@@ -22,13 +22,13 @@ export default function About({ stats }: { stats: Stat[] }) {
       />
 
       <div className="grid gap-4 lg:grid-cols-12">
-        {/* Featured Club Identity Bento Card */}
+        {/* GDG-inspired Chapter Architecture Manifesto Card */}
         <Reveal className="lg:col-span-5">
           <div
             onPointerMove={spot}
             className="glass-strong spotlight ring-gradient relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 md:p-8"
           >
-            <ClubLogoMark className="pointer-events-none -right-6 -top-6 absolute h-40 w-40 opacity-[0.07]" />
+            <ClubLogoMark className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 opacity-[0.07]" />
             <div>
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl border border-accent/25 bg-azure p-1.5">
@@ -40,20 +40,24 @@ export default function About({ stats }: { stats: Stat[] }) {
                 </div>
               </div>
               <p className="mt-5 text-sm leading-relaxed text-muted">
-                Founded by student engineers and designers, TCB bridges classroom theory and production builds through
-                flagship hackathons, hands-on workshops, competitive programming sprints, and collaborative design.
+                Modeled as a high-energy student developer chapter: we run campus coding competitions, hands-on AI &amp;
+                full-stack workshops, open-source builds, and technical support for student organizations.
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-white/5 pt-5">
-              <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-accent">Tech Wing</div>
-                <div className="mt-1 text-xs text-muted">Web · CP · ML · Blockchain</div>
-              </div>
-              <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-gold">Creative Wing</div>
-                <div className="mt-1 text-xs text-muted">Design · Content · Events · Socials</div>
-              </div>
+            <div className="mt-6 grid grid-cols-2 gap-2 border-t border-white/5 pt-5">
+              {domains.map((d, i) => (
+                <a
+                  key={d.id}
+                  href="#domains"
+                  className="rounded-2xl border border-white/5 bg-white/[0.025] p-3 transition-colors hover:border-accent/40 hover:bg-accent/[0.05]"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                    0{i + 1} · {d.title}
+                  </div>
+                  <div className="mt-0.5 truncate text-[11.5px] text-muted">{d.tagline}</div>
+                </a>
+              ))}
             </div>
           </div>
         </Reveal>

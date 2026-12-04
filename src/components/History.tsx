@@ -13,11 +13,13 @@ function sha(s: string) {
   return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
 }
 
-function Row({ k, v }: { k: string; v?: string }) {
+function Row({ k, v, placeholder = "Archive record · editable in /admin" }: { k: string; v?: string; placeholder?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-white/5 py-2.5 last:border-0">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">{k}</span>
-      <span className={`text-right text-sm font-medium ${v ? "text-ink" : "text-subtle italic"}`}>{v || "to be added"}</span>
+      <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-subtle">{k}</span>
+      <span className={`text-right text-sm font-medium ${v ? "text-ink" : "text-subtle/80 italic"}`}>
+        {v || placeholder}
+      </span>
     </div>
   );
 }
@@ -30,37 +32,45 @@ function TenureCard({ t, head }: { t: Tenure; head: boolean }) {
         pending ? "border border-dashed border-gold/30 bg-surface/85 backdrop-blur-xl" : "glass-strong ring-gradient"
       }`}
     >
-      <div className="font-mono text-[11.5px] leading-relaxed">
-        <span className="text-gold">commit {sha(t.session)}</span>
-        <span className="text-muted"> (</span>
-        {head && <span className="font-semibold text-accent">HEAD → main, </span>}
-        <span className="text-accent">tag: {t.session}</span>
-        <span className="text-muted">)</span>
+      <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+        <div>
+          <span className="text-gold">commit {sha(t.session)}</span>
+          <span className="text-muted"> (</span>
+          {head && <span className="font-semibold text-accent">CURRENT · </span>}
+          <span className="text-accent">{t.session}</span>
+          <span className="text-muted">)</span>
+        </div>
       </div>
-      <div className="mt-4 font-display text-4xl font-semibold tracking-tight">{t.session.replace("-", " – ")}</div>
-      {pending ? (
-        <div className="mt-5 space-y-3">
-          <div className="font-mono text-xs text-gold">⚠ changes not yet committed</div>
-          <p className="text-sm leading-relaxed text-muted">
-            Leadership records for this session are being restored from the archives. Check back soon.
-          </p>
-        </div>
-      ) : (
-        <div className="mt-4">
-          <Row k="President" v={t.president} />
-          <Row k="Vice President" v={t.vicePresident} />
-          <Row k="Teacher-in-charge" v={t.teachersInCharge?.join(", ")} />
-        </div>
-      )}
+      <div className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+        {t.session.replace("-", " – ")}
+      </div>
+
+      <div className="mt-4">
+        <Row k="President" v={t.president} />
+        <Row k="Vice President" v={t.vicePresident} />
+        <Row
+          k="Teacher-in-Charge"
+          v={t.teachersInCharge?.length ? t.teachersInCharge.join(", ") : undefined}
+          placeholder="Faculty Advisor (RBU)"
+        />
+      </div>
+
       {t.highlight && (
-        <p className="mt-5 border-l-2 border-accent/50 pl-3 text-sm leading-relaxed text-muted">{t.highlight}</p>
+        <p className="mt-4 border-l-2 border-accent/50 pl-3 text-xs leading-relaxed text-muted sm:text-sm">
+          {t.highlight}
+        </p>
       )}
     </div>
   );
 }
 
+/**
+ * Timeline 02 · Club History Archive:
+ * Showcases every TCB session's President, Vice President, and Teacher(s)-in-Charge
+ * through an interactive chronological timeline rail + 3D era coverflow deck.
+ */
 export default function History({ tenures }: { tenures: Tenure[] }) {
-  const chrono = useMemo(() => sortTenures(tenures).reverse(), [tenures]); // oldest → newest
+  const chrono = useMemo(() => sortTenures(tenures).reverse(), [tenures]); // oldest -> newest
   const [active, setActive] = useState(Math.max(0, chrono.length - 1));
   const startX = useRef<number | null>(null);
   const go = (d: number) => setActive((a) => Math.min(chrono.length - 1, Math.max(0, a + d)));
@@ -69,15 +79,43 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
     <section id="history" className="relative overflow-hidden py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Sector 05 · Archive Pitwall"
+          eyebrow="Timeline 02 · Club History"
           cmd="git log --graph --tags"
           title={
             <>
               Every era, <span className="text-gradient">committed.</span>
             </>
           }
-          sub="Presidents, Vice Presidents and Teachers-in-charge, archived year by year. Drag, swipe, use the arrows or pick a year on the timeline."
+          sub="Chronological archive of The CodeBreakers' Presidents, Vice Presidents, Teachers-in-Charge, and defining milestones year by year."
         />
+
+        {/* Quick-jump chronological era bar */}
+        <div className="mb-10 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {chrono.map((t, i) => {
+            const isSelected = i === active;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActive(i)}
+                className={`glass relative rounded-2xl p-4 text-left transition-all ${
+                  isSelected ? "ring-gradient border-accent/50 bg-raised/90" : "opacity-75 hover:opacity-100"
+                }`}
+              >
+                <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-wider">
+                  <span className={isSelected ? "text-accent" : "text-subtle"}>ERA 0{i + 1}</span>
+                  <span className="text-muted">{t.session}</span>
+                </div>
+                <div className="mt-2 truncate font-display text-base font-semibold text-ink">
+                  {t.president ? `${t.president}` : `Session ${t.session}`}
+                </div>
+                <div className="mt-0.5 truncate text-xs text-muted">
+                  {t.vicePresident ? `VP: ${t.vicePresident}` : "Archive milestone record"}
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* 3D coverflow */}
@@ -85,7 +123,7 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
         className="relative mx-auto h-[440px] max-w-6xl select-none outline-none [perspective:1400px]"
         tabIndex={0}
         aria-roledescription="carousel"
-        aria-label="Club history"
+        aria-label="Club history timeline"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
@@ -105,7 +143,7 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
             return (
               <motion.div
                 key={t.id}
-                className="absolute left-1/2 top-0 h-[400px] w-[min(380px,82vw)] cursor-pointer"
+                className="absolute left-1/2 top-0 h-[400px] w-[min(390px,84vw)] cursor-pointer"
                 style={{ zIndex: 20 - abs, x: "-50%" }}
                 animate={{
                   translateX: `${off * 62}%`,
@@ -124,10 +162,15 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
         </div>
       </div>
 
-      {/* git rail */}
+      {/* timeline rail */}
       <div className="mx-auto mt-8 max-w-3xl px-5">
         <div className="flex items-center gap-4">
-          <button aria-label="Previous tenure" onClick={() => go(-1)} disabled={active === 0} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10 disabled:opacity-30">
+          <button
+            aria-label="Previous tenure"
+            onClick={() => go(-1)}
+            disabled={active === 0}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10 disabled:opacity-30"
+          >
             <IconChevron dir="left" />
           </button>
           <div className="relative flex flex-1 items-center justify-between">
@@ -154,7 +197,12 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
               </button>
             ))}
           </div>
-          <button aria-label="Next tenure" onClick={() => go(1)} disabled={active === chrono.length - 1} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10 disabled:opacity-30">
+          <button
+            aria-label="Next tenure"
+            onClick={() => go(1)}
+            disabled={active === chrono.length - 1}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10 disabled:opacity-30"
+          >
             <IconChevron />
           </button>
         </div>

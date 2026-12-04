@@ -1,6 +1,7 @@
 /**
- * Brand text, socials and domains. People, achievements, history, events and the
- * headline numbers are edited in the admin panel (/admin) instead.
+ * Brand text, socials and the four official club domains:
+ * Tech, Graphics, Socials & Content, and Events & PR.
+ * People, achievements, history, events and headline metrics are managed via /admin.
  */
 
 export const site = {
@@ -9,13 +10,13 @@ export const site = {
   tagline: "Breaking Codes, Creating Minds.",
   college: "Ramdeobaba University · Nagpur",
   about:
-    "The CodeBreakers is not just a club, it's a community of dreamers, builders and creators. A space where ideas grow, skills evolve and teamwork turns imagination into reality. Whether it's coding, design, content or event management, every member finds a place to explore, connect and shine.",
+    "The CodeBreakers is a student-led developer and creative community at Ramdeobaba University, Nagpur. Built across four core domains—Tech, Graphics, Socials & Content, and Events & PR—every member has a space to engineer real software, design bold visuals, tell compelling stories, and run flagship campus experiences.",
   socials: {
     instagram: { label: "@thecodebreakers", href: "https://www.instagram.com/thecodebreakers/" },
     linkedin: { label: "thecodebreakers-rcoem", href: "https://www.linkedin.com/company/thecodebreakers-rcoem/" },
     x: { label: "@CodebreakersRBU", href: "https://x.com/CodebreakersRBU" },
   },
-  /** Printed on the back of the mascot's hoodie: one tag per club year. */
+  /** Printed on the back of the mascot's hoodie: one badge per club year. */
   hoodieYears: ["2K23", "2K24", "2K25", "2K26"],
 };
 
@@ -28,83 +29,102 @@ export const nav = [
   { id: "team", label: "Team" },
 ] as const;
 
+export type DomainId = "tech" | "graphics" | "socials-content" | "events-pr";
+
 export type Domain = {
+  id: DomainId;
   title: string;
-  kind: "tech" | "non-tech";
+  tagline: string;
   blurb: string;
+  tracks: { name: string; detail: string }[];
   stack: string[];
-  icon: "web" | "cp" | "ml" | "chain" | "design" | "content" | "events" | "social";
+  icon: "tech" | "graphics" | "socials" | "events";
+  leadKeywords: RegExp;
   accent: string;
 };
 
 export const domains: Domain[] = [
   {
-    title: "Web Development",
-    kind: "tech",
-    blurb: "Ship fast, responsive products with the tools real teams use, from first commit to production deploy.",
-    stack: ["React", "Next.js", "Tailwind", "Node"],
-    icon: "web",
+    id: "tech",
+    title: "Tech",
+    tagline: "Engineering, algorithms, AI & Web3",
+    blurb:
+      "The core engineering engine of TCB. From full-stack web apps and timed competitive programming contests to machine learning models, blockchain dApps, and open-source campus tools.",
+    tracks: [
+      { name: "Web Development", detail: "Modern full-stack apps with React, Next.js, Tailwind & Node.js" },
+      { name: "Competitive Programming", detail: "DSA, timed contests, Codeforces & ICPC problem-solving" },
+      { name: "Machine Learning & AI", detail: "Python, PyTorch, TensorFlow & hands-on GenAI workshops" },
+      { name: "Blockchain & Web3", detail: "Smart contracts, Solidity, Rust & decentralized systems" },
+    ],
+    stack: ["React", "Next.js", "C++ / DSA", "Python", "PyTorch", "Solidity"],
+    icon: "tech",
+    leadKeywords: /tech/i,
     accent: "#13cdce",
   },
   {
-    title: "Competitive Programming",
-    kind: "tech",
-    blurb: "Timed contests and hand-picked problems that sharpen logic, speed and problem-solving instinct.",
-    stack: ["C++", "DSA", "Codeforces", "LeetCode"],
-    icon: "cp",
+    id: "graphics",
+    title: "Graphics",
+    tagline: "Visual systems, UI/UX & 3D craft",
+    blurb:
+      "Designing what language cannot articulate. We craft posters, event branding, UI prototypes, motion graphics, and 3D assets that give every TCB initiative an unmistakable visual identity.",
+    tracks: [
+      { name: "Brand & Visual Identity", detail: "Event themes, logos, color systems & merch hoodies" },
+      { name: "UI / UX & Prototyping", detail: "Interactive product interfaces and web showcase layouts" },
+      { name: "Motion & 3D Art", detail: "Blender renders, stage visuals & dynamic poster design" },
+    ],
+    stack: ["Figma", "Illustrator", "Photoshop", "Blender", "After Effects"],
+    icon: "graphics",
+    leadKeywords: /graphic/i,
     accent: "#13cdce",
   },
   {
-    title: "Machine Learning",
-    kind: "tech",
-    blurb: "Hands-on projects with real data: explore, model and watch machines learn from experience.",
-    stack: ["Python", "PyTorch", "TensorFlow", "GenAI"],
-    icon: "ml",
+    id: "socials-content",
+    title: "Socials & Content",
+    tagline: "Storytelling, editorial & digital voice",
+    blurb:
+      "The voice and narrative pulse of the club. We write technical blogs, event scripts, captions, and run high-reach social reels and digital campaigns that connect developers across campus.",
+    tracks: [
+      { name: "Content & Copywriting", detail: "Event narratives, scripts, announcements & editorial blogs" },
+      { name: "Social Media & Reels", detail: "Short-form video campaigns, recaps & community highlights" },
+      { name: "Digital Engagement", detail: "Cross-platform storytelling across Instagram, LinkedIn & X" },
+    ],
+    stack: ["Copywriting", "Scripts", "Reels", "Technical Blogs", "Social Strategy"],
+    icon: "socials",
+    leadKeywords: /social|content/i,
     accent: "#13cdce",
   },
   {
-    title: "Blockchain",
-    kind: "tech",
-    blurb: "Smart contracts, dApps and the cryptography that builds trust across open networks.",
-    stack: ["Solidity", "Web3", "Rust"],
-    icon: "chain",
-    accent: "#13cdce",
-  },
-  {
-    title: "Graphics & Design",
-    kind: "non-tech",
-    blurb: "Posters, brand systems and UI that make every TCB event impossible to scroll past.",
-    stack: ["Figma", "Illustrator", "Blender"],
-    icon: "design",
-    accent: "#13cdce",
-  },
-  {
-    title: "Content",
-    kind: "non-tech",
-    blurb: "Words that ship: scripts, captions, blogs and the story behind every build.",
-    stack: ["Copy", "Scripts", "Blogs"],
-    icon: "content",
-    accent: "#13cdce",
-  },
-  {
-    title: "Events",
-    kind: "non-tech",
-    blurb: "From hackathons with 800+ people to carnival game zones, we run the show end to end.",
-    stack: ["Ops", "Logistics", "Hosting"],
+    id: "events-pr",
+    title: "Events & PR",
+    tagline: "Hackathons, operations & campus outreach",
+    blurb:
+      "Turning ideas into unforgettable campus experiences. From 800+ participant hackathons and 3-day tech carnivals to public relations, sponsorships, and seamless stage execution.",
+    tracks: [
+      { name: "Flagship Hackathons", detail: "End-to-end execution of Hacksphere, Code Construct & FizzBuzz" },
+      { name: "Public Relations & Outreach", detail: "Publicity drives, campus partnerships & external outreach" },
+      { name: "Logistics & Hosting", detail: "Stage hosting, participant ops, scheduling & game zones" },
+    ],
+    stack: ["Event Ops", "Public Relations", "Outreach", "Stage Hosting", "Sponsorships"],
     icon: "events",
-    accent: "#13cdce",
-  },
-  {
-    title: "Socials & Publicity",
-    kind: "non-tech",
-    blurb: "Reels, campaigns and outreach that bring the whole campus to our doors.",
-    stack: ["Reels", "Campaigns", "Outreach"],
-    icon: "social",
+    leadKeywords: /event|publicity|pr/i,
     accent: "#13cdce",
   },
 ];
 
 export const techMarquee = [
-  "React", "Next.js", "TypeScript", "Three.js", "Python", "C++", "Java", "Rust", "Node.js",
-  "Figma", "TensorFlow", "Solidity", "Git", "Docker", "Tailwind", "Linux",
+  "Tech",
+  "Graphics",
+  "Socials & Content",
+  "Events & PR",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Three.js",
+  "Python",
+  "C++",
+  "Rust",
+  "Figma",
+  "TensorFlow",
+  "Solidity",
+  "Blender",
 ];

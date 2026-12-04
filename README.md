@@ -4,12 +4,14 @@ The 3D club showcase website for **The CodeBreakers (TCB)** at Ramdeobaba Univer
 
 ## What's inside
 
-- **Intro loader** drawn in code: walks through the club's wings (Tech, Graphics, Content, Events, Socials) and ends with TCB's mascot waving, framed with the official `{/}` club logo.
-- **Hero** with an interactive 3D mascot (spiky teal hair, white `{/}` hoodie, baggy dark jeans, chunky teal sneakers) that tracks your pointer and spins/waves when clicked.
-- **TCB Circuit route**: as you scroll, a top-down TCB-01 open-wheel racecar drives down the margin telemetry line across every club sector (Starting Grid, Club Telemetry, Tech Sectors, Events Grand Prix, Archive Pitwall, Champions Podium, The Crew, Checkered Flag). On smaller screens the racecar rides a vertical telemetry rail on the right edge, paired with a bottom sector switcher.
-- **Tech & Creative Sectors**: the eight club wings displayed on interactive isometric telemetry pads; click any sector to inspect its stack.
-- **Events Grand Prix**: the 3D TCB-01 racecar drives a full lap with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview or click to jump.
-- **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Circuit cyan and Pit Navy + Gold).
+- **Cyber-telemetry BIOS loader**: animated `{/}` club emblem, circuit traces, and kernel telemetry log.
+- **Custom cursor animations**: precision reticle dot, spring orbital ring, hover bracket labels, click sonar ripples, and velocity particle trail.
+- **Hero** with an interactive 3D mascot (matching the club illustration: spiky teal hair, white `{/}` chest hoodie with `2K23–2K26` legacy print on the back, baggy contrast-stitched jeans, chunky teal sneakers), cursor tracking, 360° spin/wave, and an interactive GDG-inspired CLI console.
+- **TCB Circuit route**: as you scroll, a top-down 2D TCB-01 racecar drives down the page margin telemetry track across every section (plus a right-edge rail on smaller screens).
+- **4 Official Club Domains**: `Tech`, `Graphics`, `Socials & Content`, and `Events & PR`, each with interactive sub-tracks and domain leads.
+- **Timeline 01 — Events Racetrack**: interactive 2D SVG racetrack model with a moving 2D TCB-01 racecar model driving through every club event checkpoint (plus a toggleable 3D Grand Prix chase-cam view).
+- **Timeline 02 — Club History**: chronological leadership archive covering Presidents, Vice Presidents, Teachers-in-Charge, and milestones.
+- **Winners Leaderboard** & **Member Profile Cards** with all 54 members, photos, GitHub/LinkedIn links, domain badges, and individual achievement logs, plus a `Ctrl K` command palette and two themes.
 - **Admin panel** at `/admin` for editing members, events, achievements and photos.
 
 ## Tech

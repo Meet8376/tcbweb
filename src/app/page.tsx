@@ -1,6 +1,7 @@
 import About from "@/components/About";
 import Backdrop from "@/components/Backdrop";
 import CommandPalette from "@/components/CommandPalette";
+import CustomCursor from "@/components/CustomCursor";
 import RaceTimeline from "@/components/events/RaceTimeline";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -24,6 +25,7 @@ export default async function Home() {
     <>
       <SmoothScroll />
       <Loader />
+      <CustomCursor />
       <Magnetic />
       <CommandPalette members={members} events={events} currentSession={session} />
       <Backdrop />
@@ -33,7 +35,7 @@ export default async function Home() {
         <Hero session={session} />
         <Marquee />
         <About stats={settings.stats} />
-        <TechArchipelago />
+        <TechArchipelago members={members} />
         <RaceTimeline events={events} />
         <History tenures={tenures} />
         <Leaderboard achievements={achievements} members={members} />

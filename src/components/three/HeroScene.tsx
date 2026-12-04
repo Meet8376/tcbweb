@@ -18,21 +18,21 @@ function Stage({ children }: { children: ReactNode }) {
   );
 }
 
-/** Holographic circuit rings directly beneath the mascot's sneakers. */
+/** Holographic telemetry pedestal beneath the mascot's chunky sneakers. */
 function HologramPedestal() {
   return (
-    <group position={[0, -2.14, 0.06]}>
+    <group position={[0, -2.2, 0.08]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.85, 0.9, 64]} />
-        <meshBasicMaterial color="#13cdce" transparent opacity={0.45} />
+        <ringGeometry args={[0.9, 0.96, 64]} />
+        <meshBasicMaterial color="#13cdce" transparent opacity={0.5} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
-        <ringGeometry args={[1.15, 1.18, 64]} />
-        <meshBasicMaterial color="#13cdce" transparent opacity={0.18} />
+        <ringGeometry args={[1.2, 1.23, 64]} />
+        <meshBasicMaterial color="#13cdce" transparent opacity={0.2} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
-        <circleGeometry args={[0.85, 48]} />
-        <meshBasicMaterial color="#071d30" transparent opacity={0.55} />
+        <circleGeometry args={[0.9, 48]} />
+        <meshBasicMaterial color="#071d30" transparent opacity={0.58} />
       </mesh>
     </group>
   );
@@ -87,9 +87,11 @@ function GlassBits() {
 export default function HeroScene({
   pointer,
   onPoke,
+  showBack,
 }: {
   pointer: RefObject<Pointer>;
   onPoke: () => void;
+  showBack?: boolean;
 }) {
   return (
     <Canvas
@@ -98,12 +100,13 @@ export default function HeroScene({
       camera={{ position: [0, 0.15, 8], fov: 36 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
-      <ambientLight intensity={0.65} />
-      <directionalLight position={[2.5, 5, 6.5]} intensity={2.4} color="#ffffff" />
-      <directionalLight position={[-4, 2, 4]} intensity={0.9} color="#e2f7f8" />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[2.5, 5, 6.5]} intensity={2.45} color="#ffffff" />
+      <directionalLight position={[-4, 2, 4]} intensity={0.95} color="#e2f7f8" />
+      <directionalLight position={[0, 3, -6]} intensity={1.1} color="#2ab3a6" />
       <pointLight position={[-4, 1.5, 3]} color="#13cdce" intensity={30} distance={14} />
       <pointLight position={[5, -1, 2]} color="#0e4a6d" intensity={42} distance={14} />
-      <pointLight position={[0, 4, -3]} color="#13cdce" intensity={18} distance={12} />
+      <pointLight position={[0, 4, -3]} color="#13cdce" intensity={20} distance={12} />
 
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3.2} position={[0, 4, 5]} scale={[10, 2, 1]} />
@@ -115,11 +118,11 @@ export default function HeroScene({
       <GlassBits />
 
       <Stage>
-        <Float speed={1.2} rotationIntensity={0.12} floatIntensity={0.3} floatingRange={[-0.04, 0.04]}>
-          <Mascot pointer={pointer} onPoke={onPoke} />
+        <Float speed={1.2} rotationIntensity={0.1} floatIntensity={0.28} floatingRange={[-0.04, 0.04]}>
+          <Mascot pointer={pointer} onPoke={onPoke} showBack={showBack} />
         </Float>
         <HologramPedestal />
-        <ContactShadows position={[0, -2.16, 0]} opacity={0.55} scale={5} blur={2.6} far={3} color="#000000" />
+        <ContactShadows position={[0, -2.22, 0]} opacity={0.55} scale={5} blur={2.6} far={3} color="#000000" />
         <Sparkles count={40} scale={[4, 4, 2]} size={2.5} speed={0.35} color="#13cdce" opacity={0.55} />
       </Stage>
       <Sparkles count={60} scale={[16, 8, 6]} position={[0, 0, -3]} size={1.6} speed={0.2} color="#94a3b8" opacity={0.35} />

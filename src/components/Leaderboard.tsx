@@ -107,6 +107,7 @@ function TableRow({ row, rank, photo, max, open, onToggle }: {
       <div
         role={expandable ? "button" : undefined}
         tabIndex={expandable ? 0 : undefined}
+        data-cursor-label={expandable ? "WINS" : undefined}
         aria-expanded={expandable ? open : undefined}
         onClick={onToggle}
         onKeyDown={(e) => {
@@ -201,15 +202,15 @@ export default function Leaderboard({ achievements, members }: { achievements: A
   return (
     <section id="leaderboard" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Sector 06 · Champions Podium"
+        eyebrow="Sector 06 · Winners Leaderboard"
         cmd="sort --by=wins --desc"
         align="center"
         title={
           <>
-            Where TCB <span className="text-gradient">ranks its best.</span>
+            Champions across <span className="text-gradient">events &amp; placements.</span>
           </>
         }
-        sub="Placements, hackathon wins and event podiums, ranked. Updated by the core team as results come in."
+        sub="Hackathon podiums, coding contest winners, and top tech placements across TCB cohorts—ranked and filterable by category."
       />
 
       <div className="mb-12 flex flex-col items-center gap-4">

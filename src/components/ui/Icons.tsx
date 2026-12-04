@@ -55,21 +55,18 @@ export const IconGitHub = (p: P) => (
   </svg>
 );
 
-/* Domain icons */
+/* Domain icons (4 core club domains + fallback aliases) */
 export function DomainIcon({ name, ...p }: P & { name: string }) {
   const paths: Record<string, React.ReactNode> = {
-    web: (<><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 14l-2 2 2 2M15 14l2 2-2 2" /></>),
-    cp: (<><path d="M4 17l6-6-6-6M12 19h8" /></>),
-    ml: (<><circle cx="6" cy="6" r="2.2" /><circle cx="18" cy="6" r="2.2" /><circle cx="12" cy="18" r="2.2" /><circle cx="12" cy="10" r="2.2" /><path d="M7.8 7.2l2.4 1.6M16.2 7.2l-2.4 1.6M12 12.2v3.6" /></>),
-    chain: (<><rect x="2.5" y="8" width="9" height="8" rx="4" /><rect x="12.5" y="8" width="9" height="8" rx="4" /></>),
-    design: (<><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></>),
-    content: (<><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></>),
-    events: (<><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M8 15h3" /></>),
-    social: (<><path d="M3 11l15-6v14L3 13z" /><path d="M7 13v4a2 2 0 0 0 4 0v-3" /></>),
+    tech: (<><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 14l-2 2 2 2M15 14l2 2-2 2M13 13l-2 4" /></>),
+    graphics: (<><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></>),
+    socials: (<><path d="M3 11l15-6v14L3 13z" /><path d="M7 13v4a2 2 0 0 0 4 0v-3M19.5 9.5a4 4 0 0 1 0 5" /></>),
+    events: (<><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M8 15h3M14 15h2" /></>),
+    web: (<><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2" /></>),
   };
   return (
     <svg viewBox="0 0 24 24" {...base} width={24} height={24} {...p}>
-      {paths[name] ?? paths.web}
+      {paths[name] ?? paths.tech}
     </svg>
   );
 }

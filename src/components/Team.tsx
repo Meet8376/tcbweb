@@ -10,10 +10,20 @@ import { IconGitHub, IconLinkedIn } from "./ui/Icons";
 import SectionHeading from "./ui/SectionHeading";
 
 function roleColor(role: string) {
-  if (/president/i.test(role)) return "#d9b26b";
+  if (/president/i.test(role)) return "#e2b86b";
   if (/co-lead/i.test(role)) return "#5aa7c2";
   if (/lead/i.test(role)) return "#13cdce";
-  return "#a0a8ae";
+  return "#94a3b8";
+}
+
+function memberDomain(m: Member): string {
+  const text = `${m.role} ${m.bio ?? ""}`;
+  if (/president/i.test(m.role)) return "Leadership";
+  if (/tech|cloud|devops|full-stack|developer|dsa/i.test(text)) return "Tech";
+  if (/graphic|design/i.test(text)) return "Graphics";
+  if (/content|social|author|debate/i.test(text)) return "Socials & Content";
+  if (/event|publicity|pr|logistics/i.test(text)) return "Events & PR";
+  return "TCB Crew";
 }
 
 function Trophy({ className = "" }: { className?: string }) {
@@ -43,6 +53,7 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
     ref.current?.style.setProperty("--ry", "0deg");
   };
   const c = roleColor(m.role);
+  const dom = memberDomain(m);
 
   return (
     <motion.div
@@ -50,40 +61,79 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
       initial={{ opacity: 0, y: 24, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.5, delay: Math.min(i * 0.025, 0.4), ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay: Math.min(i * 0.02, 0.36), ease: [0.22, 1, 0.36, 1] }}
       className="[perspective:900px]"
     >
       <div
         ref={ref}
         role="button"
         tabIndex={0}
+        data-cursor-label="PROFILE"
         aria-label={`Open ${m.name}'s profile`}
         onClick={onOpen}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="group glass relative cursor-pointer overflow-hidden rounded-3xl p-2.5 transition-transform duration-200 ease-out will-change-transform"
+        className="group glass flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl p-2.5 transition-transform duration-200 ease-out will-change-transform"
         style={{ transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))" }}
       >
-        <Avatar name={m.name} src={m.photo} className="aspect-[4/5] w-full text-2xl" rounded="rounded-[18px]" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: "radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgb(19 205 206 / 0.12), transparent 50%)" }}
-        />
-        <div className="absolute inset-x-2.5 bottom-2.5 rounded-b-[18px] bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3.5 pb-3.5 pt-14">
-          <div className="text-[15px] font-semibold leading-tight">{m.name}</div>
-          <div className="mt-1 flex items-center gap-1.5 text-xs" style={{ color: c }}>
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
-            {m.role}
+        <div className="relative overflow-hidden rounded-[18px]">
+          <Avatar name={m.name} src={m.photo} className="aspect-[4/5] w-full text-2xl" rounded="rounded-[18px]" />
+          <div
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            style={{ background: "radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgb(19 205 206 / 0.14), transparent 50%)" }}
+          />
+          {wins > 0 && (
+            <div className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full border border-white/10 bg-black/60 px-2 py-0.5 font-mono text-[10px] text-accent backdrop-blur">
+              <Trophy className="h-3 w-3" /> {wins}
+            </div>
+          )}
+          <div className="absolute right-2.5 top-2.5 rounded-full border border-white/10 bg-black/60 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-ink/85 backdrop-blur">
+            {dom}
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent px-3 pb-3 pt-12">
+            <div className="truncate text-[15px] font-semibold leading-tight text-white">{m.name}</div>
+            <div className="mt-1 flex items-center gap-1.5 text-xs" style={{ color: c }}>
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c }} />
+              <span className="truncate">{m.role}</span>
+            </div>
           </div>
         </div>
-        {wins > 0 && (
-          <div className="absolute left-4 top-4 flex items-center gap-1 rounded-full border border-white/10 bg-black/55 px-2 py-1 font-mono text-[10px] text-accent backdrop-blur">
-            <Trophy className="h-3 w-3" /> {wins}
+
+        {/* Member bio snippet + direct social profile links */}
+        <div className="flex flex-1 flex-col justify-between px-1.5 pb-1 pt-2.5">
+          {m.bio && <p className="line-clamp-2 text-[11.5px] leading-snug text-muted">{m.bio}</p>}
+          <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/5 pt-2">
+            <div className="flex items-center gap-1.5">
+              {m.github && (
+                <a
+                  href={m.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  aria-label={`${m.name} on GitHub`}
+                  className="grid h-7 w-7 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-muted transition hover:border-accent/50 hover:text-accent"
+                >
+                  <IconGitHub className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {m.linkedin && (
+                <a
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  aria-label={`${m.name} on LinkedIn`}
+                  className="grid h-7 w-7 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-muted transition hover:border-accent/50 hover:text-accent"
+                >
+                  <IconLinkedIn className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-accent/80 transition group-hover:text-accent">
+              Details →
+            </span>
           </div>
-        )}
-        <div className="absolute right-4 top-4 rounded-full bg-black/55 px-2 py-1 text-[10px] text-white/80 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-          View profile
         </div>
       </div>
     </motion.div>
@@ -118,9 +168,9 @@ function MemberModal({ m, items, current, onClose }: { m: Member; items: Achieve
 
   return (
     <motion.div className="fixed inset-0 z-[70] grid place-items-center p-4" role="dialog" aria-modal="true" aria-label={m.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-md" onClick={onClose} />
       <motion.div
-        className="glass-strong relative grid w-full max-w-3xl overflow-hidden rounded-3xl md:grid-cols-[280px_1fr]"
+        className="glass-strong ring-gradient relative grid w-full max-w-3xl overflow-hidden rounded-3xl md:grid-cols-[280px_1fr]"
         initial={{ y: 30, scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
         exit={{ y: 20, scale: 0.98 }}
@@ -133,6 +183,7 @@ function MemberModal({ m, items, current, onClose }: { m: Member; items: Achieve
           </button>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
             <span className="rounded-md bg-azure px-2 py-0.5 text-accent">{groupLabels[m.group]}</span>
+            <span className="rounded-md border border-accent/25 px-2 py-0.5 text-ink/80">{memberDomain(m)}</span>
             <span className="text-subtle">Session {m.session}</span>
             {alumni && <span className="rounded-md border border-white/10 px-2 py-0.5 text-muted">Alumni</span>}
           </div>
@@ -140,7 +191,7 @@ function MemberModal({ m, items, current, onClose }: { m: Member; items: Achieve
           <div className="mt-1 text-sm" style={{ color: roleColor(m.role) }}>{m.role}</div>
           {m.bio && <p className="mt-4 text-sm leading-relaxed text-muted">{m.bio}</p>}
           {(m.github || m.linkedin) && (
-            <div className="mt-5 flex gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {m.github && (
                 <a href={m.github} target="_blank" rel="noreferrer" className="btn-ghost !px-3.5 !py-2 text-sm">
                   <IconGitHub className="h-4 w-4" /> GitHub
@@ -154,7 +205,7 @@ function MemberModal({ m, items, current, onClose }: { m: Member; items: Achieve
             </div>
           )}
           <div className="mt-7">
-            <div className="eyebrow !text-[10.5px]">Achievements</div>
+            <div className="eyebrow !text-[10.5px]">Achievements &amp; Wins</div>
             {items.length ? (
               <ul className="mt-3 space-y-2">
                 {items.map((a) => (
@@ -162,7 +213,7 @@ function MemberModal({ m, items, current, onClose }: { m: Member; items: Achieve
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-subtle">Nothing logged yet. The next win goes here.</p>
+              <p className="mt-3 text-sm text-subtle">Active TCB contributor for {m.session}.</p>
             )}
           </div>
         </div>
@@ -189,7 +240,6 @@ export default function Team({
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Member | null>(null);
 
-  // The command palette asks for a member by id: show their session and group, then open the card.
   useEffect(() => {
     const onOpenMember = (e: Event) => {
       const m = members.find((x) => x.id === (e as CustomEvent<string>).detail);
@@ -204,21 +254,23 @@ export default function Team({
     return () => window.removeEventListener(OPEN_MEMBER, onOpenMember);
   }, [members]);
 
-  const list = inSession.filter((m) => (q ? `${m.name} ${m.role}`.toLowerCase().includes(q.toLowerCase()) : m.group === group));
+  const list = inSession.filter((m) =>
+    q ? `${m.name} ${m.role} ${m.bio ?? ""} ${memberDomain(m)}`.toLowerCase().includes(q.toLowerCase()) : m.group === group,
+  );
   const winsFor = (name: string) => achievementsOf(name, achievements).length;
   const isCurrent = session === currentSession;
 
   return (
     <section id="team" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow={isCurrent ? `Sector 07 · The Crew · ${session}` : `Sector 07 · Alumni · ${session}`}
-        cmd="ls ./team --all-sessions"
+        eyebrow={isCurrent ? `Sector 07 · Member Profiles · ${session}` : `Sector 07 · Alumni · ${session}`}
+        cmd="ls ./team --all-profiles"
         title={
           <>
             The humans behind <span className="text-gradient">the code.</span>
           </>
         }
-        sub="Leads, executives and members who keep TCB running, plus every crew that came before. Open a card to see their achievements."
+        sub="Individual profile cards for every TCB Core Lead, Executive, and Member across Tech, Graphics, Socials & Content, and Events & PR."
       />
 
       <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -261,12 +313,12 @@ export default function Team({
             </div>
           )}
           <label className="relative">
-            <span className="sr-only">Find a member</span>
+            <span className="sr-only">Find a member or domain</span>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Find a member…"
-              className="w-48 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-ink placeholder:text-subtle outline-none transition focus:w-60 focus:border-accent/50"
+              placeholder="Search name, role, domain…"
+              className="w-52 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-ink placeholder:text-subtle outline-none transition focus:w-64 focus:border-accent/50"
             />
           </label>
         </div>
